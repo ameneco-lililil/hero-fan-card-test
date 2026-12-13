@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERO FAN CARD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>HERO FAN CARD</h1>
+
+  <!-- =========================
+       プロフィールカード
+  ========================== -->
+
+  <div class="card" id="profile-card">
+
+    <!-- 背景テンプレート -->
+    <img class="card-background" src="images/card-bg.png" alt="HERO FAN CARD">
+
+    <!-- アイコン画像 -->
+    <img
+    id="display-icon"
+    class="card-icon"
+    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    alt="プロフィールアイコン"
+    style="display: none;"
+    >
+
+    <!-- 基本プロフィール -->
+    <div id="display-name" class="card-field name-field"></div>
+    <div id="display-birthday" class="card-field birthday-field"></div>
+    <div id="display-blood" class="card-field blood-field"></div>
+    <div id="display-gender" class="card-field gender-field"></div>
+    <div id="display-intro" class="card-field intro-field"></div>
+
+    <!-- MARVEL FAVORITE -->
+    <div id="display-character" class="card-field character-field"></div>
+    <div id="display-actor" class="card-field actor-field"></div>
+    <div id="display-pair" class="card-field pair-field"></div>
+    <div id="display-trigger" class="card-field trigger-field"></div>
+
+    <!-- 好きなマーベルTOP3 -->
+    <div class="card-field top3-field">
+      <span id="display-top1"></span>
+      <span id="display-top2"></span>
+      <span id="display-top3"></span>
+    </div>
+
+    <!-- その他の好きなキャラクター・俳優・声優 -->
+    <div id="display-other-actors" class="card-field other-actors-field"></div>
+
+    <!-- その他の好きな監督・アーティスト -->
+    <div id="display-other-artists" class="card-field other-artists-field"></div>
+
+    <!-- 好きなセリフ -->
+    <div id="display-quote" class="card-field quote-field"></div>
+
+    <!-- MARVEL PLAYER -->
+    <div id="display-game" class="card-field game-field"></div>
+    <div id="display-friend" class="card-field friend-field"></div>
+    <div id="display-cosplay" class="card-field cosplay-field"></div>
+    <div id="display-illustration" class="card-field illustration-field"></div>
+
+    <!-- イラスト画像 -->
+    <img
+    id="display-art-image"
+    class="card-art-image"
+    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    alt="投稿イラスト"
+    style="display: none;"
+    >
+
+    <!-- マーベル経験値 -->
+    <div id="display-experience" class="card-field experience-field">0%</div>
+    <div id="display-experience-comment" class="card-field experience-comment-field">
+      これからマーベルの世界を楽しもう！
+    </div>
+
+    <!-- 最後に一言 -->
+    <div id="display-message" class="card-field message-field"></div>
+
+  </div>
+
+
+  <!-- =========================
+       入力フォーム
+  ========================== -->
+
+  <div class="input-area">
+
+    <h2>プロフィールを入力</h2>
+
+    <!-- 基本プロフィール -->
+    <section class="form-section">
+      <h3>基本プロフィール</h3>
+
+      <label for="icon-input">アイコン画像</label>
+      <input type="file" id="icon-input" accept="image/*">
+
+      <label for="name-input">名前（ニックネーム）</label>
+      <input type="text" id="name-input" placeholder="ニックネーム">
+
+      <label for="birthday-input">誕生日</label>
+      <input type="date" id="birthday-input">
+
+      <label for="blood-input">血液型</label>
+      <select id="blood-input">
+        <option value="">選択してください</option>
+        <option value="A型">A型</option>
+        <option value="B型">B型</option>
+        <option value="O型">O型</option>
+        <option value="AB型">AB型</option>
+        <option value="不明">不明</option>
+      </select>
+
+      <label for="gender-input">性別</label>
+      <input type="text" id="gender-input" placeholder="性別">
+
+      <label for="intro-input">一言自己紹介</label>
+      <textarea id="intro-input" placeholder="自己紹介を入力してください"></textarea>
+    </section>
+
+
+    <!-- MARVEL FAVORITE -->
+    <section class="form-section">
+      <h3>MARVEL FAVORITE</h3>
+
+      <label for="character-input">一番好きなキャラクターは！？</label>
+      <input type="text" id="character-input">
+
+      <label for="actor-input">一番好きな俳優・声優は！？</label>
+      <input type="text" id="actor-input">
+
+      <label for="pair-input">マーベル推しコンビは！？</label>
+      <input type="text" id="pair-input">
+
+      <label for="trigger-input">マーベルを好きになったキッカケは！？</label>
+      <input type="text" id="trigger-input">
+
+      <label>好きなマーベルTOP3</label>
+      <input type="text" id="top1-input" placeholder="1位">
+      <input type="text" id="top2-input" placeholder="2位">
+      <input type="text" id="top3-input" placeholder="3位">
+
+      <label for="other-actors-input">その他の好きなキャラ・俳優・声優</label>
+      <input type="text" id="other-actors-input">
+
+      <label for="other-artists-input">その他の好きな監督・アーティスト</label>
+      <input type="text" id="other-artists-input">
+
+      <label for="quote-input">マーベル作品の好きなセリフ</label>
+      <textarea id="quote-input" placeholder="好きなセリフを入力してください"></textarea>
+    </section>
+
+
+    <!-- MARVEL PLAYER -->
+    <section class="form-section">
+      <h3>MARVEL PLAYER</h3>
+
+      <label for="game-input">よくプレイするマーベルゲーム</label>
+      <input type="text" id="game-input">
+
+      <label for="friend-input">フレンド追加</label>
+      <input type="text" id="friend-input">
+
+      <label for="cosplay-input">よくするマーベルコスプレ</label>
+      <input type="text" id="cosplay-input">
+
+      <label for="illustration-input">よく描くマーベルイラスト</label>
+      <input type="text" id="illustration-input">
+
+      <label for="art-image-input">イラスト画像</label>
+      <input type="file" id="art-image-input" accept="image/*">
+    </section>
+
+
+    <!-- MARVEL経験値 -->
+    <section class="form-section">
+      <h3>MARVEL経験値チェック</h3>
+
+      <p>当てはまる項目にチェックを入れてください。</p>
+
+      <div class="experience-options">
+        <label><input type="checkbox" class="experience-check"> MCU作品をほぼすべて観ている</label>
+        <label><input type="checkbox" class="experience-check"> マーベル映画を何度も観返している</label>
+        <label><input type="checkbox" class="experience-check"> ドラマ作品も観ている</label>
+        <label><input type="checkbox" class="experience-check"> アニメ作品も観ている</label>
+        <label><input type="checkbox" class="experience-check"> 原作コミックを読んでいる</label>
+        <label><input type="checkbox" class="experience-check"> キャラクターの設定に詳しい</label>
+        <label><input type="checkbox" class="experience-check"> 俳優・声優にも詳しい</label>
+        <label><input type="checkbox" class="experience-check"> グッズを集めている</label>
+        <label><input type="checkbox" class="experience-check"> イベントや展示に参加したことがある</label>
+        <label><input type="checkbox" class="experience-check"> マーベル関連のゲームをプレイしている</label>
+      </div>
+    </section>
+
+
+    <!-- 最後に一言 -->
+    <section class="form-section">
+      <h3>最後に一言！</h3>
+
+      <textarea id="message-input" placeholder="自由にメッセージを入力してください"></textarea>
+    </section>
+
+  </div>
+
+
+  <!-- =========================
+       完成画像操作ボタン
+  ========================== -->
+
+  <div class="action-buttons">
+
+    <button id="download-button" class="download-button">
+      PNG画像をダウンロード
+    </button>
+
+    <button id="share-button" class="share-button">
+      Xに画像を共有
+    </button>
+
+    <p id="action-message"></p>
+
+  </div>
+
+
+  
+
+
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
