@@ -37,8 +37,20 @@ const fieldBindings = [
     const defaultText = binding[2];
   
     function updateText() {
-      display.textContent = input.value || defaultText;
-    }
+
+        const top3Numbers = {
+          "top1-input": "① ",
+          "top2-input": "② ",
+          "top3-input": "③ "
+        };
+      
+        if (top3Numbers[input.id] && input.value.trim() !== "") {
+          display.textContent = top3Numbers[input.id] + input.value;
+        } else {
+          display.textContent = input.value || defaultText;
+        }
+      
+      }
   
     input.addEventListener("input", updateText);
     input.addEventListener("change", updateText);
@@ -46,175 +58,378 @@ const fieldBindings = [
   });
   
   
-  /* =========================
-     誕生日の表示
-  ========================= */
-  
-  const birthdayInput = document.getElementById("birthday-input");
-  const birthdayDisplay = document.getElementById("display-birthday");
-  
-  birthdayInput.addEventListener("input", function() {
-  
-    if (!birthdayInput.value) {
-      birthdayDisplay.textContent = "";
-      return;
-    }
-  
-    const parts = birthdayInput.value.split("-");
-  
-    const month = Number(parts[1]);
-    const day = Number(parts[2]);
-  
+/* =========================
+   誕生日の表示
+========================= */
+
+const birthdayMonth = document.getElementById("birthday-month");
+const birthdayDay = document.getElementById("birthday-day");
+const birthdayDisplay = document.getElementById("display-birthday");
+
+function updateBirthday() {
+
+  const month = birthdayMonth.value;
+  const day = birthdayDay.value;
+
+  if (month && day) {
     birthdayDisplay.textContent = month + "月" + day + "日";
+  } else {
+    birthdayDisplay.textContent = "";
+  }
+
+}
+
+birthdayMonth.addEventListener("change", updateBirthday);
+birthdayDay.addEventListener("change", updateBirthday);
+
+updateBirthday();
   
-  });
   
-  
-  /* =========================
-     アイコン画像のアップロード
-  ========================= */
-  
-  const iconInput = document.getElementById("icon-input");
-  const iconDisplay = document.getElementById("display-icon");
-  
-  iconInput.addEventListener("change", function() {
-  
-    const file = iconInput.files[0];
-  
-    if (!file) {
-      iconDisplay.removeAttribute("src");
-      iconDisplay.style.display = "none";
-      return;
+/* =========================
+   マーベル経験値の計算
+========================= */
+
+const experienceChecks = document.querySelectorAll(".experience-check");
+
+const experienceDisplay = document.getElementById("display-experience");
+const experienceCommentDisplay = document.getElementById("display-experience-comment");
+
+// 経験値に応じたコメント
+function getExperienceComment(percentage) {
+
+    if (percentage === 0) {
+      return "まだ見ぬマーベルの世界へ！";
     }
   
-    if (!file.type.startsWith("image/")) {
-      alert("画像ファイルを選択してください。");
-      iconInput.value = "";
-      return;
+    if (percentage <= 10) {
+      return "マーベルの世界に足を踏み入れた！";
     }
   
-    const reader = new FileReader();
-  
-    reader.onload = function(event) {
-      iconDisplay.src = event.target.result;
-      iconDisplay.style.display = "block";
-    };
-  
-    reader.readAsDataURL(file);
-  
-  });
-  
-  
-  /* =========================
-     イラスト画像のアップロード
-  ========================= */
-  
-  const artImageInput = document.getElementById("art-image-input");
-  const artImageDisplay = document.getElementById("display-art-image");
-  
-  artImageInput.addEventListener("change", function() {
-  
-    const file = artImageInput.files[0];
-  
-    if (!file) {
-      artImageDisplay.removeAttribute("src");
-      artImageDisplay.style.display = "none";
-      return;
+    if (percentage <= 20) {
+      return "ヒーローたちの物語を知り始めた！";
     }
   
-    if (!file.type.startsWith("image/")) {
-      alert("画像ファイルを選択してください。");
-      artImageInput.value = "";
-      return;
+    if (percentage <= 30) {
+      return "マーベルの魅力に目覚めた！";
     }
   
-    const reader = new FileReader();
-  
-    reader.onload = function(event) {
-      artImageDisplay.src = event.target.result;
-      artImageDisplay.style.display = "block";
-    };
-  
-    reader.readAsDataURL(file);
-  
-  });
-  
-  
-  /* =========================
-     マーベル経験値の計算
-  ========================= */
-  
-  const experienceChecks = document.querySelectorAll(".experience-check");
-  
-  const experienceDisplay = document.getElementById("display-experience");
-  const experienceCommentDisplay = document.getElementById("display-experience-comment");
-  
-  const experienceComments = [
-    {
-      min: 0,
-      max: 0,
-      comment: "これからマーベルの世界を楽しもう！"
-    },
-    {
-      min: 10,
-      max: 20,
-      comment: "マーベルの世界に足を踏み入れた！"
-    },
-    {
-      min: 30,
-      max: 40,
-      comment: "マーベルの魅力を知り始めた！"
-    },
-    {
-      min: 50,
-      max: 60,
-      comment: "なかなかのマーベル好き！"
-    },
-    {
-      min: 70,
-      max: 80,
-      comment: "かなりのマーベルファン！"
-    },
-    {
-      min: 90,
-      max: 100,
-      comment: "筋金入りのマーベルファン！"
-    }
-  ];
-  
-  function updateExperience() {
-  
-    const total = experienceChecks.length;
-  
-    let checkedCount = 0;
-  
-    experienceChecks.forEach(function(check) {
-      if (check.checked) {
-        checkedCount++;
-      }
-    });
-  
-    const percentage = Math.round((checkedCount / total) * 100);
-  
-    experienceDisplay.textContent = percentage + "%";
-  
-    const result = experienceComments.find(function(item) {
-      return percentage >= item.min && percentage <= item.max;
-    });
-  
-    if (result) {
-      experienceCommentDisplay.textContent = result.comment;
+    if (percentage <= 40) {
+      return "立派なマーベルファン！";
     }
   
+    if (percentage <= 50) {
+      return "なかなかのマーベル通！";
+    }
+  
+    if (percentage <= 60) {
+      return "マーベル愛が深まってきた！";
+    }
+  
+    if (percentage <= 70) {
+      return "筋金入りのマーベルファン！";
+    }
+  
+    if (percentage <= 80) {
+      return "マーベルの世界を知り尽くす強者！";
+    }
+  
+    if (percentage <= 90) {
+      return "アベンジャーズ級のマーベル愛！";
+    }
+  
+    return "YOU ARE A MARVEL LEGEND!";
   }
   
+
+
+// 経験値を計算して表示
+function updateExperience() {
+
+  let totalPoints = 0;
+
   experienceChecks.forEach(function(check) {
-    check.addEventListener("change", updateExperience);
+
+    if (check.checked) {
+      totalPoints += Number(check.dataset.points);
+    }
+
   });
-  
-  updateExperience();
+
+  // 合計ポイントを経験値％として表示
+  experienceDisplay.textContent = totalPoints + "%";
+
+  // 経験値に応じたコメントを表示
+  experienceCommentDisplay.textContent =
+    getExperienceComment(totalPoints);
+
+}
 
 
+// チェック変更時に再計算
+experienceChecks.forEach(function(check) {
+
+  check.addEventListener("change", updateExperience);
+
+});
+
+
+// 初期表示
+updateExperience();
+
+
+/* 画像トリミング機能 */
+// 画像トリミング処理を作成する関数
+function setupCropEditor(config) {
+    const fileInput = document.getElementById(config.input);
+    const displayImage = document.getElementById(config.output);
+    const editor = document.getElementById(config.editor);
+    const instruction = document.getElementById(config.instruction);
+    const stage = document.getElementById(config.stage);
+    const cropImage = document.getElementById(config.image);
+    const zoomSlider = document.getElementById(config.zoom);
+    const confirmButton = document.getElementById(config.confirm);
+    const cancelButton = document.getElementById(config.cancel);
+
+    let originalImage = new Image();
+    let imageUrl = null;
+
+    let baseScale = 1;
+    let zoom = 1;
+    let imageScale = 1;
+    let imageLeft = 0;
+    let imageTop = 0;
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    // 画像の位置を調整
+    function updateImagePosition() {
+        const stageWidth = stage.clientWidth;
+        const stageHeight = stage.clientHeight;
+
+        const imageWidth = originalImage.naturalWidth * imageScale;
+        const imageHeight = originalImage.naturalHeight * imageScale;
+
+        // 画像がトリミング範囲からはみ出さないようにする
+        imageLeft = Math.min(0, Math.max(stageWidth - imageWidth, imageLeft));
+        imageTop = Math.min(0, Math.max(stageHeight - imageHeight, imageTop));
+
+        cropImage.style.width = imageWidth + "px";
+        cropImage.style.height = imageHeight + "px";
+        cropImage.style.left = imageLeft + "px";
+        cropImage.style.top = imageTop + "px";
+    }
+
+    // ズーム変更
+    function updateZoom() {
+        const stageWidth = stage.clientWidth;
+        const stageHeight = stage.clientHeight;
+
+        const oldScale = imageScale;
+        zoom = Number(zoomSlider.value);
+
+        imageScale = baseScale * zoom;
+
+        // 中央を基準に拡大・縮小
+        const centerX = stageWidth / 2;
+        const centerY = stageHeight / 2;
+
+        const ratio = imageScale / oldScale;
+
+        imageLeft = centerX - (centerX - imageLeft) * ratio;
+        imageTop = centerY - (centerY - imageTop) * ratio;
+
+        updateImagePosition();
+    }
+
+    // ファイル選択
+    fileInput.addEventListener("change", function(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("画像ファイルを選択してください。");
+            fileInput.value = "";
+            return;
+        }
+
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+        }
+
+        imageUrl = URL.createObjectURL(file);
+
+        originalImage = new Image();
+
+        originalImage.onload = function() {
+            editor.style.display = "block";
+
+            requestAnimationFrame(function() {
+                const stageWidth = stage.clientWidth;
+                const stageHeight = stage.clientHeight;
+
+                // トリミング範囲を覆うサイズに調整
+                baseScale = Math.max(
+                    stageWidth / originalImage.naturalWidth,
+                    stageHeight / originalImage.naturalHeight
+                );
+
+                zoomSlider.value = 1;
+                zoom = 1;
+                imageScale = baseScale;
+
+                imageLeft = (stageWidth - originalImage.naturalWidth * imageScale) / 2;
+                imageTop = (stageHeight - originalImage.naturalHeight * imageScale) / 2;
+
+                cropImage.src = imageUrl;
+
+                cropImage.style.position = "absolute";
+                cropImage.style.maxWidth = "none";
+                cropImage.style.maxHeight = "none";
+                cropImage.style.display = "block";
+                cropImage.style.pointerEvents = "none";
+
+                updateImagePosition();
+
+                instruction.style.display = "block";
+            });
+        };
+
+        originalImage.onerror = function() {
+            alert("画像を読み込めませんでした。");
+            URL.revokeObjectURL(imageUrl);
+            imageUrl = null;
+            fileInput.value = "";
+        };
+
+        originalImage.src = imageUrl;
+    });
+
+    // ズームスライダー
+    zoomSlider.addEventListener("input", updateZoom);
+
+    // 画像をドラッグして移動
+    stage.addEventListener("pointerdown", function(event) {
+        if (!originalImage.naturalWidth) return;
+
+        isDragging = true;
+
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+
+        startLeft = imageLeft;
+        startTop = imageTop;
+
+        stage.setPointerCapture(event.pointerId);
+    });
+
+    stage.addEventListener("pointermove", function(event) {
+        if (!isDragging) return;
+
+        imageLeft = startLeft + (event.clientX - dragStartX);
+        imageTop = startTop + (event.clientY - dragStartY);
+
+        updateImagePosition();
+    });
+
+    function stopDragging() {
+        isDragging = false;
+    }
+
+    stage.addEventListener("pointerup", stopDragging);
+    stage.addEventListener("pointercancel", stopDragging);
+
+    // トリミング確定
+    confirmButton.addEventListener("click", function() {
+        if (!originalImage.naturalWidth) return;
+
+        const stageWidth = stage.clientWidth;
+        const stageHeight = stage.clientHeight;
+
+        const sourceX = -imageLeft / imageScale;
+        const sourceY = -imageTop / imageScale;
+
+        const sourceWidth = stageWidth / imageScale;
+        const sourceHeight = stageHeight / imageScale;
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 1200;
+        canvas.height = Math.round(1200 * stageHeight / stageWidth);
+
+        const context = canvas.getContext("2d");
+
+        context.drawImage(
+            originalImage,
+            sourceX,
+            sourceY,
+            sourceWidth,
+            sourceHeight,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        displayImage.src = canvas.toDataURL("image/png");
+        displayImage.style.display = "block";
+
+        editor.style.display = "none";
+        instruction.style.display = "none";
+
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+            imageUrl = null;
+        }
+
+        fileInput.value = "";
+    });
+
+    // キャンセル
+    cancelButton.addEventListener("click", function() {
+        editor.style.display = "none";
+        instruction.style.display = "none";
+
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+            imageUrl = null;
+        }
+
+        fileInput.value = "";
+    });
+}
+
+
+// アイコン画像のトリミング設定
+setupCropEditor({
+    input: "icon-input",
+    output: "display-icon",
+    editor: "icon-crop-editor",
+    instruction: "icon-crop-instruction",
+    stage: "icon-crop-stage",
+    image: "icon-crop-image",
+    zoom: "icon-crop-zoom",
+    confirm: "icon-crop-confirm",
+    cancel: "icon-crop-cancel"
+});
+
+
+// イラスト画像のトリミング設定
+setupCropEditor({
+    input: "art-image-input",
+    output: "display-art-image",
+    editor: "art-crop-editor",
+    instruction: "art-crop-instruction",
+    stage: "art-crop-stage",
+    image: "art-crop-image",
+    zoom: "art-crop-zoom",
+    confirm: "art-crop-confirm",
+    cancel: "art-crop-cancel"
+});
 
 /* =========================
    カード画像の生成
@@ -229,7 +444,7 @@ async function createCardImage() {
     }
   
     const blob = await htmlToImage.toBlob(card, {
-      pixelRatio: 2,
+      pixelRatio: 4,
       cacheBust: true,
       backgroundColor: "#ffffff"
     });
@@ -273,7 +488,8 @@ async function createCardImage() {
   
       setTimeout(function() {
         URL.revokeObjectURL(url);
-      }, 1000);
+        }, 60000);
+  
   
       actionMessage.textContent = "PNG画像を保存しました！";
   
@@ -352,7 +568,7 @@ async function createCardImage() {
   
         setTimeout(function() {
           URL.revokeObjectURL(url);
-        }, 1000);
+        }, 6000);
   
         // Xの投稿画面を開く
         const intentURL =

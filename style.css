@@ -54,7 +54,7 @@
     position: absolute;
     z-index: 2;
     color: #222222;
-    font-size: clamp(8px, 1.2vw, 15px);
+    font-size: clamp(6px, 1.2vw, 13px);
     font-weight: bold;
     line-height: 1.3;
     text-align: left;
@@ -72,49 +72,68 @@
     display: none;
     position: absolute;
     z-index: 3;
-    top: 11.5%;
-    left: 3%;
+    top: 15.5%;
+    left: 7%;
     width: 18%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
+    border: 2px solid #db0101;
   }
   
   /* ニックネーム */
   .name-field {
-    top: 12.2%;
-    left: 25%;
+    top: 16.2%;
+    left: 42.5%;
     width: 48%;
     color: #ffffff;
     font-weight: 900;
+    font-style: italic;
   }
   
   /* 誕生日 */
   .birthday-field {
-    top: 15.2%;
-    left: 32%;
-    width: 10%;
+    top: 20.4%;
+    left: 35.2%;
+    width: 12%;
+    font-style: italic;
+    font-size: 11px;
+    color: #db0101;
+    text-align: center;
   }
   
   /* 血液型 */
   .blood-field {
-    top: 15.2%;
-    left: 55%;
+    top: 20.4%;
+    left: 58.5%;
     width: 10%;
+    font-style: italic;
+    font-size: 11px;
+    color: #db0101;
+    text-align: center;
   }
   
   /* 性別 */
   .gender-field {
-    top: 15.2%;
-    left: 80%;
-    width: 15%;
+    top: 20.4%;
+    left: 78.8%;
+    width: 14.3%;
+    font-style: italic;
+    font-size: 11px;
+    color: #db0101;
+    text-align: center;
   }
   
   /* 一言自己紹介 */
   .intro-field {
-    top: 17.5%;
-    left: 36%;
-    width: 58%;
+    top: 23.6%;
+    left: 40%;
+    width: 52%;
+    font-style: italic;
+    font-size: 11px;
+    color: #db0101;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   
@@ -124,39 +143,59 @@
   
   /* 一番好きなキャラクター */
   .character-field {
-    top: 31.5%;
-    left: 10%;
-    width: 40%;
+    top: 33.3%;
+    left: 11%;
+    width: 37.5%;
+    font-size: 11px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* 一番好きな俳優・声優 */
   .actor-field {
-    top: 31.5%;
-    left: 55%;
-    width: 40%;
+    top: 33.3%;
+    left: 52.4%;
+    width: 37.5%;
+    font-size: 11px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* マーベル推しコンビ */
   .pair-field {
-    top: 38%;
-    left: 10%;
-    width: 40%;
+    top: 39.5%;
+    left: 11%;
+    width: 37.5%;
+    font-size: 11px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* 好きになったキッカケ */
   .trigger-field {
-    top: 38%;
-    left: 55%;
-    width: 40%;
+    top: 39.5%;
+    left: 52.4%;
+    width: 37.5%;
+    font-size: 11px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* 好きなマーベルTOP3 */
   .top3-field {
     top: 45.5%;
-    left: 10%;
-    width: 80%;
+    left: 11%;
+    width: 78.5%;
     display: flex;
     gap: 3%;
+    font-size: 8px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   .top3-field span {
@@ -165,25 +204,37 @@
   
   /* その他の好きなキャラ・俳優・声優 */
   .other-actors-field {
-    top: 51.5%;
-    left: 10%;
-    width: 85%;
+    top: 51.4%;
+    left: 11%;
+    width: 78%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* その他の好きな監督・アーティスト */
   .other-artists-field {
-    top: 56%;
-    left: 10%;
-    width: 85%;
+    top: 56.4%;
+    left: 11%;
+    width: 78%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* 好きなセリフ */
   .quote-field {
-    top: 61%;
-    left: 10%;
+    top: 62%;
+    left: 11%;
     width: 68%;
     color: #d00000;
     font-weight: 900;
+    font-size: 11px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   
@@ -193,30 +244,46 @@
   
   /* よくプレイするゲーム */
   .game-field {
-    top: 72.5%;
-    left: 30%;
-    width: 65%;
+    top: 70.1%;
+    left: 32%;
+    width: 26%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* フレンド追加 */
   .friend-field {
-    top: 72.5%;
-    left: 60%;
-    width: 30%;
+    top: 70.05%;
+    left: 70%;
+    width: 20%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* よくするコスプレ */
   .cosplay-field {
-    top: 76.5%;
-    left: 30%;
-    width: 50%;
+    top: 73.7%;
+    left: 32%;
+    width: 39.5%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* よく描くイラスト */
   .illustration-field {
-    top: 81%;
-    left: 30%;
-    width: 50%;
+    top: 77.5%;
+    left: 32%;
+    width: 39.5%;
+    font-size: 9px;
+    font-style: italic;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke;
   }
   
   /* 投稿イラスト画像 */
@@ -224,11 +291,13 @@
     display: none;
     position: absolute;
     z-index: 3;
-    top: 76%;
-    left: 82%;
-    width: 17%;
-    height: 6%;
+    top: 72.9%;
+    left: 74%;
+    width: 17.3%;
+    height: 6.7%;
     object-fit: cover;
+    border-radius: 8%;
+    border: 1px solid #db0101;
   }
   
   
@@ -237,21 +306,24 @@
   ========================= */
   
   .experience-field {
-    top: 86.5%;
-    left: 33%;
+    top: 82.2%;
+    left: 33.4%;
     width: 14%;
     color: #d00000;
     font-size: clamp(12px, 2.5vw, 25px);
     font-weight: 900;
     text-align: center;
+    font-family: system-ui;
   }
   
   .experience-comment-field {
-    top: 87%;
-    left: 55%;
+    top: 83.1%;
+    left: 54%;
     width: 40%;
     color: #d00000;
-    font-weight: normal;
+    font-weight: bold;
+    font-family: 'AdobeClean-Bold';
+    text-align: center;
   }
   
   
@@ -260,11 +332,16 @@
   ========================= */
   
   .message-field {
-    top: 92%;
+    top: 90.3%;
     left: 10%;
-    width: 80%;
+    width: 82%;
     color: #000000;
     font-weight: bold;
+    font-size: 11px;
+    font-style: italic;
+    line-height: 18px;
+    -webkit-text-stroke: 3px #ffffff;
+    paint-order: stroke;
   }
   
   
@@ -492,6 +569,150 @@ body {
       order: 3;
     }
   }
+
+
+/* =========================
+   イラスト画像トリミング
+========================= */
+
+.crop-editor {
+    display: none;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+  }
   
+  
+.crop-stage {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    margin: 15px auto;
+    overflow: hidden;
+    background: #222;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  /* イラスト画像のトリミング画面だけ横長にする */
+  #art-crop-stage {
+    aspect-ratio: 16 / 9;
+    max-width: 500px;
+}
+  
+  .crop-stage:active {
+    cursor: grabbing;
+  }
+  
+  .crop-stage img {
+    position: absolute;
+    max-width: none;
+    max-height: none;
+    user-select: none;
+    pointer-events: none;
+  }
+  
+  #crop-zoom {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+  }
+  
+  .crop-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+  
+  .crop-buttons button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  #crop-confirm {
+    background: #d00000;
+    color: white;
+  }
+  
+  #crop-cancel {
+    background: #dddddd;
+    color: #222222;
+  }
+  
+  
+/* =========================
+   MARVEL PLAYER 階層デザイン
+========================= */
+
+/* 親項目 */
+.player-group {
+    margin-top: 22px;
+    padding: 0 0 22px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .player-group:last-child {
+    border-bottom: none;
+  }
+  
+  /* 子項目 */
+  .player-subgroup {
+    margin: 18px 0 0 18px;
+    padding: 12px 0 0 15px;
+    border-left: 3px solid #dddddd;
+  }
+  
+  /* 子項目のラベル */
+  .player-subgroup label {
+    margin-top: 0;
+    font-size: 14px;
+    color: #555555;
+  }
+  
+  /* 子項目の入力欄 */
+  .player-subgroup input[type="text"] {
+    background: #fafafa;
+  }
+  
+  /* 子項目の画像アップロード */
+  .player-subgroup input[type="file"] {
+    margin-bottom: 10px;
+  }
+
+  
+  /* マーベル経験値の説明文 */
+.experience-description {
+    margin: 12px 0 20px;
+    padding: 14px 16px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+  }
+  
+  .experience-description p {
+    margin: 0 0 8px;
+  }
+  
+  .experience-description p:last-child {
+    margin-bottom: 0;
+  }
+
+
+/* 誕生日入力欄 */
+.birthday-input-group {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .birthday-input-group select {
+    flex: 1;
+  }
   
   
