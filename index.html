@@ -32,10 +32,21 @@
 
     <!-- 基本プロフィール -->
     <div id="display-name" class="card-field name-field"></div>
+    <!-- 職業・属性 -->
+    <div id="display-badge" class="card-field badge-field"></div>
     <div id="display-birthday" class="card-field birthday-field"></div>
     <div id="display-blood" class="card-field blood-field"></div>
     <div id="display-gender" class="card-field gender-field"></div>
     <div id="display-intro" class="card-field intro-field"></div>
+
+    <!-- マーベル経験値 -->
+    <div id="display-experience" class="card-field experience-field">0%</div>
+    <div id="display-experience-comment" class="card-field experience-comment-field">
+      まだ見ぬマーベルの世界へ
+    </div>
+    
+    <!-- ファンタイプ -->
+    <div id="display-fan-type" class="card-field fan-type-field"></div>
 
     <!-- MARVEL FAVORITE -->
     <div id="display-character" class="card-field character-field"></div>
@@ -73,12 +84,6 @@
     alt="投稿イラスト"
     style="display: none;"
     >
-
-    <!-- マーベル経験値 -->
-    <div id="display-experience" class="card-field experience-field">0%</div>
-    <div id="display-experience-comment" class="card-field experience-comment-field">
-        まだ見ぬマーベルの世界へ
-    </div>
 
     <!-- 最後に一言 -->
     <div id="display-message" class="card-field message-field"></div>
@@ -133,6 +138,13 @@
 
       <label for="name-input">名前（ニックネーム）</label>
       <input type="text" id="name-input" placeholder="ニックネーム">
+
+      <label for="badge-input">職業・属性</label>
+      <input
+            type="text"
+            id="badge-input"
+            placeholder="コスプレイヤー、イラストレーター、YouTuberなど、無記入でもOK"
+            >
 
       <label>誕生日</label>
 
@@ -206,6 +218,94 @@
       <textarea id="intro-input" placeholder="自己紹介を入力してください"></textarea>
     </section>
 
+    <!-- マーベル経験値 -->
+<section class="form-section">
+  <h3>マーベル経験値チェック</h3>
+
+  <p class="experience-note">
+    この経験値は、ファン同士で競い合ったり、知識や熱量の優劣を決めたりするものではありません。<br>
+    マーベルの楽しみ方や熱量は人それぞれ。<br>
+    自分と近いスタイルのファンを見つけたり、楽しみ方を知ったりするための、交流の目安として活用してください！</p>
+
+  <!-- マーベルファン歴 -->
+  <h4>マーベルファン歴</h4>
+  <p>マーベルファン歴を一つ選択してください。</p>
+
+  <div class="experience-options">
+    <label>
+      <input type="radio" name="fan-history" class="fan-history-check" value="0" checked>
+      マーベルファン歴10年未満
+    </label>
+
+    <label>
+      <input type="radio" name="fan-history" class="fan-history-check" value="5">
+      マーベルファン歴10年以上
+    </label>
+
+    <label>
+      <input type="radio" name="fan-history" class="fan-history-check" value="8">
+      マーベルファン歴20年以上
+    </label>
+
+    <label>
+      <input type="radio" name="fan-history" class="fan-history-check" value="10">
+      マーベルファン歴30年以上
+    </label>
+
+    <label>
+      <input type="radio" name="fan-history" class="fan-history-check" value="15">
+      マーベルファン歴40年以上
+    </label>
+  </div>
+
+    <!-- 経験値チェック -->
+    <h4>マーベル経験値</h4>
+    <p>当てはまる項目に全てチェックを入れてください。</p>
+  
+    <div class="experience-options">
+  
+      <label><input type="checkbox" class="experience-check" data-types="movie" data-points="1"> マーベル映画を一回は観たことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="movie" data-points="2"> マーベル映画を5作品以上観たことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="movie" data-points="4"> MCU映画作品のみをほぼ全て視聴済み</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="movie" data-points="5"> MCU作品をドラマ・アニメも含めほぼ全て視聴済み</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="movie" data-points="7"> MCU・SSU・旧20世紀FOXなどマーベル作品をほぼ全て視聴済み</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="collector" data-points="1"> マーベルのグッズを買ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="collector" data-points="4"> ホットトイズなどの本格的なフィギュアを買ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="collector" data-points="11"> 10万円以上の大型スタチューなどを買ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event" data-points="2"> コミコンに行ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event" data-points="4"> コミコンでセレブ撮影会やサイン会に参加したことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="comic" data-points="7"> コミコンのアーティストアレイでコミッションを依頼したことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="game" data-points="1"> マーベル関連のゲームをプレイしたことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="game" data-points="5"> マーベル関連のゲームを1年以上長くプレイしたことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="comic" data-points="2"> ジャンプやKADOKAWAなど日本原作のマーベルコミックを読んだことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="comic" data-points="4"> 翻訳版の原作コミックを読んだことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="comic" data-points="8"> 翻訳前の原作コミックを読んだことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event collector" data-points="3"> マーベルポップアップストアや限定コラボカフェなどに行ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event" data-points="5"> 展示会やコンサートなど特別なイベントに行ったことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event" data-points="11"> 映画の撮影スポットなど聖地巡礼をしたことがある</label>
+  
+      <label><input type="checkbox" class="experience-check" data-types="event" data-points="8"> アベンジャーズ・キャンパスなどマーベルテーマエリアやアトラクションに行った（乗った）ことがある</label>
+  
+    </div>
+  </section>
 
     <!-- MARVEL FAVORITE -->
     <section class="form-section">
@@ -331,102 +431,6 @@
   
   </section>
   
-
-
-    <!-- MARVEL経験値 -->
-    <section class="form-section">
-      <h3>マーベル経験値チェック</h3>
-
-      <p>
-        当てはまる項目全てにチェックを入れて、あなたのマーベル経験値を確認してみましょう！
-      </p>
-
-      <div class="experience-description">
-        <p>
-            この経験値は、ファン同士で競い合ったり、知識や熱量の優劣を決めたりするものではありません。<br>
-          マーベルの楽しみ方や熱量は人それぞれ。<br>
-          自分と近いスタイルのファンを見つけたり、楽しみ方を知ったりするための、交流の目安として活用してください！
-        </p>
-      </div>
-
-      
-<div class="experience-options">
-
-    <label>
-      <input type="checkbox" class="experience-check" data-points="2">
-      マーベル映画を一回は観たことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="3">
-      マーベル映画を5作品以上観たことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="8">
-      MCU映画作品のみをほぼ全て視聴済み
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="10">
-      MCU作品をドラマ・アニメも含めほぼ全て視聴済み
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="10">
-      MCU・SSU・旧20世紀FOXなどマーベル作品をほぼ全て視聴済み
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="3">
-      マーベルのグッズを買ったことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="5">
-      ホットトイズなどの本格的なフィギュアを買ったことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="5">
-      コミコンに行ったことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="7">
-      コミコンでセレブ撮影会やサイン会に参加したことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="5">
-      マーベル関連のゲームをプレイしたことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="5">
-      翻訳版の原作コミックや日本原作のマーベルコミックを読んだことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="7">
-      翻訳前の原作コミックを読んだことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="15">
-      映画の撮影スポットなど聖地巡礼をしたことがある
-    </label>
-  
-    <label>
-      <input type="checkbox" class="experience-check" data-points="15">
-      アベンジャーズ・キャンパスなどマーベルテーマエリアやアトラクションに行った（乗った）ことがある
-    </label>
-  
-  </div>
-  
-    </section>
-
-
     <!-- 最後に一言 -->
     <section class="form-section">
       <h3>最後に一言！</h3>

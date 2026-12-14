@@ -5,6 +5,7 @@
 
 const fieldBindings = [
     ["name-input", "display-name", "ニックネーム"],
+    ["badge-input", "display-badge", ""],
     ["blood-input", "display-blood", ""],
     ["gender-input", "display-gender", ""],
     ["intro-input", "display-intro", ""],
@@ -85,96 +86,171 @@ birthdayDay.addEventListener("change", updateBirthday);
 updateBirthday();
   
   
+
+
 /* =========================
-   マーベル経験値の計算
+   マーベル経験値・ファンタイプの計算
 ========================= */
 
 const experienceChecks = document.querySelectorAll(".experience-check");
+const fanHistoryChecks = document.querySelectorAll(".fan-history-check");
 
 const experienceDisplay = document.getElementById("display-experience");
 const experienceCommentDisplay = document.getElementById("display-experience-comment");
+const fanTypeDisplay = document.getElementById("display-fan-type");
+
 
 // 経験値に応じたコメント
 function getExperienceComment(percentage) {
 
-    if (percentage === 0) {
-      return "まだ見ぬマーベルの世界へ！";
-    }
-  
-    if (percentage <= 10) {
-      return "マーベルの世界に足を踏み入れた！";
-    }
-  
-    if (percentage <= 20) {
-      return "ヒーローたちの物語を知り始めた！";
-    }
-  
-    if (percentage <= 30) {
-      return "マーベルの魅力に目覚めた！";
-    }
-  
-    if (percentage <= 40) {
-      return "立派なマーベルファン！";
-    }
-  
-    if (percentage <= 50) {
-      return "なかなかのマーベル通！";
-    }
-  
-    if (percentage <= 60) {
-      return "マーベル愛が深まってきた！";
-    }
-  
-    if (percentage <= 70) {
-      return "筋金入りのマーベルファン！";
-    }
-  
-    if (percentage <= 80) {
-      return "マーベルの世界を知り尽くす強者！";
-    }
-  
-    if (percentage <= 90) {
-      return "アベンジャーズ級のマーベル愛！";
-    }
-  
-    return "YOU ARE A MARVEL LEGEND!";
+  if (percentage === 0) {
+    return "まだ見ぬマーベルの世界へ！";
   }
-  
+
+  if (percentage <= 10) {
+    return "マーベルの世界に足を踏み入れた！";
+  }
+
+  if (percentage <= 20) {
+    return "ヒーローたちの物語を知り始めた！";
+  }
+
+  if (percentage <= 30) {
+    return "マーベルの魅力に目覚めた！";
+  }
+
+  if (percentage <= 40) {
+    return "立派なマーベルファン！";
+  }
+
+  if (percentage <= 50) {
+    return "なかなかのマーベル通！";
+  }
+
+  if (percentage <= 60) {
+    return "マーベル愛が深まってきた！";
+  }
+
+  if (percentage <= 70) {
+    return "筋金入りのマーベルファン！";
+  }
+
+  if (percentage <= 80) {
+    return "マーベルの世界を知り尽くす強者！";
+  }
+
+  if (percentage <= 90) {
+    return "アベンジャーズ級のマーベル愛！";
+  }
+
+  return "YOU ARE A LEGENDARY MARVEL FAN!";
+}
 
 
-// 経験値を計算して表示
+// ファンタイプ設定
+const fanTypeSettings = [
+  { key: "movie", name: "映画タイプ" },
+  { key: "comic", name: "コミックタイプ" },
+  { key: "collector", name: "コレクタータイプ" },
+  { key: "event", name: "イベントタイプ" },
+  { key: "game", name: "ゲームタイプ" }
+];
+
+
+// 経験値・ファンタイプ更新
 function updateExperience() {
 
+  // チェックされた項目のポイントを合計
   let totalPoints = 0;
 
   experienceChecks.forEach(function(check) {
 
     if (check.checked) {
-      totalPoints += Number(check.dataset.points);
+      totalPoints += Number(check.dataset.points || 0);
     }
 
   });
 
-  // 合計ポイントを経験値％として表示
-  experienceDisplay.textContent = totalPoints + "%";
 
-  // 経験値に応じたコメントを表示
-  experienceCommentDisplay.textContent =
-    getExperienceComment(totalPoints);
+  // ファン歴ポイント
+  const selectedHistory = document.querySelector(
+    'input[name="fan-history"]:checked'
+  );
+
+  const historyPoints = selectedHistory
+    ? Number(selectedHistory.value)
+    : 0;
+
+
+  // 総合経験値（最大100％）
+  const percentage = Math.min(
+    totalPoints + historyPoints,
+    100
+  );
+
+  experienceDisplay.textContent = percentage + "%";
+
+
+  // 経験値コメント
+  const experienceComment = getExperienceComment(percentage);
+
+
+  // ファンタイプ計算
+  const fanTypeResults = fanTypeSettings.map(function(type) {
+
+    let totalTypeCount = 0;
+    let checkedTypeCount = 0;
+
+    experienceChecks.forEach(function(check) {
+
+      const types = (check.dataset.types || "").split(/\s+/);
+
+      if (types.includes(type.key)) {
+
+        totalTypeCount++;
+
+        if (check.checked) {
+          checkedTypeCount++;
+        }
+
+      }
+
+    });
+
+    const typePercentage = totalTypeCount === 0
+      ? 0
+      : Math.round((checkedTypeCount / totalTypeCount) * 100);
+
+    return type.name + "：" + typePercentage + "%";
+
+  });
+
+
+  // 経験値コメント表示
+experienceCommentDisplay.textContent = experienceComment;
+
+// ファンタイプ表示
+fanTypeDisplay.textContent = fanTypeResults.join(" ／ ");
 
 }
 
 
-// チェック変更時に再計算
+// チェックボックスの変更を監視
 experienceChecks.forEach(function(check) {
-
   check.addEventListener("change", updateExperience);
+});
 
+
+// ファン歴ラジオボタンの変更を監視
+fanHistoryChecks.forEach(function(check) {
+  check.addEventListener("change", updateExperience);
 });
 
 
 // 初期表示
 updateExperience();
+
+
 
 
 /* 画像トリミング機能 */

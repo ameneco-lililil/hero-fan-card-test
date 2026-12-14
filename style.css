@@ -72,9 +72,9 @@
     display: none;
     position: absolute;
     z-index: 3;
-    top: 15.5%;
-    left: 7%;
-    width: 18%;
+    top: 12.8%;
+    left: 8%;
+    width: 16.5%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
@@ -83,17 +83,30 @@
   
   /* ニックネーム */
   .name-field {
-    top: 16.2%;
+    top: 13.9%;
     left: 42.5%;
     width: 48%;
     color: #ffffff;
     font-weight: 900;
     font-style: italic;
   }
+
+  /* 職業・属性 */
+.badge-field {
+  top: 14.1%;
+    left: 74.2%;
+    width: 19%;
+    color: #c90000;
+    font-size: clamp(7px, 1vw, 10px);
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
   
   /* 誕生日 */
   .birthday-field {
-    top: 20.4%;
+    top: 18%;
     left: 35.2%;
     width: 12%;
     font-style: italic;
@@ -104,7 +117,7 @@
   
   /* 血液型 */
   .blood-field {
-    top: 20.4%;
+    top: 18%;
     left: 58.5%;
     width: 10%;
     font-style: italic;
@@ -115,7 +128,7 @@
   
   /* 性別 */
   .gender-field {
-    top: 20.4%;
+    top: 18%;
     left: 78.8%;
     width: 14.3%;
     font-style: italic;
@@ -126,7 +139,7 @@
   
   /* 一言自己紹介 */
   .intro-field {
-    top: 23.6%;
+    top: 21.2%;
     left: 40%;
     width: 52%;
     font-style: italic;
@@ -135,6 +148,73 @@
     -webkit-text-stroke: 4px #ffffff;
     paint-order: stroke;
   }
+
+  /* =========================
+     マーベル経験値
+  ========================= */
+  
+  .experience-field {
+    top: 25.5%;
+    left: 33.4%;
+    width: 14%;
+    color: #d00000;
+    font-size: clamp(12px, 2.5vw, 25px);
+    font-weight: 900;
+    text-align: center;
+    font-family: system-ui;
+  }
+  
+  .experience-comment-field {
+    top: 26.5%;
+    left: 54%;
+    width: 40%;
+    color: #d00000;
+    font-weight: bold;
+    font-family: 'AdobeClean-Bold';
+    text-align: center;
+  }
+
+    /* ファンタイプ */
+.fan-type-field {
+  top: 29.8%;
+    left: 18.3%;
+    width: 95%;
+    color: #d00000;
+    font-size: clamp(5px, 1.2vw, 7.4px);
+    font-weight: bold;
+    text-align: left;
+}
+
+  /* マーベル経験値の説明文 */
+.experience-note {
+  background-color: #fff7e6;
+  border-left: 4px solid #d71920;
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin: 12px 0 24px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #444;
+}
+
+/* マーベル経験値の説明文 */
+.experience-description {
+  margin: 12px 0 20px;
+  padding: 14px 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.experience-description p {
+  margin: 0 0 8px;
+}
+
+.experience-description p:last-child {
+  margin-bottom: 0;
+}
   
   
   /* =========================
@@ -143,7 +223,7 @@
   
   /* 一番好きなキャラクター */
   .character-field {
-    top: 33.3%;
+    top: 37.2%;
     left: 11%;
     width: 37.5%;
     font-size: 11px;
@@ -154,7 +234,7 @@
   
   /* 一番好きな俳優・声優 */
   .actor-field {
-    top: 33.3%;
+    top: 37.2%;
     left: 52.4%;
     width: 37.5%;
     font-size: 11px;
@@ -165,7 +245,7 @@
   
   /* マーベル推しコンビ */
   .pair-field {
-    top: 39.5%;
+    top: 43.4%;
     left: 11%;
     width: 37.5%;
     font-size: 11px;
@@ -176,7 +256,7 @@
   
   /* 好きになったキッカケ */
   .trigger-field {
-    top: 39.5%;
+    top: 43.4%;
     left: 52.4%;
     width: 37.5%;
     font-size: 11px;
@@ -187,7 +267,7 @@
   
   /* 好きなマーベルTOP3 */
   .top3-field {
-    top: 45.5%;
+    top: 49.8%;
     left: 11%;
     width: 78.5%;
     display: flex;
@@ -204,7 +284,7 @@
   
   /* その他の好きなキャラ・俳優・声優 */
   .other-actors-field {
-    top: 51.4%;
+    top: 55.1%;
     left: 11%;
     width: 78%;
     font-size: 9px;
@@ -215,7 +295,7 @@
   
   /* その他の好きな監督・アーティスト */
   .other-artists-field {
-    top: 56.4%;
+    top: 60.1%;
     left: 11%;
     width: 78%;
     font-size: 9px;
@@ -226,15 +306,16 @@
   
   /* 好きなセリフ */
   .quote-field {
-    top: 62%;
+    top: 65.8%;
     left: 11%;
-    width: 68%;
+    width: 65.3%;
     color: #d00000;
     font-weight: 900;
     font-size: 11px;
     font-style: italic;
     -webkit-text-stroke: 4px #ffffff;
     paint-order: stroke;
+    text-align: center;
   }
   
   
@@ -244,7 +325,7 @@
   
   /* よくプレイするゲーム */
   .game-field {
-    top: 70.1%;
+    top: 74.1%;
     left: 32%;
     width: 26%;
     font-size: 9px;
@@ -255,7 +336,7 @@
   
   /* フレンド追加 */
   .friend-field {
-    top: 70.05%;
+    top: 74.1%;
     left: 70%;
     width: 20%;
     font-size: 9px;
@@ -266,7 +347,7 @@
   
   /* よくするコスプレ */
   .cosplay-field {
-    top: 73.7%;
+    top: 77.7%;
     left: 32%;
     width: 39.5%;
     font-size: 9px;
@@ -277,7 +358,7 @@
   
   /* よく描くイラスト */
   .illustration-field {
-    top: 77.5%;
+    top: 81.4%;
     left: 32%;
     width: 39.5%;
     font-size: 9px;
@@ -291,7 +372,7 @@
     display: none;
     position: absolute;
     z-index: 3;
-    top: 72.9%;
+    top: 76.9%;
     left: 74%;
     width: 17.3%;
     height: 6.7%;
@@ -300,39 +381,12 @@
     border: 1px solid #db0101;
   }
   
-  
-  /* =========================
-     マーベル経験値
-  ========================= */
-  
-  .experience-field {
-    top: 82.2%;
-    left: 33.4%;
-    width: 14%;
-    color: #d00000;
-    font-size: clamp(12px, 2.5vw, 25px);
-    font-weight: 900;
-    text-align: center;
-    font-family: system-ui;
-  }
-  
-  .experience-comment-field {
-    top: 83.1%;
-    left: 54%;
-    width: 40%;
-    color: #d00000;
-    font-weight: bold;
-    font-family: 'AdobeClean-Bold';
-    text-align: center;
-  }
-  
-  
   /* =========================
      最後に一言
   ========================= */
   
   .message-field {
-    top: 90.3%;
+    top: 88.9%;
     left: 10%;
     width: 82%;
     color: #000000;
@@ -684,27 +738,6 @@ body {
     margin-bottom: 10px;
   }
 
-  
-  /* マーベル経験値の説明文 */
-.experience-description {
-    margin: 12px 0 20px;
-    padding: 14px 16px;
-    background: #f5f5f5;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.8;
-    color: #555;
-  }
-  
-  .experience-description p {
-    margin: 0 0 8px;
-  }
-  
-  .experience-description p:last-child {
-    margin-bottom: 0;
-  }
-
-
 /* 誕生日入力欄 */
 .birthday-input-group {
     display: flex;
@@ -714,5 +747,10 @@ body {
   .birthday-input-group select {
     flex: 1;
   }
+
+  .experience-comment-field {
+    white-space: pre-line;
+  }
+
   
   
