@@ -464,168 +464,6 @@
 
 
 /* =========================
-   入力フォーム左・プレビュー右
-========================= */
-
-body {
-    display: grid;
-    grid-template-columns: minmax(360px, 1fr) minmax(400px, 600px);
-    column-gap: 40px;
-    align-items: start;
-  
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 25px 30px;
-  }
-  
-  /* ページタイトル */
-  h1 {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    text-align: center;
-    margin-bottom: 25px;
-  }
-  
-  /* 入力フォーム：左側 */
-  .input-area {
-    grid-column: 1;
-    grid-row: 2;
-  
-    width: 100%;
-    max-width: none;
-    margin: 0;
-  }
-  
-  /* カードプレビュー：右側 */
-  .card {
-    grid-column: 2;
-    grid-row: 2;
-  
-    width: 100%;
-    max-width: 600px;
-  
-    position: sticky;
-    top: 20px;
-    align-self: start;
-  }
-  
-  /* =========================
-     画面が狭い場合
-  ========================= */
-  
-  @media (max-width: 850px) {
-  
-    body {
-      display: flex;
-      flex-direction: column;
-      padding: 20px 15px;
-    }
-  
-    h1 {
-      width: 100%;
-    }
-  
-    .card {
-      position: relative;
-      top: auto;
-      order: 1;
-      width: 100%;
-    }
-  
-    .input-area {
-      order: 2;
-      width: 100%;
-    }
-  
-  }
-
-
-/* =========================
-   画像操作ボタン
-========================= */
-
-
-/* =========================
-   画像操作ボタン
-========================= */
-
-.action-buttons {
-    width: 100%;
-    margin: 35px 0 30px;
-  
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .action-buttons button {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-  
-  .action-buttons button:hover {
-    opacity: 0.8;
-  }
-  
-  .action-buttons button:disabled {
-    opacity: 0.5;
-    cursor: wait;
-  }
-  
-  .download-button {
-    background: #222222;
-    color: #ffffff;
-  }
-  
-  .share-button {
-    background: #d90000;
-    color: #ffffff;
-  }
-  
-  #action-message {
-    margin: 0;
-    font-size: 13px;
-    text-align: center;
-  }
-  
-  
-  .download-button {
-    background: #222222;
-    color: #ffffff;
-  }
-  
-  .share-button {
-    background: #d90000;
-    color: #ffffff;
-  }
-  
-  #action-message {
-    margin: 0;
-    font-size: 13px;
-    text-align: center;
-  }
-  
-  /* 画面が狭い場合 */
-  @media (max-width: 850px) {
-    .action-buttons {
-      order: 2;
-      position: static;
-      width: 100%;
-    }
-  
-    .input-area {
-      order: 3;
-    }
-  }
-
-
-/* =========================
    イラスト画像トリミング
 ========================= */
 
@@ -752,5 +590,626 @@ body {
     white-space: pre-line;
   }
 
-  
-  
+
+
+
+/* =========================
+   MARVEL PERSONALITY TEST
+========================= */
+
+.personality-test {
+  width: 100%;
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+.personality-panel {
+  padding: 40px 30px;
+  background: #151923;
+  border: 1px solid #343b4b;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.personality-panel[hidden],
+.personality-test [hidden] {
+  display: none !important;
+}
+
+.personality-eyebrow {
+  margin: 0 0 12px;
+  color: #8e9bb5;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.personality-panel h2 {
+  margin: 0 0 20px;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 1px;
+}
+
+.personality-lead,
+.personality-result-lead {
+  line-height: 1.8;
+  color: #d5dbea;
+}
+
+.personality-note {
+  margin: 24px 0;
+  color: #9da8bd;
+  font-size: 13px;
+}
+
+.personality-primary-button {
+  display: inline-block;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 24px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #b32632;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.personality-primary-button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.personality-progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #b9c4d8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.personality-progress-track {
+  width: 100%;
+  height: 7px;
+  margin-bottom: 35px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #303849;
+}
+
+.personality-progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 10px;
+  background: #c63b48;
+  transition: width 0.25s ease;
+}
+
+.personality-question-title {
+  margin-bottom: 30px !important;
+  line-height: 1.7;
+  font-size: 21px !important;
+}
+
+.personality-options {
+  display: grid;
+  gap: 12px;
+}
+
+.personality-option {
+  width: 100%;
+  padding: 17px 20px;
+  border: 1px solid #414b60;
+  border-radius: 9px;
+  background: #202736;
+  color: #ffffff;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.personality-option:hover {
+  border-color: #d34a57;
+  background: #30394b;
+}
+
+.personality-option:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.personality-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.personality-back-button {
+  padding: 10px 18px;
+  border: 1px solid #59647a;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.personality-back-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+#personality-navigation-hint {
+  color: #929db2;
+  font-size: 11px;
+  text-align: right;
+}
+
+.personality-result-list {
+  display: grid;
+  gap: 15px;
+  margin: 30px 0 45px;
+}
+
+.personality-result-card {
+  padding: 22px;
+  border: 1px solid #414b60;
+  border-radius: 10px;
+  background: #202736;
+  text-align: left;
+}
+
+.personality-result-card.rank-1 {
+  border-color: #c7a45b;
+  background: #292a30;
+}
+
+.personality-result-rank {
+  margin-bottom: 8px;
+  color: #c7a45b;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.personality-result-name {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.personality-result-category {
+  margin-bottom: 12px;
+  color: #9da8bd;
+  font-size: 12px;
+}
+
+.personality-match-rate {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.personality-match-track {
+  height: 6px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #414b60;
+}
+
+.personality-match-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: #c63b48;
+}
+
+.personality-result-description {
+  margin: 12px 0 0;
+  color: #d0d7e5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.personality-axis-heading {
+  margin: 30px 0 20px;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.personality-axis-chart {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+
+.personality-axis-row {
+  display: grid;
+  grid-template-columns: 75px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.personality-axis-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #303849;
+}
+
+.personality-axis-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: #c63b48;
+}
+
+.personality-axis-value {
+  text-align: right;
+  font-weight: bold;
+}
+
+.personality-disclaimer {
+  margin-top: 30px;
+  color: #929db2;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.personality-error {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #b32632;
+  border-radius: 8px;
+  color: #ffb8bf;
+  background: #321b22;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .personality-test {
+    padding: 12px;
+    margin: 35px auto;
+  }
+
+  .personality-panel {
+    padding: 28px 18px;
+  }
+
+  .personality-question-title {
+    font-size: 18px !important;
+  }
+
+  .personality-option {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .personality-navigation {
+    align-items: flex-start;
+  }
+
+  .personality-axis-row {
+    grid-template-columns: 65px 1fr 35px;
+    gap: 7px;
+    font-size: 12px;
+  }
+}
+
+
+/* =========================
+   プロフィール作成エリア
+========================= */
+
+body {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(400px, 600px);
+  column-gap: 40px;
+  align-items: start;
+
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 25px 30px;
+}
+
+/* ページタイトル */
+h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* 入力欄とプレビューの共通親要素 */
+.profile-layout {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(400px, 600px);
+  column-gap: 40px;
+  align-items: start;
+}
+
+/* 左側：入力フォーム */
+.input-area {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* 右側：プロフィールカード */
+.card {
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  max-width: 600px;
+
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+/* ダウンロード・共有ボタン */
+.action-buttons {
+  grid-column: 1;
+  grid-row: 3;
+
+  width: 100%;
+  margin: 35px 0 30px;
+}
+
+/* 性格診断 */
+.personality-test {
+  grid-column: 1 / -1;
+  grid-row: 4;
+
+  width: 100%;
+  max-width: 900px;
+  margin: 50px auto;
+}
+
+/* =========================
+   スマートフォン表示
+========================= */
+
+@media (max-width: 850px) {
+
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+  }
+
+  h1 {
+    width: 100%;
+  }
+
+  .profile-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+
+  .card {
+    position: relative;
+    top: auto;
+    order: 1;
+    width: 100%;
+  }
+
+  .input-area {
+    order: 2;
+    width: 100%;
+  }
+
+  .action-buttons {
+    order: 3;
+    width: 100%;
+    position: static;
+  }
+
+  .personality-test {
+    order: 4;
+    width: 100%;
+    margin: 35px auto;
+  }
+}
+
+
+/* =========================
+   ダウンロード・共有ボタン
+   元のデザインに復元
+========================= */
+
+.action-buttons {
+  grid-column: 1;
+  grid-row: 3;
+
+  width: 100%;
+  margin: 35px 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-buttons button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.action-buttons button:hover {
+  opacity: 0.8;
+}
+
+.action-buttons button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* PNGダウンロード */
+.download-button {
+  background: #222222;
+  color: #ffffff;
+}
+
+/* X共有 */
+.share-button {
+  background: #d90000;
+  color: #ffffff;
+}
+
+/* メッセージ */
+#action-message {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* スマートフォン */
+@media (max-width: 850px) {
+  .action-buttons {
+    order: 3;
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    position: static;
+  }
+}
+
+
+/* =========================
+   HERO PERSONALITY TYPE
+========================= */
+
+.personality-hero-type {
+  margin: 35px 0 40px;
+  padding: 28px 22px;
+  border: 1px solid #59647a;
+  border-top: 3px solid #c7a45b;
+  border-radius: 10px;
+  background: #202736;
+  text-align: center;
+}
+
+.personality-type-eyebrow {
+  margin: 0 0 14px;
+  color: #c7a45b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.personality-type-title {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: clamp(23px, 4vw, 32px);
+  letter-spacing: 1.5px;
+}
+
+.personality-type-name {
+  margin: 0 0 18px;
+  color: #c7a45b;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.personality-type-description {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #d0d7e5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* =========================
+   5 AXIS RADAR CHART
+========================= */
+
+.personality-radar-chart {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 35px;
+}
+
+.personality-radar-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.personality-radar-grid {
+  fill: none;
+  stroke: #414b60;
+  stroke-width: 1;
+}
+
+.personality-radar-axis {
+  stroke: #414b60;
+  stroke-width: 1;
+}
+
+.personality-radar-area {
+  fill: rgba(198, 59, 72, 0.28);
+  stroke: #e05260;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.personality-radar-point {
+  fill: #ffffff;
+  stroke: #e05260;
+  stroke-width: 2;
+}
+
+.personality-radar-label {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.personality-radar-score {
+  fill: #c7a45b;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .personality-hero-type {
+    padding: 24px 16px;
+  }
+
+  .personality-type-description {
+    font-size: 13px;
+  }
+
+  .personality-radar-chart {
+    max-width: 360px;
+  }
+}
+
