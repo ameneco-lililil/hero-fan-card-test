@@ -16,6 +16,7 @@
        プロフィールカード
   ========================== -->
 
+  <div class="profile-layout">
   <div class="card" id="profile-card">
 
     <!-- 背景テンプレート -->
@@ -439,6 +440,7 @@
     </section>
 
   </div>
+</div>
 
 
   <!-- =========================
@@ -462,11 +464,115 @@
 
   
 
+  
+<!-- =========================
+     MARVEL PERSONALITY TEST
+========================= -->
+<section id="personality-test" class="personality-test">
+
+  <!-- スタート画面 -->
+  <div id="personality-start" class="personality-panel">
+    <p class="personality-eyebrow">HERO FAN CARD SPECIAL CONTENTS</p>
+    <h2>MARVEL PERSONALITY TEST</h2>
+    <p class="personality-lead">
+      10の質問に答えて、あなたと最も相性の近い
+      マーベルキャラクターを見つけよう！
+    </p>
+    <p class="personality-note">
+      正解・不正解はありません。直感で回答してください。
+    </p>
+    <button type="button" id="personality-start-button"
+      class="personality-primary-button">
+      DIAGNOSIS START
+    </button>
+  </div>
+
+  <!-- 質問画面 -->
+  <div id="personality-question-screen"
+    class="personality-panel" hidden>
+
+    <div class="personality-progress-info">
+      <span id="personality-question-number">QUESTION 01 / 20</span>
+      <span id="personality-progress-percent">5%</span>
+    </div>
+
+    <div class="personality-progress-track">
+      <div id="personality-progress-bar"
+        class="personality-progress-bar"></div>
+    </div>
+
+    <h2 id="personality-question-title"
+      class="personality-question-title"></h2>
+
+    <div id="personality-options"
+      class="personality-options"></div>
+
+    <div class="personality-navigation">
+      <button type="button" id="personality-back-button"
+        class="personality-back-button">
+        ← BACK
+      </button>
+      <span id="personality-navigation-hint">
+        選択肢を選ぶと次の質問に進みます
+      </span>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="personality-result-screen"
+    class="personality-panel" hidden>
+
+    <p class="personality-eyebrow">YOUR PERSONALITY RESULT</p>
+    <h2>YOUR MARVEL CHARACTER</h2>
+    <p class="personality-result-lead">
+      あなたに似ているマーベルキャラクター TOP 3
+    </p>
+
+    <div id="personality-result-list"
+      class="personality-result-list"></div>
+
+    <!-- ヒーロータイプ -->
+<div id="personality-hero-type"
+class="personality-hero-type"></div>
+
+<!-- 5軸レーダーチャート -->
+<h3 class="personality-axis-heading">
+YOUR HERO PROFILE
+</h3>
+<div id="personality-radar-chart"
+class="personality-radar-chart"></div>
+
+<!-- 8軸詳細グラフ -->
+<h3 class="personality-axis-heading">
+PERSONALITY DETAILS
+</h3>
+<div id="personality-axis-chart"
+class="personality-axis-chart"></div>
+
+    <p class="personality-disclaimer">
+      ※この診断はエンターテインメントを目的としたものであり、
+      性格を科学的に判定するものではありません。
+    </p>
+
+    <button type="button" id="personality-retry-button"
+      class="personality-primary-button">
+      RETRY DIAGNOSIS
+    </button>
+  </div>
+
+  <!-- エラー表示 -->
+  <p id="personality-error" class="personality-error"
+    role="alert" hidden></p>
+
+</section>
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
 
-<script src="hero_personality_diagnosis_v1.js"></script>
 <script src="script.js"></script>
+<script src="hero_personality_diagnosis_v1.js"></script>
+<script src="personality-test.js"></script>
 
 </body>
 </html>
