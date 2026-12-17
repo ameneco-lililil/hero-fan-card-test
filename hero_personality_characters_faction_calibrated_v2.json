@@ -33,7 +33,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": 4.4993
+      "matchingBias": 4.4993,
+      "workTitle": "アイアンマン"
     },
     {
       "id": "002",
@@ -51,7 +52,8 @@
         "責任感": 100
       },
       "faction": "hero",
-      "matchingBias": 2.269
+      "matchingBias": 2.269,
+      "workTitle": "キャプテン・アメリカ／ザ・ファースト・アベンジャー"
     },
     {
       "id": "003",
@@ -69,7 +71,8 @@
         "責任感": 96
       },
       "faction": "hero",
-      "matchingBias": 3.3161
+      "matchingBias": 3.3161,
+      "workTitle": "ファルコン＆ウィンター・ソルジャー"
     },
     {
       "id": "004",
@@ -87,7 +90,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": -5.0501
+      "matchingBias": -5.0501,
+      "workTitle": "ファルコン＆ウィンター・ソルジャー"
     },
     {
       "id": "005",
@@ -105,7 +109,8 @@
         "責任感": 84
       },
       "faction": "hero",
-      "matchingBias": 0.7455
+      "matchingBias": 0.7455,
+      "workTitle": "マイティ・ソー"
     },
     {
       "id": "006",
@@ -123,7 +128,8 @@
         "責任感": 78
       },
       "faction": "hero",
-      "matchingBias": -3.3964
+      "matchingBias": -3.3964,
+      "workTitle": "インクレディブル・ハルク"
     },
     {
       "id": "007",
@@ -141,7 +147,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": 0.4897
+      "matchingBias": 0.4897,
+      "workTitle": "シー・ハルク：ザ・アトーニー"
     },
     {
       "id": "008",
@@ -159,7 +166,8 @@
         "責任感": 96
       },
       "faction": "hero",
-      "matchingBias": 3.286
+      "matchingBias": 3.286,
+      "workTitle": "ブラック・ウィドウ"
     },
     {
       "id": "009",
@@ -177,7 +185,8 @@
         "責任感": 78
       },
       "faction": "hero",
-      "matchingBias": 1.0529
+      "matchingBias": 1.0529,
+      "workTitle": "ブラック・ウィドウ"
     },
     {
       "id": "010",
@@ -195,7 +204,8 @@
         "責任感": 98
       },
       "faction": "hero",
-      "matchingBias": -2.0431
+      "matchingBias": -2.0431,
+      "workTitle": "アベンジャーズ／エンドゲーム"
     },
     {
       "id": "011",
@@ -213,7 +223,8 @@
         "責任感": 78
       },
       "faction": "hero",
-      "matchingBias": 3.9604
+      "matchingBias": 3.9604,
+      "workTitle": "ホークアイ"
     },
     {
       "id": "012",
@@ -231,7 +242,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": 0.9555
+      "matchingBias": 0.9555,
+      "workTitle": "ドクター・ストレンジ"
     },
     {
       "id": "013",
@@ -249,7 +261,8 @@
         "責任感": 92
       },
       "faction": "hero",
-      "matchingBias": 2.8821
+      "matchingBias": 2.8821,
+      "workTitle": "アントマン"
     },
     {
       "id": "014",
@@ -267,7 +280,8 @@
         "責任感": 92
       },
       "faction": "hero",
-      "matchingBias": 1.3662
+      "matchingBias": 1.3662,
+      "workTitle": "アントマン＆ワスプ"
     },
     {
       "id": "015",
@@ -285,7 +299,8 @@
         "責任感": 94
       },
       "faction": "hero",
-      "matchingBias": 6.3897
+      "matchingBias": 6.3897,
+      "workTitle": "スパイダーマン：ノー・ウェイ・ホーム"
     },
     {
       "id": "016",
@@ -303,7 +318,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": 4.4697
+      "matchingBias": 4.4697,
+      "workTitle": "スパイダーマン：スパイダーバース"
     },
     {
       "id": "017",
@@ -321,7 +337,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": 3.4357
+      "matchingBias": 3.4357,
+      "workTitle": "スパイダーマン：アクロス・ザ・スパイダーバース"
     },
     {
       "id": "018",
@@ -339,7 +356,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": 4.5826
+      "matchingBias": 4.5826,
+      "workTitle": "スパイダーマン：スパイダーバース"
     },
     {
       "id": "019",
@@ -357,7 +375,8 @@
         "責任感": 74
       },
       "faction": "hero",
-      "matchingBias": -1.9524
+      "matchingBias": -1.9524,
+      "workTitle": "ヴェノム"
     },
     {
       "id": "020",
@@ -375,7 +394,8 @@
         "責任感": 100
       },
       "faction": "hero",
-      "matchingBias": 4.7193
+      "matchingBias": 4.7193,
+      "workTitle": "ブラックパンサー"
     },
     {
       "id": "021",
@@ -393,7 +413,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": 1.8931
+      "matchingBias": 1.8931,
+      "workTitle": "キャプテン・マーベル"
     },
     {
       "id": "022",
@@ -411,7 +432,8 @@
         "責任感": 55
       },
       "faction": "villain",
-      "matchingBias": 2.2919
+      "matchingBias": 2.2919,
+      "workTitle": "スパイダーマン"
     },
     {
       "id": "023",
@@ -429,7 +451,8 @@
         "責任感": 58
       },
       "faction": "villain",
-      "matchingBias": 4.4918
+      "matchingBias": 4.4918,
+      "workTitle": "スパイダーマン2"
     },
     {
       "id": "024",
@@ -447,7 +470,8 @@
         "責任感": 34
       },
       "faction": "villain",
-      "matchingBias": 9.6933
+      "matchingBias": 9.6933,
+      "workTitle": "スパイダーマン：ファー・フロム・ホーム"
     },
     {
       "id": "025",
@@ -465,7 +489,8 @@
         "責任感": 40
       },
       "faction": "villain",
-      "matchingBias": 2.4963
+      "matchingBias": 2.4963,
+      "workTitle": "ヴェノム：レット・ゼア・ビー・カーネイジ"
     },
     {
       "id": "026",
@@ -483,7 +508,8 @@
         "責任感": 58
       },
       "faction": "villain",
-      "matchingBias": 3.385
+      "matchingBias": 3.385,
+      "workTitle": "ロキ"
     },
     {
       "id": "027",
@@ -501,7 +527,8 @@
         "責任感": 72
       },
       "faction": "villain",
-      "matchingBias": 9.4348
+      "matchingBias": 9.4348,
+      "workTitle": "アベンジャーズ／インフィニティ・ウォー"
     },
     {
       "id": "028",
@@ -519,7 +546,8 @@
         "責任感": 55
       },
       "faction": "villain",
-      "matchingBias": 0.892
+      "matchingBias": 0.892,
+      "workTitle": "アベンジャーズ／エイジ・オブ・ウルトロン"
     },
     {
       "id": "029",
@@ -537,7 +565,8 @@
         "責任感": 55
       },
       "faction": "villain",
-      "matchingBias": 0.4352
+      "matchingBias": 0.4352,
+      "workTitle": "マイティ・ソー バトルロイヤル"
     },
     {
       "id": "030",
@@ -555,7 +584,8 @@
         "責任感": 42
       },
       "faction": "villain",
-      "matchingBias": 8.3911
+      "matchingBias": 8.3911,
+      "workTitle": "アガサ・オール・アロング"
     },
     {
       "id": "031",
@@ -573,7 +603,8 @@
         "責任感": 76
       },
       "faction": "villain",
-      "matchingBias": 8.8694
+      "matchingBias": 8.8694,
+      "workTitle": "アベンジャーズ：ドゥームズデイ"
     },
     {
       "id": "032",
@@ -591,7 +622,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": -1.7813
+      "matchingBias": -1.7813,
+      "workTitle": "ファンタスティック４：ファースト・ステップ"
     },
     {
       "id": "033",
@@ -609,7 +641,8 @@
         "責任感": 96
       },
       "faction": "hero",
-      "matchingBias": 3.9436
+      "matchingBias": 3.9436,
+      "workTitle": "ファンタスティック４：ファースト・ステップ"
     },
     {
       "id": "034",
@@ -627,7 +660,8 @@
         "責任感": 68
       },
       "faction": "hero",
-      "matchingBias": 0.0025
+      "matchingBias": 0.0025,
+      "workTitle": "ファンタスティック４：ファースト・ステップ"
     },
     {
       "id": "035",
@@ -645,7 +679,8 @@
         "責任感": 94
       },
       "faction": "hero",
-      "matchingBias": -1.4177
+      "matchingBias": -1.4177,
+      "workTitle": "ファンタスティック４：ファースト・ステップ"
     },
     {
       "id": "036",
@@ -663,7 +698,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": -4.8265
+      "matchingBias": -4.8265,
+      "workTitle": "X-MEN"
     },
     {
       "id": "037",
@@ -681,7 +717,8 @@
         "責任感": 62
       },
       "faction": "hero",
-      "matchingBias": 2.8491
+      "matchingBias": 2.8491,
+      "workTitle": "デッドプール"
     },
     {
       "id": "038",
@@ -699,7 +736,8 @@
         "責任感": 100
       },
       "faction": "hero",
-      "matchingBias": 1.2103
+      "matchingBias": 1.2103,
+      "workTitle": "X-MEN2"
     },
     {
       "id": "039",
@@ -717,7 +755,8 @@
         "責任感": 100
       },
       "faction": "hero",
-      "matchingBias": 5.409
+      "matchingBias": 5.409,
+      "workTitle": "X-MEN：ファイナル ディシジョン"
     },
     {
       "id": "040",
@@ -735,7 +774,8 @@
         "責任感": 82
       },
       "faction": "villain",
-      "matchingBias": -2.2006
+      "matchingBias": -2.2006,
+      "workTitle": "X-MEN：ファースト・ジェネレーション"
     },
     {
       "id": "041",
@@ -753,7 +793,8 @@
         "責任感": 54
       },
       "faction": "villain",
-      "matchingBias": 2.8927
+      "matchingBias": 2.8927,
+      "workTitle": "X-MEN：ファースト・ジェネレーション"
     },
     {
       "id": "042",
@@ -771,7 +812,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": 3.8143
+      "matchingBias": 3.8143,
+      "workTitle": "X-MEN：アポカリプス"
     },
     {
       "id": "043",
@@ -789,7 +831,8 @@
         "責任感": 72
       },
       "faction": "hero",
-      "matchingBias": 0.7334
+      "matchingBias": 0.7334,
+      "workTitle": "ワンダヴィジョン"
     },
     {
       "id": "044",
@@ -807,7 +850,8 @@
         "責任感": 92
       },
       "faction": "hero",
-      "matchingBias": 3.9024
+      "matchingBias": 3.9024,
+      "workTitle": "アベンジャーズ／エイジ・オブ・ウルトロン"
     },
     {
       "id": "045",
@@ -825,7 +869,8 @@
         "責任感": 94
       },
       "faction": "hero",
-      "matchingBias": 1.3235
+      "matchingBias": 1.3235,
+      "workTitle": "アベンジャーズ"
     },
     {
       "id": "046",
@@ -843,7 +888,8 @@
         "責任感": 98
       },
       "faction": "hero",
-      "matchingBias": 3.3024
+      "matchingBias": 3.3024,
+      "workTitle": "エージェント・オブ・シールド"
     },
     {
       "id": "047",
@@ -861,7 +907,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": 5.9834
+      "matchingBias": 5.9834,
+      "workTitle": "エージェント・オブ・シールド"
     },
     {
       "id": "048",
@@ -879,7 +926,8 @@
         "責任感": 94
       },
       "faction": "hero",
-      "matchingBias": -3.2702
+      "matchingBias": -3.2702,
+      "workTitle": "スパイダーマン：ホームカミング"
     },
     {
       "id": "049",
@@ -897,7 +945,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": -1.0699
+      "matchingBias": -1.0699,
+      "workTitle": "ロキ"
     },
     {
       "id": "050",
@@ -915,7 +964,8 @@
         "責任感": 98
       },
       "faction": "hero",
-      "matchingBias": 2.5045
+      "matchingBias": 2.5045,
+      "workTitle": "デアデビル"
     },
     {
       "id": "051",
@@ -933,7 +983,8 @@
         "責任感": 82
       },
       "faction": "villain",
-      "matchingBias": 1.6695
+      "matchingBias": 1.6695,
+      "workTitle": "パニッシャー"
     },
     {
       "id": "052",
@@ -951,7 +1002,8 @@
         "責任感": 72
       },
       "faction": "hero",
-      "matchingBias": 1.3781
+      "matchingBias": 1.3781,
+      "workTitle": "アイアン・フィスト"
     },
     {
       "id": "053",
@@ -969,7 +1021,8 @@
         "責任感": 72
       },
       "faction": "hero",
-      "matchingBias": -4.964
+      "matchingBias": -4.964,
+      "workTitle": "ジェシカ・ジョーンズ"
     },
     {
       "id": "054",
@@ -987,7 +1040,8 @@
         "責任感": 94
       },
       "faction": "hero",
-      "matchingBias": -0.758
+      "matchingBias": -0.758,
+      "workTitle": "ルーク・ケイジ"
     },
     {
       "id": "055",
@@ -1005,7 +1059,8 @@
         "責任感": 88
       },
       "faction": "hero",
-      "matchingBias": 4.3468
+      "matchingBias": 4.3468,
+      "workTitle": "シャン・チー／テン・リングスの伝説"
     },
     {
       "id": "056",
@@ -1023,7 +1078,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": 6.5582
+      "matchingBias": 6.5582,
+      "workTitle": "ミズ・マーベル"
     },
     {
       "id": "057",
@@ -1041,7 +1097,8 @@
         "責任感": 76
       },
       "faction": "villain",
-      "matchingBias": -4.0268
+      "matchingBias": -4.0268,
+      "workTitle": "ムーンナイト"
     },
     {
       "id": "058",
@@ -1059,7 +1116,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": 2.7567
+      "matchingBias": 2.7567,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "059",
@@ -1077,7 +1135,8 @@
         "責任感": 92
       },
       "faction": "hero",
-      "matchingBias": -1.7779
+      "matchingBias": -1.7779,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "060",
@@ -1095,7 +1154,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": 3.2392
+      "matchingBias": 3.2392,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "061",
@@ -1113,7 +1173,8 @@
         "責任感": 100
       },
       "faction": "hero",
-      "matchingBias": -3.1038
+      "matchingBias": -3.1038,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "062",
@@ -1131,7 +1192,8 @@
         "責任感": 86
       },
       "faction": "hero",
-      "matchingBias": -1.6079
+      "matchingBias": -1.6079,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "063",
@@ -1149,7 +1211,8 @@
         "責任感": 76
       },
       "faction": "hero",
-      "matchingBias": -0.7263
+      "matchingBias": -0.7263,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "064",
@@ -1167,7 +1230,8 @@
         "責任感": 88
       },
       "faction": "villain",
-      "matchingBias": -4.2713
+      "matchingBias": -4.2713,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー"
     },
     {
       "id": "065",
@@ -1185,7 +1249,8 @@
         "責任感": 84
       },
       "faction": "villain",
-      "matchingBias": -7.6323
+      "matchingBias": -7.6323,
+      "workTitle": "ガーディアンズ・オブ・ギャラクシー：リミックス"
     },
     {
       "id": "066",
@@ -1203,7 +1268,8 @@
         "責任感": 68
       },
       "faction": "hero",
-      "matchingBias": -2.1557
+      "matchingBias": -2.1557,
+      "workTitle": "ブラック・ウィドウ"
     },
     {
       "id": "067",
@@ -1221,7 +1287,8 @@
         "責任感": 82
       },
       "faction": "villain",
-      "matchingBias": -6.6707
+      "matchingBias": -6.6707,
+      "workTitle": "ファルコン＆ウィンター・ソルジャー"
     },
     {
       "id": "068",
@@ -1239,7 +1306,8 @@
         "責任感": 62
       },
       "faction": "villain",
-      "matchingBias": -4.8144
+      "matchingBias": -4.8144,
+      "workTitle": "サンダーボルツ*"
     },
     {
       "id": "069",
@@ -1257,7 +1325,8 @@
         "責任感": 62
       },
       "faction": "hero",
-      "matchingBias": -1.5441
+      "matchingBias": -1.5441,
+      "workTitle": "マーベル・ライバルズ"
     },
     {
       "id": "070",
@@ -1275,7 +1344,8 @@
         "責任感": 82
       },
       "faction": "hero",
-      "matchingBias": 6.6735
+      "matchingBias": 6.6735,
+      "workTitle": "マーベル・ライジング：シークレット・ウォリアーズ"
     },
     {
       "id": "071",
@@ -1293,7 +1363,8 @@
         "責任感": 90
       },
       "faction": "hero",
-      "matchingBias": -4.5559
+      "matchingBias": -4.5559,
+      "workTitle": "ゴーストライダー"
     },
     {
       "id": "072",
@@ -1311,7 +1382,8 @@
         "責任感": 90
       },
       "faction": "hero",
-      "matchingBias": -3.3261
+      "matchingBias": -3.3261,
+      "workTitle": "ブレイド"
     },
     {
       "id": "073",
@@ -1329,7 +1401,8 @@
         "責任感": 78
       },
       "faction": "hero",
-      "matchingBias": 3.5265
+      "matchingBias": 3.5265,
+      "workTitle": "アイアンハート"
     },
     {
       "id": "074",
@@ -1347,7 +1420,8 @@
         "責任感": 86
       },
       "faction": "hero",
-      "matchingBias": -2.0209
+      "matchingBias": -2.0209,
+      "workTitle": "ウェアウルフ・バイ・ナイト"
     },
     {
       "id": "075",
@@ -1365,7 +1439,8 @@
         "責任感": 72
       },
       "faction": "hero",
-      "matchingBias": -6.0409
+      "matchingBias": -6.0409,
+      "workTitle": "ウェアウルフ・バイ・ナイト"
     }
   ],
   "matchingCalibration": {
