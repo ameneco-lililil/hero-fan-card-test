@@ -678,3 +678,69 @@ async function createCardImage() {
   });
   
   
+/* =========================
+   MOBILE PREVIEW DOCK
+   Keeps a live miniature preview available without occupying form space.
+========================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const sourceCard = document.getElementById("profile-card");
+  const thumb = document.getElementById("mobile-preview-thumb");
+  const modalContent = document.getElementById("mobile-preview-modal-content");
+  const modal = document.getElementById("mobile-preview-modal");
+  const openButton = document.getElementById("mobile-preview-open");
+  const closeButton = document.getElementById("mobile-preview-close");
+
+  if (!sourceCard || !thumb || !modalContent || !modal || !openButton || !closeButton) return;
+
+  const makePreviewClone = () => {
+    const clone = sourceCard.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+    clone.querySelectorAll("input, textarea, select, button").forEach((element) => {
+      element.remove();
+    });
+    clone.setAttribute("aria-hidden", "true");
+    return clone;
+  };
+
+  const refreshPreviews = () => {
+    const thumbClone = makePreviewClone();
+    const modalClone = makePreviewClone();
+    thumb.replaceChildren(thumbClone);
+    modalContent.replaceChildren(modalClone);
+  };
+
+  const openModal = () => {
+    refreshPreviews();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("mobile-preview-modal-open");
+    closeButton.focus();
+  };
+
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("mobile-preview-modal-open");
+    openButton.focus();
+  };
+
+  openButton.addEventListener("click", openModal);
+  closeButton.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
+
+  refreshPreviews();
+  const observer = new MutationObserver(refreshPreviews);
+  observer.observe(sourceCard, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["src", "style", "class"]
+  });
+});

@@ -440,12 +440,6 @@
     </section>
 
   </div>
-</div>
-
-
-  <!-- =========================
-       完成画像操作ボタン
-  ========================== -->
 
   <div class="action-buttons">
 
@@ -461,6 +455,14 @@
 
   </div>
 
+</div>
+
+
+  <!-- =========================
+       完成画像操作ボタン
+  ========================== -->
+
+
 
   
 
@@ -469,6 +471,18 @@
      MARVEL PERSONALITY TEST
 ========================= -->
 <section id="personality-test" class="personality-test">
+  <div class="personality-layout">
+    <!-- 左側：診断結果カードのプレビュー（仮） -->
+    <div class="personality-preview" aria-label="診断結果画像プレビュー">
+      <img src="images/card-bg.png" alt="診断結果カードの背景テンプレート">
+      <div class="personality-preview-overlay" aria-hidden="true">
+        <span>MARVEL PERSONALITY TEST</span>
+        <strong>YOUR RESULT</strong>
+      </div>
+    </div>
+
+    <!-- 右側：診断操作・結果画面 -->
+    <div class="personality-controls">
 
   <!-- スタート画面 -->
   <div id="personality-start" class="personality-panel">
@@ -522,38 +536,67 @@
   <div id="personality-result-screen"
     class="personality-panel" hidden>
 
-    <p class="personality-eyebrow">YOUR PERSONALITY RESULT</p>
-    <h2>YOUR MARVEL CHARACTER</h2>
-    <p class="personality-result-lead">
-      あなたに似ているマーベルキャラクター TOP 3
-    </p>
+    <div class="personality-result-header">
+      <p class="personality-eyebrow">YOUR PERSONALITY RESULT</p>
+      <h2>YOUR MARVEL CHARACTER</h2>
+      <p class="personality-result-lead">
+        あなたに似ているマーベルキャラクター TOP 3
+      </p>
+    </div>
 
-    <div id="personality-result-list"
-      class="personality-result-list"></div>
+    <div class="personality-result-grid">
+      <!-- 上段左：キャラクターTOP3 -->
+      <section class="personality-result-section personality-result-matches personality-result-card-frame">
+        <div id="personality-result-list"
+          class="personality-result-list"></div>
+      </section>
 
-    <!-- ヒーロータイプ -->
-<h3 class="personality-axis-heading">
-  HERO TYPE
-  <span class="heading-ruby">あなたのヒーロータイプ</span>
-</h3>
+      <!-- 上段右：分析レポート＋ヒーロータイプ -->
+      <div class="personality-result-stack">
+        <section class="personality-report" aria-live="polite">
+          <h3 class="personality-axis-heading">
+            YOUR PERSONALITY ANALYSIS
+            <span class="heading-ruby">あなたとこのキャラクターが似ている理由</span>
+          </h3>
+          <div id="personality-report-content" class="personality-report-content"></div>
+        </section>
 
-<div id="personality-hero-type" class="personality-hero-type"></div>
+        <section class="personality-result-section personality-type-section personality-result-card-frame">
+          <h3 class="personality-axis-heading">
+            HERO / VILLAIN TYPE
+            <span class="heading-ruby">あなたのヒーロー/ヴィランタイプ</span>
+          </h3>
+          <div id="personality-hero-type" class="personality-hero-type"></div>
+        </section>
+      </div>
 
-<!-- 5軸レーダーチャート -->
-<h3 class="personality-axis-heading">
-  HERO CHART
-  <span class="heading-ruby">あなたのヒーロー特性チャート</span>
-</h3>
+      <!-- 中段：1カラム -->
+      <section class="personality-alignment personality-result-full" aria-live="polite">
+        <h3 class="personality-axis-heading">
+          HERO / VILLAIN BALANCE
+          <span class="heading-ruby">あなたのヒーロー/ヴィラン傾向</span>
+        </h3>
+        <div id="personality-alignment-result" class="personality-alignment-result"></div>
+      </section>
 
-<div id="personality-radar-chart" class="personality-radar-chart"></div>
+      <!-- 下段左：レーダーチャート -->
+      <section class="personality-result-section personality-radar-section personality-result-card-frame">
+        <h3 class="personality-axis-heading">
+          HERO / VILLAIN RADAR CHART
+          <span class="heading-ruby">あなたのヒーロー/ヴィラン特性チャート</span>
+        </h3>
+        <div id="personality-radar-chart" class="personality-radar-chart"></div>
+      </section>
 
-<!-- 8軸詳細グラフ -->
-<h3 class="personality-axis-heading">
-  PERSONALITY DETAILS
-  <span class="heading-ruby">あなたの性格の詳細データ</span>
-</h3>
-
-<div id="personality-axis-chart" class="personality-axis-chart"></div>
+      <!-- 下段右：性格詳細 -->
+      <section class="personality-result-section personality-details-section personality-result-card-frame">
+        <h3 class="personality-axis-heading">
+          PERSONALITY DETAILS
+          <span class="heading-ruby">あなたの性格の詳細データ</span>
+        </h3>
+        <div id="personality-axis-chart" class="personality-axis-chart"></div>
+      </section>
+    </div>
 
     <p class="personality-disclaimer">
       ※この診断はエンターテインメントを目的としたものであり、
@@ -570,9 +613,33 @@
   <p id="personality-error" class="personality-error"
     role="alert" hidden></p>
 
+    </div><!-- /.personality-controls -->
+  </div><!-- /.personality-layout -->
 </section>
 
 
+
+
+<!-- スマホ用ミニプレビュー -->
+<div id="mobile-preview-dock" class="mobile-preview-dock" aria-label="カードプレビュー">
+  <div class="mobile-preview-thumb" id="mobile-preview-thumb" aria-hidden="true"></div>
+  <div class="mobile-preview-dock-copy">
+    <strong>カードプレビュー</strong>
+    <span>入力内容を反映中</span>
+  </div>
+  <button type="button" id="mobile-preview-open" class="mobile-preview-open">
+    プレビューを拡大
+  </button>
+</div>
+
+<!-- スマホ用拡大プレビュー -->
+<div id="mobile-preview-modal" class="mobile-preview-modal" aria-hidden="true">
+  <div class="mobile-preview-modal-header">
+    <strong>カードプレビュー</strong>
+    <button type="button" id="mobile-preview-close" aria-label="閉じる">閉じる ✕</button>
+  </div>
+  <div class="mobile-preview-modal-content" id="mobile-preview-modal-content"></div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
 

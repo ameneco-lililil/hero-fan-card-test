@@ -599,7 +599,7 @@
 
 .personality-test {
   width: 100%;
-  max-width: 900px;
+  max-width: none;
   margin: 60px auto;
   padding: 20px;
   box-sizing: border-box;
@@ -914,7 +914,7 @@
 
 body {
   display: grid;
-  grid-template-columns: minmax(360px, 1fr) minmax(400px, 600px);
+  grid-template-columns: minmax(400px, 600px) minmax(360px, 1fr);
   column-gap: 40px;
   align-items: start;
 
@@ -937,14 +937,15 @@ h1 {
   grid-row: 2;
 
   display: grid;
-  grid-template-columns: minmax(360px, 1fr) minmax(400px, 600px);
+  /* 左のプレビューを約40%、右の入力フォームを約60%にする */
+  grid-template-columns: minmax(320px, 0.8fr) minmax(520px, 1.2fr);
   column-gap: 40px;
   align-items: start;
 }
 
-/* 左側：入力フォーム */
+/* 右側：入力フォーム */
 .input-area {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
 
   width: 100%;
@@ -952,9 +953,9 @@ h1 {
   margin: 0;
 }
 
-/* 右側：プロフィールカード */
+/* 左側：プロフィールカード */
 .card {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
 
   width: 100%;
@@ -980,7 +981,7 @@ h1 {
   grid-row: 4;
 
   width: 100%;
-  max-width: 900px;
+  max-width: none;
   margin: 50px auto;
 }
 
@@ -1230,4 +1231,1906 @@ h1 {
   font-weight: 400;
   line-height: 1.5;
   color: #aeb6c5;
+}
+
+
+
+
+
+/* =========================
+   PERSONALITY TYPE BADGES
+   10 distinct colors for 10 types
+========================= */
+
+.personality-hero-type-name {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 7px 18px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.4px;
+}
+
+/* HERO TYPES */
+.personality-hero-type-name.type-trailblazer {
+  color: #68c6b0;
+  background: rgba(104, 198, 176, 0.10);
+}
+.personality-hero-type-name.type-strategist {
+  color: #75a9ed;
+  background: rgba(117, 169, 237, 0.10);
+}
+.personality-hero-type-name.type-guardian {
+  color: #91c878;
+  background: rgba(145, 200, 120, 0.10);
+}
+.personality-hero-type-name.type-leader {
+  color: #d5b45f;
+  background: rgba(213, 180, 95, 0.10);
+}
+.personality-hero-type-name.type-avenger {
+  color: #E06A78;
+  background: rgba(224, 106, 120, 0.10);
+}
+
+/* VILLAIN TYPES */
+.personality-hero-type-name.type-conqueror {
+  color: #e17b65;
+  background: rgba(225, 123, 101, 0.10);
+}
+.personality-hero-type-name.type-mastermind {
+  color: #9a91e8;
+  background: rgba(154, 145, 232, 0.10);
+}
+.personality-hero-type-name.type-trickster {
+  color: #e2a45d;
+  background: rgba(226, 164, 93, 0.10);
+}
+.personality-hero-type-name.type-tyrant {
+  color: #db718d;
+  background: rgba(219, 113, 141, 0.10);
+}
+.personality-hero-type-name.type-destroyer {
+  color: #C58BE5;
+  background: rgba(197, 139, 229, 0.10);
+}
+
+
+/* =========================
+   HERO / VILLAIN ALIGNMENT
+========================= */
+
+.personality-alignment {
+  margin: 34px 0 40px;
+  padding: 26px 22px;
+  border: 1px solid #59647a;
+  border-radius: 10px;
+  background: #202736;
+  text-align: center;
+}
+
+.personality-alignment-label {
+  margin: 0 0 18px;
+  color: #d5b45f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.personality-alignment-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: #d8dce5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.personality-alignment-track {
+  position: relative;
+  height: 12px;
+  overflow: visible;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #68c6b0 0%, #d5b45f 50%, #db718d 100%);
+}
+
+.personality-alignment-marker {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #202736;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  transform: translate(-50%, -50%);
+}
+
+.personality-alignment-title {
+  margin: 24px 0 12px;
+  color: #fff;
+  font-size: 18px;
+}
+
+.personality-alignment-quote {
+  margin: 0 0 10px;
+  color: #d5b45f;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.personality-alignment-description {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #d8dce5;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .personality-alignment {
+    padding: 22px 14px;
+  }
+  .personality-alignment-labels {
+    font-size: 8px;
+  }
+  .personality-alignment-quote {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================
+   PERSONALIZED ANALYSIS REPORT
+========================= */
+.personality-report {
+  margin: 34px 0 42px;
+  padding: 28px 30px;
+  border: 1px solid #59647a;
+  border-top: 3px solid #c7a45b;
+  border-radius: 10px;
+  background: #202736;
+}
+.personality-report-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.personality-report-paragraph {
+  margin: 0 0 18px;
+  color: #e0e5ee;
+  font-size: 14px;
+  line-height: 2.05;
+  letter-spacing: 0.015em;
+}
+.personality-report-paragraph:first-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+.personality-report-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #465166;
+}
+.personality-report-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(199,164,91,.65);
+  border-radius: 999px;
+  color: #e2c982;
+  background: rgba(199,164,91,.08);
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .personality-report {
+    margin: 28px 0 34px;
+    padding: 22px 16px;
+  }
+  .personality-report-paragraph {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+}
+
+
+/* =========================
+   RESULT SCREEN: TWO-COLUMN DESKTOP LAYOUT
+========================= */
+.personality-result-header {
+  text-align: center;
+  margin: 0 auto 34px;
+}
+
+.personality-result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.personality-result-grid > * {
+  min-width: 0;
+  margin-top: 0;
+}
+
+.personality-result-grid .personality-axis-heading {
+  line-height: 1.45;
+}
+
+.personality-result-grid .personality-report-content {
+  max-width: none;
+}
+
+.personality-result-grid .personality-radar-chart {
+  max-width: 100%;
+}
+
+.personality-result-section {
+  margin-bottom: 34px;
+}
+
+.personality-result-section > .personality-axis-heading {
+  margin-top: 0;
+}
+
+.personality-result-matches .personality-result-list {
+  margin-top: 0;
+}
+
+@media (max-width: 800px) {
+  .personality-result-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .personality-result-header {
+    margin-bottom: 26px;
+  }
+
+  .personality-result-matches .personality-result-list {
+    margin-bottom: 34px;
+  }
+}
+
+
+/* =========================
+   RESULT SCREEN: REFINED TWO-COLUMN PAIRS
+========================= */
+.personality-result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 28px;
+  align-items: stretch;
+}
+
+.personality-result-grid > * {
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+.personality-result-matches {
+  display: flex;
+  flex-direction: column;
+}
+
+.personality-result-matches .personality-result-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0;
+}
+
+.personality-result-matches .personality-result-card {
+  flex: 1 1 0;
+}
+
+.personality-result-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  height: 100%;
+}
+
+.personality-result-stack .personality-report,
+.personality-result-stack .personality-type-section {
+  margin: 0;
+}
+
+.personality-result-stack .personality-report {
+  flex: 1 1 auto;
+}
+
+.personality-result-stack .personality-report-content {
+  max-width: none;
+}
+
+.personality-type-section {
+  flex: 0 0 auto;
+}
+
+.personality-result-full {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+
+.personality-radar-section,
+.personality-details-section {
+  height: 100%;
+  min-width: 0;
+}
+
+.personality-result-grid .personality-radar-chart {
+  max-width: 100%;
+}
+
+.personality-result-grid .personality-axis-chart {
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .personality-result-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 22px;
+  }
+
+  .personality-result-full {
+    grid-column: 1;
+  }
+
+  .personality-result-stack {
+    height: auto;
+  }
+
+  .personality-result-matches .personality-result-list {
+    display: grid;
+    gap: 15px;
+  }
+
+  .personality-result-matches .personality-result-card {
+    flex: initial;
+  }
+
+  .personality-result-header {
+    margin-bottom: 26px;
+  }
+}
+
+
+/* Consistent framed panels for every result section */
+.personality-result-card-frame {
+  padding: 26px 24px;
+  border: 1px solid #59647a;
+  border-top: 3px solid #c7a45b;
+  border-radius: 10px;
+  background: #202736;
+  box-sizing: border-box;
+}
+
+.personality-result-card-frame > .personality-axis-heading {
+  margin: 0 0 20px;
+}
+
+.personality-result-card-frame .personality-hero-type {
+  margin: 0;
+}
+
+.personality-result-card-frame .personality-radar-chart {
+  margin: 0 auto;
+}
+
+.personality-result-card-frame .personality-axis-chart {
+  margin: 0;
+}
+
+.personality-result-grid .personality-type-section {
+  align-self: stretch;
+}
+
+@media (max-width: 800px) {
+  .personality-result-card-frame {
+    padding: 22px 18px;
+  }
+}
+
+.personality-result-card-frame .personality-hero-type {
+  padding: 0;
+  border: 0;
+  border-top: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+
+/* Reduce the radar chart footprint so the paired result panels stay compact */
+.personality-result-grid .personality-radar-chart {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+@media (max-width: 800px) {
+  .personality-result-grid .personality-radar-chart {
+    max-width: 380px;
+  }
+}
+
+
+/* TOP 3: one parent frame containing three ranked cards */
+.personality-result-grid {
+  align-items: stretch;
+}
+
+.personality-result-matches {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.personality-result-matches .personality-result-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  margin: 0;
+}
+
+.personality-result-matches .personality-result-card {
+  flex: 0.82 1 0;
+  min-height: 0;
+  padding: 16px 20px;
+}
+
+.personality-result-matches .personality-result-card.rank-1 {
+  flex: 1.18 1 0;
+}
+
+.personality-result-matches .personality-result-card.rank-2,
+.personality-result-matches .personality-result-card.rank-3 {
+  flex: 0.82 1 0;
+}
+
+.personality-result-matches .personality-result-card.rank-1 .personality-result-name {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.personality-result-matches .personality-result-card.rank-2 .personality-result-name,
+.personality-result-matches .personality-result-card.rank-3 .personality-result-name {
+  font-size: 17px;
+}
+
+/* The right-hand pair stretches to the same overall height as the TOP 3 frame */
+.personality-result-stack {
+  height: 100%;
+  min-height: 0;
+}
+
+.personality-result-stack .personality-report {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.personality-result-stack .personality-type-section {
+  flex: 0.82 1 0;
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .personality-result-matches {
+    height: auto;
+  }
+
+  .personality-result-matches .personality-result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .personality-result-matches .personality-result-card,
+  .personality-result-matches .personality-result-card.rank-1,
+  .personality-result-matches .personality-result-card.rank-2,
+  .personality-result-matches .personality-result-card.rank-3 {
+    flex: initial;
+    min-height: auto;
+  }
+
+  .personality-result-matches .personality-result-card.rank-1 .personality-result-name {
+    font-size: 20px;
+  }
+
+  .personality-result-stack {
+    height: auto;
+  }
+
+  .personality-result-stack .personality-report,
+  .personality-result-stack .personality-type-section {
+    flex: initial;
+  }
+}
+
+
+/* FIX: let the top-row panels size from their content; grid stretches both outer panels equally */
+.personality-result-matches,
+.personality-result-stack {
+  height: auto !important;
+  min-height: 0;
+}
+
+.personality-result-matches .personality-result-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 0;
+  margin: 0;
+}
+
+.personality-result-matches .personality-result-card,
+.personality-result-matches .personality-result-card.rank-1,
+.personality-result-matches .personality-result-card.rank-2,
+.personality-result-matches .personality-result-card.rank-3 {
+  flex: none;
+  min-height: 0;
+}
+
+.personality-result-matches .personality-result-card.rank-1 {
+  padding: 20px 20px;
+}
+
+.personality-result-matches .personality-result-card.rank-2,
+.personality-result-matches .personality-result-card.rank-3 {
+  padding: 13px 20px;
+}
+
+.personality-result-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.personality-result-stack .personality-report,
+.personality-result-stack .personality-type-section {
+  flex: none;
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .personality-result-matches .personality-result-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .personality-result-stack {
+    height: auto !important;
+  }
+}
+
+
+/* MOBILE WIDTH FIX: keep every main section inside the viewport */
+@media (max-width: 850px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  body {
+    box-sizing: border-box;
+    align-items: stretch;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .profile-layout,
+  .card,
+  .input-area,
+  .action-buttons,
+  .personality-test {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .personality-test {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .personality-panel,
+  .personality-result-grid,
+  .personality-result-grid > *,
+  .personality-result-stack,
+  .personality-result-card-frame {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .personality-result-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .personality-result-full {
+    grid-column: 1;
+  }
+
+  .personality-result-grid img,
+  .personality-result-grid svg,
+  .personality-result-grid canvas {
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================
+   MOBILE CARD PREVIEW DOCK + EXPANDED PREVIEW
+========================= */
+.mobile-preview-dock,
+.mobile-preview-modal {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  /* The original live preview remains available on desktop only. */
+  .profile-layout > #profile-card {
+    display: none;
+  }
+
+  body {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-preview-dock {
+    display: flex;
+    position: fixed;
+    z-index: 1200;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    min-height: 78px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid #d7dce5;
+    border-radius: 14px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 5px 24px rgba(0,0,0,.18);
+    text-align: left;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+  }
+
+  .mobile-preview-thumb {
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 62px;
+    overflow: hidden;
+    border: 1px solid #d71920;
+    border-radius: 4px;
+    background: #eee;
+  }
+
+  .mobile-preview-thumb .card {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 460px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: scale(.1);
+    transform-origin: top left;
+  }
+
+  .mobile-preview-dock-copy {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    color: #202536;
+    font-size: 13px;
+  }
+
+  .mobile-preview-dock-copy span {
+    color: #697386;
+    font-size: 11px;
+  }
+
+  .mobile-preview-open {
+    flex: 0 0 auto;
+    max-width: 116px;
+    padding: 10px 11px;
+    border: 0;
+    border-radius: 8px;
+    background: #d71920;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .mobile-preview-modal {
+    display: none;
+    position: fixed;
+    z-index: 1300;
+    inset: 0;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+    background: rgba(13,16,25,.96);
+    box-sizing: border-box;
+  }
+
+  .mobile-preview-modal.is-open {
+    display: flex;
+  }
+
+  .mobile-preview-modal-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    color: #fff;
+    text-align: left;
+  }
+
+  .mobile-preview-modal-header button {
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 8px;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .mobile-preview-modal-content {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 8px 0 16px;
+  }
+
+  .mobile-preview-modal-content .card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: min(100%, 520px) !important;
+    max-width: 520px !important;
+    margin: auto !important;
+    flex: 0 0 auto;
+  }
+
+  body.mobile-preview-modal-open {
+    overflow: hidden;
+  }
+}
+
+
+/* =====================================================
+   HERO FAN CARD : COMIC POP THEME
+   Reference palette: vivid red / yellow / white / pale blue
+===================================================== */
+:root {
+  --hfc-red: #d71920;
+  --hfc-red-dark: #a90008;
+  --hfc-yellow: #ffe600;
+  --hfc-ink: #171717;
+  --hfc-blue: #355f91;
+  --hfc-pale-blue: #e6eff0;
+  --hfc-paper: #fffdf7;
+}
+
+/* Page background and main title */
+html, body {
+  max-width: 100%;
+}
+body {
+  color: var(--hfc-ink);
+  background:
+    radial-gradient(circle, rgba(215,25,32,.10) 1.2px, transparent 1.6px) 0 0 / 13px 13px,
+    linear-gradient(180deg, #fff7e6 0%, #f1f1f1 38%, #f7f3e9 100%);
+  font-family: "Arial", "Noto Sans JP", sans-serif;
+}
+body > h1 {
+  display: inline-block;
+  margin: 8px auto 30px;
+  padding: 8px 22px 10px;
+  color: var(--hfc-red);
+  background: var(--hfc-yellow);
+  border: 4px solid #fff;
+  outline: 3px solid var(--hfc-red);
+  border-radius: 5px;
+  box-shadow: 5px 5px 0 var(--hfc-ink);
+  font-weight: 1000;
+  letter-spacing: .04em;
+  text-shadow: 1px 2px 0 #fff;
+}
+
+/* Main form panel */
+.input-area {
+  background: var(--hfc-paper);
+  border: 3px solid var(--hfc-red);
+  border-radius: 18px;
+  box-shadow: 0 7px 0 rgba(23,23,23,.12);
+  color: var(--hfc-ink);
+}
+.input-area > h2 {
+  margin: -25px -25px 26px;
+  padding: 18px 25px;
+  color: #fff;
+  background:
+    radial-gradient(circle, rgba(255,230,0,.35) 1.3px, transparent 1.7px) 0 0 / 12px 12px,
+    var(--hfc-red);
+  border-radius: 13px 13px 0 0;
+  font-weight: 900;
+  letter-spacing: .03em;
+}
+.form-section {
+  padding: 20px 20px 24px;
+  margin: 0 0 24px;
+  background: var(--hfc-pale-blue);
+  border: 1px solid #c8d9dc;
+  border-bottom: 4px solid var(--hfc-blue);
+  border-radius: 12px;
+}
+.form-section h3 {
+  display: inline-block;
+  margin: 0 0 15px;
+  padding: 5px 13px;
+  color: #fff;
+  background: var(--hfc-blue);
+  border-radius: 4px 12px 12px 4px;
+  font-weight: 900;
+}
+.form-section label {
+  color: var(--hfc-red-dark);
+  font-weight: 800;
+}
+.form-section input[type="text"],
+.form-section input[type="date"],
+.form-section input[type="number"],
+.form-section select,
+.form-section textarea,
+.form-section input[type="url"],
+.form-section input[type="email"] {
+  color: #222;
+  background: #fff;
+  border: 1.5px solid #8ca8bd;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.04);
+}
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  outline: 3px solid rgba(255,230,0,.65);
+  border-color: var(--hfc-red);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--hfc-red);
+}
+
+/* Action buttons */
+button,
+.action-buttons button,
+.crop-buttons button {
+  border: 2px solid #fff;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(180deg, #ed252c 0%, var(--hfc-red) 100%);
+  box-shadow: 0 3px 0 var(--hfc-red-dark);
+  font-weight: 900;
+}
+button:hover,
+.action-buttons button:hover,
+.crop-buttons button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+button:active,
+.action-buttons button:active,
+.crop-buttons button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--hfc-red-dark);
+}
+#download-btn,
+#share-btn,
+.action-buttons button {
+  min-height: 52px;
+}
+#share-btn {
+  background: linear-gradient(180deg, #ffed00 0%, #f4cf00 100%);
+  color: var(--hfc-red-dark);
+  box-shadow: 0 3px 0 #b38d00;
+}
+
+/* Crop editor and auxiliary panels */
+.crop-editor,
+.experience-note,
+.experience-description {
+  background: #fff9d8;
+  border: 1px solid #e4ca55;
+  border-radius: 10px;
+  color: #333;
+}
+.crop-stage {
+  border: 3px solid var(--hfc-red);
+  border-radius: 8px;
+}
+input[type="range"] {
+  accent-color: var(--hfc-red);
+}
+
+/* Personality test area: replace the unrelated dark cinematic palette */
+.personality-test {
+  color: var(--hfc-ink);
+  padding: 26px;
+  background:
+    radial-gradient(circle, rgba(255,230,0,.45) 1.4px, transparent 1.8px) 0 0 / 14px 14px,
+    var(--hfc-red);
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.16);
+}
+.personality-panel {
+  color: var(--hfc-ink);
+  background: var(--hfc-paper);
+  border: 3px solid var(--hfc-red);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.10);
+}
+.personality-eyebrow {
+  color: var(--hfc-blue);
+}
+.personality-panel h2,
+.personality-result-header h2 {
+  color: var(--hfc-red-dark);
+  font-weight: 1000;
+}
+.personality-lead,
+.personality-result-lead {
+  color: #333;
+}
+.personality-note {
+  color: #555;
+}
+.personality-primary-button {
+  color: var(--hfc-red-dark);
+  background: var(--hfc-yellow);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 0 #b38d00;
+}
+.personality-question-card,
+.personality-question,
+.personality-result-card,
+.personality-report,
+.personality-alignment,
+.personality-result-card-frame {
+  color: var(--hfc-ink);
+  background: var(--hfc-pale-blue);
+  border: 2px solid #9db8c4;
+  border-top: 4px solid var(--hfc-red);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(53,95,145,.12);
+}
+.personality-result-card-frame {
+  border-top-color: var(--hfc-yellow);
+  background: var(--hfc-pale-blue);
+}
+.personality-result-card-frame > .personality-axis-heading,
+.personality-axis-heading {
+  color: var(--hfc-red-dark);
+}
+.personality-result-header .personality-eyebrow {
+  color: var(--hfc-blue);
+}
+.personality-result-header h2 {
+  color: var(--hfc-red-dark);
+}
+.personality-report-content,
+.personality-report-content p,
+.personality-alignment-result,
+.personality-hero-type,
+.personality-result-card,
+.personality-result-card p {
+  color: #252525;
+}
+.personality-result-card.rank-1 {
+  background: #fff6c9;
+  border-color: #d9b82b;
+}
+.personality-result-card.rank-2,
+.personality-result-card.rank-3 {
+  background: #fff;
+  border-color: #b9cbd2;
+}
+.personality-axis-chart,
+.personality-radar-chart {
+  color: #222;
+}
+.personality-disclaimer {
+  color: #fff;
+}
+.personality-panel .personality-primary-button {
+  color: var(--hfc-red-dark);
+  background: var(--hfc-yellow);
+}
+
+/* Mobile preview controls should match the same comic palette */
+.mobile-preview-dock {
+  border: 2px solid var(--hfc-red);
+  border-radius: 12px;
+  background: rgba(255,253,247,.98);
+  box-shadow: 0 4px 0 rgba(169,0,8,.22), 0 8px 24px rgba(0,0,0,.16);
+}
+.mobile-preview-thumb {
+  border: 2px solid var(--hfc-red);
+}
+.mobile-preview-open {
+  color: var(--hfc-red-dark);
+  background: var(--hfc-yellow);
+  border: 1px solid #fff;
+  box-shadow: 0 2px 0 #b38d00;
+}
+.mobile-preview-modal {
+  background: rgba(20,20,20,.94);
+}
+.mobile-preview-modal-header {
+  color: #fff;
+}
+.mobile-preview-close {
+  color: #fff;
+  background: var(--hfc-red);
+}
+
+/* Keep the desktop two-column editor and mobile single-column behavior */
+@media (max-width: 850px) {
+  body {
+    padding: 16px 10px 112px;
+  }
+  body > h1 {
+    margin-bottom: 20px;
+    font-size: clamp(25px, 7vw, 36px);
+  }
+  .input-area {
+    padding: 18px;
+    border-width: 2px;
+  }
+  .input-area > h2 {
+    margin: -18px -18px 20px;
+    padding: 14px 18px;
+  }
+  .form-section {
+    padding: 15px 12px 18px;
+  }
+  .personality-test {
+    padding: 12px;
+    border-width: 3px;
+  }
+}
+
+
+/* Fixed high-resolution comic halftone background (CSS vector pattern) */
+html {
+  background: #ffdf00;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Vector dots stay crisp at every screen size; no raster enlargement. */
+  background-color: #ffdf00;
+  background-image:
+    radial-gradient(circle, rgba(219, 164, 0, 0.36) 3.75px, transparent 4.2px);
+  background-position: 0 0;
+  background-size: 22px 22px;
+}
+
+/* iOS Safari: keep the fixed background stable while the page scrolls */
+@supports (-webkit-touch-callout: none) {
+  body::before {
+    position: fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* =====================================================
+   HERO FAN CARD : REFERENCE LAYOUT / STAGGERED HALFTONE
+   Match the supplied desktop screenshot while retaining
+   the existing responsive layout and all interactions.
+===================================================== */
+
+/* Staggered (half-step offset) yellow halftone background */
+body::before {
+  background-color: #ffdf00;
+  background-image:
+    radial-gradient(circle, rgba(219, 164, 0, 0.34) 3.75px, transparent 4.2px),
+    radial-gradient(circle, rgba(219, 164, 0, 0.34) 3.75px, transparent 4.2px);
+  background-size: 22px 38px, 22px 38px;
+  background-position: 0 0, 11px 19px;
+}
+
+/* Main page title: yellow comic label */
+body > h1 {
+  color: #d71920;
+  background: #ffe600;
+  border: 3px solid #fff;
+  outline: 3px solid #d71920;
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 #171717;
+  text-shadow: none;
+  letter-spacing: .045em;
+}
+
+/* White form shell with a black comic header */
+.input-area {
+  color: #171717;
+  background: #fff;
+  border: 3px solid #171717;
+  border-radius: 15px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.16);
+  overflow: hidden;
+}
+
+.input-area > h2 {
+  color: #fff;
+  background-color: #080808;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.22) 1.25px, transparent 1.7px);
+  background-size: 14px 14px;
+  border-radius: 0;
+  border-bottom: 0;
+  margin: -25px -25px 26px;
+  padding: 18px 25px;
+  font-weight: 900;
+}
+
+/* Pale blue grouped form sections */
+.form-section {
+  color: #171717;
+  background: #e6eff0;
+  border: 1px solid #cbdcde;
+  border-bottom: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.form-section h3 {
+  color: #fff;
+  background: #355f91;
+  border-radius: 20px;
+  padding: 7px 15px;
+  font-weight: 900;
+}
+
+.form-section label {
+  color: #52668d;
+  font-weight: 800;
+}
+
+.form-section input[type="text"],
+.form-section input[type="date"],
+.form-section input[type="number"],
+.form-section select,
+.form-section textarea,
+.form-section input[type="url"],
+.form-section input[type="email"] {
+  color: #222;
+  background: #fff;
+  border: 1.5px solid #91a9bb;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  border-color: #355f91;
+  outline: 2px solid rgba(53,95,145,.18);
+}
+
+/* Keep the live card preview as the original red HERO FAN CARD artwork */
+.card {
+  border-radius: 14px;
+}
+
+/* Maintain the same visual language in narrow layouts */
+@media (max-width: 850px) {
+  .input-area {
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  .input-area > h2 {
+    margin: -18px -18px 20px;
+    padding: 14px 18px;
+  }
+  .form-section {
+    border-radius: 10px;
+  }
+}
+
+/* =====================================================
+   COMIC RELIEF: FORM FRAME, CARD PREVIEW FRAME & ACTIONS
+   Decorative shadows/outer rings avoid changing card text coordinates.
+===================================================== */
+
+/* Input form: strong comic-style dimensional frame */
+.input-area {
+  box-sizing: border-box;
+  border-top: 3px solid #000000;
+  border-left: 3px solid #000000;
+  border-right: 5px solid #000000;
+  border-bottom: 8.5px solid #000000;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Keep the header and section geometry inside the new frame */
+.input-area > h2 {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Preview: add a white rounded frame without changing the card's content box.
+   box-shadow is used instead of border so all percentage-based text positions
+   remain exactly where they were. */
+#profile-card.card {
+  border: 0;
+  margin-top: 10px;
+  /* Outer frame radius = artwork radius + white frame thickness. */
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 0 0 9px #ffffff;
+  background: transparent;
+}
+
+#profile-card .card-background {
+  /* Match the inner artwork corner precisely to the white frame's inner edge. */
+  border-radius: 9px;
+  display: block;
+  clip-path: inset(0 round 9px);
+}
+
+/* Keep image overlays clipped to the card artwork's rounded corners while
+   retaining the original absolute-position coordinate system. */
+#profile-card {
+  isolation: isolate;
+}
+
+/* Download / X share: clean white comic buttons without halftone dots */
+.action-buttons button,
+.action-buttons .download-button,
+.action-buttons .share-button {
+  width: 100%;
+  min-height: 58px;
+  padding: 15px 22px;
+  color: #d9361b;
+  background-color: #fffefa;
+  background-image: none;
+  border: 2px solid #d9361b;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #d71920;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.action-buttons button:hover,
+.action-buttons .download-button:hover,
+.action-buttons .share-button:hover {
+  opacity: 1;
+  filter: brightness(1.02);
+  transform: translateY(-1px);
+}
+
+.action-buttons button:active,
+.action-buttons .download-button:active,
+.action-buttons .share-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d71920;
+}
+
+.action-buttons button:disabled,
+.action-buttons .download-button:disabled,
+.action-buttons .share-button:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+@media (max-width: 850px) {
+  .input-area {
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right-width: 4px;
+    border-bottom-width: 7px;
+    border-radius: 13px;
+  }
+
+  #profile-card.card {
+    border-radius: 8px;
+    box-shadow: 0 0 0 6px #ffffff;
+  }
+
+  #profile-card .card-background {
+    border-radius: 7px;
+    clip-path: inset(0 round 7px);
+  }
+
+  .action-buttons button,
+  .action-buttons .download-button,
+  .action-buttons .share-button {
+    min-height: 54px;
+    padding: 13px 18px;
+  }
+}
+
+/* =========================
+   トリミング画面：HERO FAN CARD配色に統一
+========================= */
+.crop-editor {
+  background: #fffdf7;
+  border: 2px solid #8faeb9;
+  border-radius: 12px;
+  color: #53658e;
+  padding: 18px;
+  box-shadow: none;
+}
+
+.crop-editor p,
+.crop-editor label {
+  color: #53658e;
+  font-weight: 700;
+}
+
+.crop-stage {
+  background: #e6eff0;
+  border: 3px solid #53658e;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.crop-buttons button,
+#crop-confirm,
+#crop-cancel,
+.crop-confirm,
+.crop-cancel {
+  appearance: none;
+  padding: 10px 18px;
+  border: 2px solid #53658e;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #53658e;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #53658e;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.crop-buttons button:hover,
+#crop-confirm:hover,
+#crop-cancel:hover,
+.crop-confirm:hover,
+.crop-cancel:hover {
+  background: #e6eff0;
+  color: #355f91;
+}
+
+.crop-buttons button:active,
+#crop-confirm:active,
+#crop-cancel:active,
+.crop-confirm:active,
+.crop-cancel:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #53658e;
+}
+
+.crop-editor input[type="range"] {
+  accent-color: #53658e;
+}
+
+/* Marvel experience section: match the blue-gray reference styling */
+.experience-note {
+  background: #ffffff;
+  border: 1.5px solid #8ca8bd;
+  border-radius: 10px;
+  color: #53658e;
+  padding: 14px 16px;
+  line-height: 1.8;
+}
+
+.experience-options label {
+  color: #53658e;
+  font-weight: 800;
+}
+
+.experience-options input[type="radio"],
+.experience-options input[type="checkbox"] {
+  accent-color: #355f91;
+}
+
+/* Keep explanatory copy in the experience section dark and readable */
+.form-section:has(.experience-options) > p:not(.experience-note) {
+  color: #252525;
+}
+
+/* Profile form title: full-width comic header with rounded outer top corners */
+.input-area > h2 {
+  margin: -25px -25px 26px;
+  border-radius: 28px 28px 0 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 850px) {
+  .input-area > h2 {
+    margin: -18px -18px 20px;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/* Download / X share buttons: turn solid red on hover, focus, or press.
+   The mobile active state mirrors the desktop hover treatment. */
+.action-buttons #download-btn:hover,
+.action-buttons #download-btn:focus-visible,
+.action-buttons #download-btn:active,
+.action-buttons #share-btn:hover,
+.action-buttons #share-btn:focus-visible,
+.action-buttons #share-btn:active {
+  background: #d71920 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #b51219;
+  box-shadow: 0 5px 0 #9f1016;
+  opacity: 1;
+  filter: none;
+}
+
+.action-buttons #download-btn:active,
+.action-buttons #share-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #9f1016;
+}
+
+@media (hover: none) {
+  .action-buttons #download-btn:active,
+  .action-buttons #share-btn:active {
+    background: #d71920 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+  }
+}
+
+/* FINAL OVERRIDES: profile form frame and action-button hover */
+.input-area {
+  box-sizing: border-box !important;
+  border-top: 3px solid #000000 !important;
+  border-left: 3px solid #000000 !important;
+  border-right: 5px solid #000000 !important;
+  border-bottom: 8.5px solid #000000 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 850px) {
+  .input-area {
+    border-top-width: 3px !important;
+    border-left-width: 3px !important;
+    border-right-width: 5px !important;
+    border-bottom-width: 8.5px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Actual button IDs are download-button and share-button. */
+.action-buttons #download-button:hover,
+.action-buttons #share-button:hover,
+.action-buttons .download-button:hover,
+.action-buttons .share-button:hover,
+.action-buttons #download-button:focus-visible,
+.action-buttons #share-button:focus-visible {
+  background: #d71920 !important;
+  background-color: #d71920 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 2px solid #b51219 !important;
+  box-shadow: 0 5px 0 #9f1016 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translateY(-1px);
+}
+
+.action-buttons #download-button:active,
+.action-buttons #share-button:active,
+.action-buttons .download-button:active,
+.action-buttons .share-button:active {
+  background: #d71920 !important;
+  color: #ffffff !important;
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #9f1016 !important;
+}
+
+@media (hover: none) {
+  .action-buttons #download-button:active,
+  .action-buttons #share-button:active,
+  .action-buttons .download-button:active,
+  .action-buttons .share-button:active {
+    background: #d71920 !important;
+    color: #ffffff !important;
+  }
+}
+
+
+/* FINAL CORRECTION: full-bleed black form header with rounded top corners.
+   The previous zero side margins left the header inset inside the white shell. */
+.input-area {
+  border-radius: 28px !important;
+  overflow: hidden !important;
+}
+
+.input-area > h2 {
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: -25px -25px 26px !important;
+  border-radius: 24px 24px 0 0 !important;
+}
+
+@media (max-width: 850px) {
+  .input-area {
+    border-radius: 22px !important;
+  }
+
+  .input-area > h2 {
+    margin: -18px -18px 20px !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+}
+
+
+/* Desktop: prioritize the input form width after swapping the columns. */
+@media (min-width: 851px) {
+  .profile-layout {
+    grid-template-columns: minmax(320px, 0.8fr) minmax(520px, 1.2fr) !important;
+  }
+  .profile-layout > #profile-card {
+    width: 100%;
+    max-width: 600px;
+  }
+  .profile-layout > .input-area {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+
+/* Requested corrections: artwork frame color and centered action buttons. */
+.card-art-image {
+  border: 1px solid #355c93 !important;
+}
+
+/* Keep the download/share controls centered under the left preview column. */
+body > .action-buttons {
+  grid-column: 1 !important;
+  justify-self: center !important;
+  width: 100% !important;
+  max-width: 600px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+body > .action-buttons button,
+body > .action-buttons .download-button,
+body > .action-buttons .share-button {
+  display: block;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : DESKTOP TWO-COLUMN LAYOUT
+   Same column proportions as .profile-layout (HERO FAN CARD).
+===================================================== */
+@media (min-width: 851px) {
+  #personality-test.personality-test {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin: 50px 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .personality-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.8fr) minmax(520px, 1.2fr);
+    column-gap: 40px;
+    align-items: start;
+    width: 100%;
+  }
+
+  .personality-preview {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #151923;
+  }
+
+  .personality-preview > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .personality-preview-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8%;
+    box-sizing: border-box;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,.75);
+    pointer-events: none;
+  }
+
+  .personality-preview-overlay span {
+    font-size: clamp(10px, 1.2vw, 16px);
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
+  .personality-preview-overlay strong {
+    font-size: clamp(20px, 2.5vw, 34px);
+    letter-spacing: .06em;
+  }
+
+  .personality-controls {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .personality-controls > .personality-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 850px) {
+  #personality-test.personality-test {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 35px auto;
+  }
+
+  .personality-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .personality-preview,
+  .personality-controls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .personality-preview {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .personality-preview > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .personality-preview-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,.75);
+    pointer-events: none;
+  }
+
+  .personality-preview-overlay span {
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .personality-preview-overlay strong {
+    font-size: 22px;
+  }
+}
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : HERO FAN CARD VISUAL THEME
+   Match the white/black comic frame and yellow/red accents
+   used by the HERO FAN CARD form.
+===================================================== */
+.personality-preview {
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 9px #ffffff !important;
+}
+
+.personality-preview > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.personality-controls > .personality-panel {
+  box-sizing: border-box !important;
+  color: #171717 !important;
+  background: #ffffff !important;
+  border: 3px solid #171717 !important;
+  border-bottom-width: 8.5px !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+.personality-controls .personality-eyebrow {
+  color: #355f91 !important;
+}
+
+.personality-controls .personality-panel h2 {
+  color: #b51219 !important;
+}
+
+.personality-controls .personality-lead,
+.personality-controls .personality-result-lead {
+  color: #333333 !important;
+}
+
+.personality-controls .personality-note {
+  color: #666666 !important;
+}
+
+.personality-controls .personality-primary-button {
+  color: #b51219 !important;
+  background: #ffe600 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 5px 0 #b79c00 !important;
+  font-weight: 900 !important;
+}
+
+.personality-controls .personality-primary-button:hover {
+  opacity: 1 !important;
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.personality-controls .personality-primary-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b79c00 !important;
+}
+
+@media (max-width: 850px) {
+  .personality-preview {
+    box-shadow: 0 0 0 6px #ffffff !important;
+  }
+
+  .personality-controls > .personality-panel {
+    border-width: 3px !important;
+    border-bottom-width: 8px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Reference screenshot: the diagnostic section itself has no outer red frame
+   or separate red halftone background. The page keeps the shared yellow dots. */
+#personality-test.personality-test,
+#personality-test .personality-layout,
+#personality-test .personality-controls {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#personality-test.personality-test::before,
+#personality-test.personality-test::after,
+#personality-test .personality-layout::before,
+#personality-test .personality-layout::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep only the white-framed card preview and the black-framed test panel. */
+#personality-test .personality-preview {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 9px #ffffff !important;
+}
+
+
+/* HERO FAN CARD: place action buttons below the input form in the right column. */
+@media (min-width: 851px) {
+  .profile-layout > .action-buttons {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    margin: 35px 0 30px;
+  }
 }
