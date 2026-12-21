@@ -3134,3 +3134,59 @@ body > .action-buttons .share-button {
     margin: 35px 0 30px;
   }
 }
+
+
+/* Mobile: slightly reduce profile form typography for easier scanning. */
+@media (max-width: 600px) {
+  .input-area > h2 {
+    font-size: 20px;
+  }
+
+  .form-section h3 {
+    font-size: 14px;
+  }
+
+  .form-section label {
+    font-size: 14px;
+  }
+
+  .form-section p,
+  .form-section small {
+    font-size: 14px;
+  }
+}
+
+
+/* Mobile-only form refinements requested on 2026-12-21. */
+@media (max-width: 600px) {
+  .input-area {
+    padding: 10px !important;
+  }
+
+  .input-area > h2 {
+    text-align: center !important;
+    color: #fff !important;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1.5px) 0 0 / 13px 13px,
+      #111 !important;
+    margin: -10px -10px 20px !important;
+    padding: 12px 10px !important;
+  }
+
+  .input-area .form-section h3 {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    color: #fff !important;
+    background: #355f91 !important;
+    border-radius: 999px !important;
+    padding: 8px 12px !important;
+    margin: 0 0 15px !important;
+  }
+
+  .mobile-preview-open {
+    max-width: 140px !important;
+    white-space: nowrap !important;
+  }
+}
