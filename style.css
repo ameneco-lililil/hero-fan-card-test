@@ -3125,68 +3125,70 @@ body > .action-buttons .share-button {
 }
 
 
-/* HERO FAN CARD: place action buttons below the input form in the right column. */
-@media (min-width: 851px) {
-  .profile-layout > .action-buttons {
-    grid-column: 2;
-    grid-row: 2;
-    width: 100%;
-    margin: 35px 0 30px;
-  }
+/* Marvel experience: visually separate the five fan-type groups. */
+.experience-category {
+  margin: 22px 0 26px;
+}
+
+.experience-category h5 {
+  margin: 0 0 12px;
+  padding: 9px 13px;
+  border-left: 5px solid #355f91;
+  border-radius: 6px;
+  background: #dce9ec;
+  color: #355f91;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.experience-category .experience-options {
+  margin-top: 0;
 }
 
 
-/* Mobile: slightly reduce profile form typography for easier scanning. */
-@media (max-width: 600px) {
-  .input-area > h2 {
-    font-size: 20px;
-  }
-
-  .form-section h3 {
-    font-size: 14px;
-  }
-
-  .form-section label {
-    font-size: 14px;
-  }
-
-  .form-section p,
-  .form-section small {
-    font-size: 14px;
-  }
+/* トップビジュアル */
+h1.site-fv {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 30px;
+  padding: 0;
+  line-height: 0;
 }
 
+h1.site-fv img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-/* Mobile-only form refinements requested on 2026-12-21. */
-@media (max-width: 600px) {
-  .input-area {
-    padding: 10px !important;
-  }
+/* Top visual: full-bleed edge-to-edge at the top of the viewport. */
+h1.site-fv {
+  width: 100vw;
+  max-width: none;
+  margin-top: -25px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-bottom: 30px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  text-shadow: none;
+}
 
-  .input-area > h2 {
-    text-align: center !important;
-    color: #fff !important;
-    background:
-      radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1.5px) 0 0 / 13px 13px,
-      #111 !important;
-    margin: -10px -10px 20px !important;
-    padding: 12px 10px !important;
-  }
+h1.site-fv img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
 
-  .input-area .form-section h3 {
-    display: block !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    text-align: center !important;
-    color: #fff !important;
-    background: #355f91 !important;
-    border-radius: 999px !important;
-    padding: 8px 12px !important;
-    margin: 0 0 15px !important;
-  }
-
-  .mobile-preview-open {
-    max-width: 140px !important;
-    white-space: nowrap !important;
+@media (max-width: 850px) {
+  h1.site-fv {
+    margin-top: -16px;
   }
 }
