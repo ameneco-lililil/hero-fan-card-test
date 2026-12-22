@@ -10,9 +10,32 @@
 
 <body>
 
-  <h1 class="site-fv">
-    <img src="images/hfc-fv.webp" alt="HERO FAN CARD + PERSONALITY TEST：マーベルファンのための非公式プロフィールカード作成ツールと性格診断">
-  </h1>
+  <!-- HERO FAN CARD ファーストビュー -->
+  <section class="hero-intro" id="hero-intro" aria-label="HERO FAN CARDについて">
+    <div class="hero-topline" data-parallax="0.08">
+      <img src="images/hero/bg02.png" alt="" class="hero-topline-bg">
+    </div>
+    <img src="images/hero/bg03.webp" alt="HERO FAN CARD FREE TOOL" class="hero-issue-badge" data-parallax="0.12">
+
+    <div class="hero-ray-panel" aria-hidden="true">
+      <img src="images/hero/bg01.webp" alt="" class="hero-rays" data-parallax="0.18">
+      <div class="hero-item-layer" aria-hidden="true" data-parallax="0.42">
+        <img src="images/hero/title_bg_item.webp" alt="" class="hero-item-art">
+      </div>
+      <div class="hero-title-stack">
+        <img src="images/hero/title01.webp" alt="MARVEL FAN MADE HERO FAN CARD + PERSONALITY TEST" class="hero-main-logo" data-hero-logo>
+        <img src="images/hero/title02.webp" alt="マーベルファンのための非公式プロフィールカード作成ツール＋マーベル性格診断" class="hero-subtitle" data-parallax="0.1">
+      </div>
+      <img src="images/hero/hukidashi02.webp" alt="作ったカードをXに投稿しよう!!" class="hero-bubble hero-bubble-left" data-parallax="0.24">
+      <img src="images/hero/hukidashi01.webp" alt="マーベル好きプロフィールカードが簡単に作れる!!" class="hero-bubble hero-bubble-right" data-parallax="0.2">
+    </div>
+
+    <div class="hero-introduction" data-parallax="0.1">
+      <img src="images/hero/introduction01.webp" alt="マーベルを好きな人が一人でも多く増えますように。プロフィール作成ツールと性格診断をぜひ活用してください。" class="hero-introduction-image">
+    </div>
+    <div class="hero-scroll-cue" aria-hidden="true"><span></span>SCROLL</div>
+  </section>
+
 
   <!-- =========================
        プロフィールカード
@@ -652,6 +675,30 @@
   </div>
   <div class="mobile-preview-modal-content" id="mobile-preview-modal-content"></div>
 </div>
+
+<script>
+/* Lightweight scroll parallax and accessible intro reveal. */
+(() => {
+  const hero = document.getElementById('hero-intro');
+  if (!hero) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => hero.classList.add('is-ready'));
+  if (reduceMotion) return;
+  let ticking = false;
+  const update = () => {
+    const rect = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(520, -rect.top));
+    hero.style.setProperty('--hero-shift', `${-progress}px`);
+    ticking = false;
+  };
+  const onScroll = () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
 

@@ -3146,49 +3146,263 @@ body > .action-buttons .share-button {
 }
 
 
-/* トップビジュアル */
-h1.site-fv {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto 30px;
-  padding: 0;
-  line-height: 0;
-}
-
-h1.site-fv img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Top visual: full-bleed edge-to-edge at the top of the viewport. */
-h1.site-fv {
+/* =========================
+   HERO FAN CARD — responsive animated first view
+   ========================= */
+html { scroll-behavior: smooth; }
+.hero-intro {
+  --hero-shift: 0px;
+  position: relative;
+  isolation: isolate;
   width: 100vw;
   max-width: none;
-  margin-top: -25px;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-bottom: 30px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: none;
-  text-shadow: none;
+  min-height: 1040px;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: -25px calc(50% - 50vw) 56px;
+  padding: 0 0 72px;
+  overflow: hidden;
+  background: #ffe500 url("images/hero/bg00.webp") center top / 100% auto repeat-y;
+  text-align: center;
 }
-
-h1.site-fv img {
+.hero-topline {
+  position: absolute; z-index: 2; top: 26px; left: 0; width: 100%;
+  height: clamp(54px, 5.2vw, 86px); display: flex; align-items: center;
+  transform: translate3d(0, calc(var(--hero-shift) * .35), 0);
+}
+.hero-topline-bg { width: 100%; height: 100%; object-fit: fill; display: block; }
+.hero-issue-badge {
+  position: absolute; z-index: 5; top: 0; left: clamp(18px, 4.2vw, 64px);
+  width: clamp(72px, 8.2vw, 124px); height: auto; display: block;
+  filter: drop-shadow(2px 3px 0 rgba(0,0,0,.28));
+  transform: translate3d(0, calc(var(--hero-shift) * .18), 0);
+}
+.hero-ray-panel {
+  position: relative; z-index: 1; width: 100%; margin: clamp(112px, 12vw, 180px) auto 0;
+  aspect-ratio: 1920 / 1055; min-height: 360px; max-height: 720px;
+}
+.hero-rays {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
+  transform: translate3d(0, calc(var(--hero-shift) * .55), 0);
+}
+.hero-item-layer {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 47%;
+  width: min(88%, 1180px);
+  pointer-events: none;
+  transform: translate3d(-50%, calc(-50% + var(--hero-shift) * .42), 0);
+}
+.hero-item-art {
   display: block;
   width: 100%;
   height: auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  transform-origin: center;
+  animation: hero-item-breathe 5.8s ease-in-out infinite;
+}
+.hero-title-stack {
+  position: absolute; z-index: 2; left: 50%; top: 46%; width: min(58%, 780px);
+  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2vw, 28px);
+  transform: translate3d(-50%, calc(-50% + var(--hero-shift) * .85), 0);
+}
+.hero-main-logo { display: block; width: 100%; height: auto; opacity: 0; transform: scale(.72) rotate(-2deg); transform-origin: center; }
+.hero-intro.is-ready .hero-main-logo { animation: hero-logo-pop .85s cubic-bezier(.18,.88,.25,1.22) .18s forwards; }
+.hero-subtitle { display: block; width: min(86%, 620px); height: auto; }
+.hero-bubble { position: absolute; z-index: 3; height: auto; filter: drop-shadow(2px 3px 0 rgba(0,0,0,.16)); }
+.hero-bubble-left { width: clamp(115px, 14vw, 210px); left: 10%; bottom: -1.5%; transform: translate3d(0, calc(var(--hero-shift) * .75), 0) rotate(-3deg); }
+.hero-bubble-right { width: clamp(150px, 19vw, 280px); right: 7%; bottom: -1%; transform: translate3d(0, calc(var(--hero-shift) * .62), 0) rotate(2deg); }
+.hero-introduction {
+  position: relative; z-index: 2; width: min(56%, 760px); margin: clamp(38px, 4vw, 64px) auto 0;
+  transform: translate3d(0, calc(var(--hero-shift) * 1.15), 0);
+}
+.hero-introduction-image { display: block; width: 100%; height: auto; }
+.hero-scroll-cue { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; color: #171717; font: 800 10px/1 sans-serif; letter-spacing: .2em; }
+.hero-scroll-cue span { display: block; width: 1px; height: 24px; background: currentColor; animation: hero-scroll-line 1.4s ease-in-out infinite; transform-origin: top; }
+@keyframes hero-logo-pop { 0% { opacity: 0; transform: scale(.72) rotate(-2deg); } 72% { opacity: 1; transform: scale(1.06) rotate(.7deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes hero-scroll-line { 0%,100% { transform: scaleY(.35); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes hero-item-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@media (min-width: 1500px) {
+  .hero-intro { min-height: 1120px; }
+  .hero-ray-panel { margin-top: 170px; }
+}
+@media (max-width: 900px) {
+  .hero-intro { min-height: 860px; margin: -16px calc(50% - 50vw) 42px; padding-bottom: 58px; }
+  .hero-topline { top: 20px; height: clamp(48px, 7vw, 64px); }
+  .hero-issue-badge { left: 14px; width: clamp(62px, 10vw, 86px); }
+  .hero-ray-panel { margin-top: 112px; min-height: 310px; aspect-ratio: 1.55 / 1; }
+  .hero-item-layer { width: 94%; top: 46%; }
+  .hero-title-stack { width: 68%; top: 46%; gap: 14px; }
+  .hero-subtitle { width: 90%; }
+  .hero-bubble-left { width: clamp(96px, 17vw, 145px); left: 5%; bottom: -3%; }
+  .hero-bubble-right { width: clamp(125px, 22vw, 185px); right: 4%; bottom: -3%; }
+  .hero-introduction { width: min(70%, 620px); margin-top: 46px; }
+}
+@media (max-width: 600px) {
+  .hero-intro { min-height: 760px; margin: -16px calc(50% - 50vw) 32px; padding-bottom: 54px; background-size: auto 760px; }
+  .hero-topline { top: 14px; height: 46px; }
+  .hero-issue-badge { left: 9px; width: 58px; }
+  .hero-ray-panel { margin-top: 96px; min-height: 290px; aspect-ratio: 1.08 / 1; }
+  .hero-rays { object-fit: cover; }
+  .hero-item-layer { width: 106%; top: 44%; }
+  .hero-title-stack { width: 82%; top: 45%; gap: 15px; }
+  .hero-main-logo { width: 100%; }
+  .hero-subtitle { width: 94%; }
+  .hero-bubble-left { width: 92px; left: 2%; bottom: -2%; }
+  .hero-bubble-right { width: 122px; right: 1%; bottom: -2%; }
+  .hero-introduction { width: 88%; margin-top: 42px; }
+  .hero-scroll-cue { bottom: 12px; font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .hero-intro { min-height: 700px; }
+  .hero-ray-panel { min-height: 260px; }
+  .hero-bubble-left { width: 78px; }
+  .hero-bubble-right { width: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-intro *, .hero-intro *::before, .hero-intro *::after { animation: none !important; transition: none !important; }
+  .hero-main-logo { opacity: 1; transform: none; }
+  .hero-item-art { animation: none !important; }
 }
 
-@media (max-width: 850px) {
-  h1.site-fv {
-    margin-top: -16px;
+
+/* Desktop first-view framing: keep both speech bubbles inside the initial viewport. */
+@media (min-width: 901px) {
+  .hero-ray-panel {
+    margin-top: clamp(88px, 8vw, 128px);
+    min-height: 0;
+    max-height: 650px;
+  }
+  .hero-bubble-left {
+    bottom: 1%;
+  }
+  .hero-bubble-right {
+    bottom: 1%;
+  }
+}
+
+
+/* HERO FAN CARD: global comic background and calmer hero scroll composition */
+body {
+  background: #ffe500 url("images/hero/bg00.webp") center top / 100% auto repeat-y;
+}
+
+/* Keep the radial rays higher without moving the logo or speech bubbles. */
+@media (min-width: 901px) {
+  .hero-rays {
+    top: -72px;
+    height: calc(100% + 72px);
+  }
+}
+
+/* Slow the introduction layer so it remains readable against the rays. */
+.hero-introduction {
+  transform: translate3d(0, calc(var(--hero-shift) * .28), 0);
+  will-change: transform;
+}
+
+/* Avoid a sudden background change when the main tools enter the viewport. */
+.profile-layout,
+.personality-test {
+  background-color: transparent;
+}
+
+
+/* Verified fix: use the supplied bg00 artwork as the actual page background.
+   Disable the older fixed CSS-dot pseudo layer that was covering it. */
+html {
+  background: #ffe500 url("images/hero/bg00.webp") center top / 100% auto repeat-y !important;
+}
+body {
+  background: #ffe500 url("images/hero/bg00.webp") center top / 100% auto repeat-y !important;
+}
+body::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Desktop live preview: size from viewport width only.
+   DevTools height changes must not resize the card; keep the preview sticky. */
+@media (min-width: 851px) {
+  .profile-layout > #profile-card.card {
+    width: clamp(420px, 36vw, 600px) !important;
+    max-width: 600px !important;
+    min-width: 420px !important;
+    height: auto !important;
+    position: sticky !important;
+    top: 20px !important;
+    align-self: start !important;
+    flex: none !important;
+  }
+}
+
+
+/* HERO FAN CARD text-fit adjustments: keep the experience comment on one line,
+   tighten the fan-type strip, and slightly reduce the closing message size. */
+#profile-card .experience-comment-field {
+  white-space: nowrap !important;
+  font-size: clamp(7px, 0.95vw, 10px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em;
+}
+
+#profile-card .fan-type-field {
+  font-size: clamp(4.5px, 0.85vw, 6.2px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.035em;
+}
+
+#profile-card .message-field {
+  font-size: 9.5px !important;
+  line-height: 15px !important;
+}
+
+
+/* Fine alignment for the experience score and fan-type strip. */
+#profile-card .experience-field {
+  white-space: nowrap !important;
+  font-size: clamp(10px, 2.0vw, 20px) !important;
+  line-height: 1 !important;
+  top: 25.9% !important;
+}
+
+#profile-card .fan-type-field {
+  top: 29.9% !important;
+  font-size: clamp(4.8px, 0.88vw, 6.5px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
+  white-space: nowrap !important;
+}
+
+
+
+/* HERO FAN CARD: slightly lower and more compact hero composition */
+@media (min-width: 901px) {
+  .hero-rays {
+    top: -52px;
+  }
+}
+.hero-item-layer,
+.hero-title-stack,
+.hero-bubble {
+  translate: 0 20px;
+}
+.hero-item-art,
+.hero-title-stack {
+  scale: .97;
+}
+.hero-bubble {
+  scale: .96;
+}
+
+
+/* Desktop title background item position requested: top 40%. */
+@media (min-width: 901px) {
+  .hero-item-layer {
+    top: 40% !important;
   }
 }
