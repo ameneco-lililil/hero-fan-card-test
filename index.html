@@ -521,18 +521,21 @@
 
   <!-- スタート画面 -->
   <div id="personality-start" class="personality-panel">
-    <p class="personality-eyebrow">HERO FAN CARD SPECIAL CONTENTS</p>
-    <h2>MARVEL PERSONALITY TEST</h2>
+    <h2 class="personality-title-image-heading">
+      <img class="personality-title-image" src="images/title_pt.webp" alt="HERO/VILLAIN PERSONALITY TEST">
+    </h2>
+    <p class="personality-eyebrow">マーベル性格診断</p>
     <p class="personality-lead">
-      15の質問に答えて、あなたと最も相性の近い
-      マーベルキャラクターを見つけよう！
+      15の質問に答えて、<br>
+      200人以上のマーベルキャラクターから<br>
+      あなたの性格に最も近いキャラクターを見つけよう！
     </p>
     <p class="personality-note">
       正解・不正解はありません。直感で回答してください。
     </p>
     <button type="button" id="personality-start-button"
       class="personality-primary-button">
-      DIAGNOSIS START
+      START
     </button>
   </div>
 
@@ -572,8 +575,8 @@
     class="personality-panel" hidden>
 
     <div class="personality-result-header">
-      <p class="personality-eyebrow">YOUR PERSONALITY RESULT</p>
-      <h2>YOUR MARVEL CHARACTER</h2>
+      <p class="personality-eyebrow">マーベル性格診断結果</p>
+      <img class="personality-result-title-image" src="images/title_pt.webp" alt="HERO/VILLAIN PERSONALITY TEST">
       <p class="personality-result-lead">
         あなたに似ているマーベルキャラクター TOP 3
       </p>
@@ -640,7 +643,7 @@
 
     <button type="button" id="personality-retry-button"
       class="personality-primary-button">
-      RETRY DIAGNOSIS
+      RETRY
     </button>
   </div>
 

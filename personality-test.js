@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
       } finally {
         startButton.disabled = false;
-        startButton.textContent = "DIAGNOSIS START";
+        startButton.textContent = "START";
       }
     });
   
@@ -186,15 +186,15 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderResults(result) {
       resultList.replaceChildren();
   
-      result.topMatches.forEach(function (character) {
+      result.topMatches.forEach(function (character, index) {
         const card = document.createElement("div");
   
         card.className =
-          "personality-result-card rank-" + character.rank;
+          "personality-result-card rank-" + (index + 1);
   
         const rank = document.createElement("div");
         rank.className = "personality-result-rank";
-        rank.textContent = "RANK " + character.rank;
+        rank.textContent = "似ているキャラクター No." + (index + 1);
   
         const name = document.createElement("h3");
         name.className = "personality-result-name";

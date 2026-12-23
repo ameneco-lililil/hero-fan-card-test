@@ -3406,3 +3406,876 @@ body::before {
     top: 40% !important;
   }
 }
+
+
+/* Personality test start screen: red comic-style title and dimensional button.
+   Scoped to the start screen so question/result controls remain unchanged. */
+#personality-start .personality-eyebrow {
+  color: #c91b24 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+  margin-bottom: 14px !important;
+}
+
+#personality-start h2 {
+  color: #d71920 !important;
+  font-size: clamp(25px, 4vw, 34px) !important;
+  font-weight: 900 !important;
+  line-height: 1.12 !important;
+  letter-spacing: .02em !important;
+  text-shadow: 1px 2px 0 #fff, 2px 3px 0 rgba(0,0,0,.10);
+  margin-bottom: 22px !important;
+}
+
+#personality-start h2 span {
+  display: inline-block;
+}
+
+#personality-start .personality-lead {
+  line-height: 1.9 !important;
+}
+
+#personality-start #personality-start-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 320px) !important;
+  min-height: 54px !important;
+  padding: 14px 28px !important;
+  margin-top: 20px !important;
+  border: 2px solid #d71920 !important;
+  border-radius: 32px !important;
+  background: #d71920 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 0 #8f0008 !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.2px !important;
+  transform: translateY(0);
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+
+#personality-start #personality-start-button:hover {
+  background: #fff !important;
+  color: #d71920 !important;
+  border-color: #d71920 !important;
+  box-shadow: 0 6px 0 #d71920 !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+#personality-start #personality-start-button:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 #8f0008 !important;
+}
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : QUESTION OPTION DESIGN
+   Match the supplied white panel / blue outlined pill buttons.
+   Scoped only to the question screen; start and result screens stay intact.
+===================================================== */
+#personality-question-screen {
+  color: #355f91 !important;
+  background: #ffffff !important;
+  border: 3px solid #171717 !important;
+  border-bottom-width: 8px !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+#personality-question-screen .personality-progress-info {
+  color: #b7c1d1 !important;
+}
+
+#personality-question-screen .personality-progress-track {
+  background: #cbd3df !important;
+  border-radius: 999px !important;
+}
+
+#personality-question-screen .personality-progress-bar {
+  background: #3d6798 !important;
+  border-radius: 999px !important;
+}
+
+#personality-question-screen .personality-question-title {
+  color: #355f91 !important;
+}
+
+#personality-question-screen .personality-options {
+  gap: 12px !important;
+}
+
+#personality-question-screen .personality-option {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 60px;
+  padding: 16px 20px !important;
+  color: #355f91 !important;
+  background: #ffffff !important;
+  border: 1px solid #355f91 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 0 #355f91 !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+  transition: color .16s ease, background-color .16s ease,
+    border-color .16s ease, transform .16s ease, box-shadow .16s ease !important;
+}
+
+#personality-question-screen .personality-option:hover,
+#personality-question-screen .personality-option:focus-visible {
+  color: #ffffff !important;
+  background: #3d6798 !important;
+  border-color: #3d6798 !important;
+  box-shadow: 0 4px 0 #355f91 !important;
+  outline: none;
+}
+
+#personality-question-screen .personality-option:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #355f91 !important;
+}
+
+#personality-question-screen .personality-back-button {
+  color: #c1c9d4 !important;
+  background: #ffffff !important;
+  border: 1px solid #d0d5dc !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 0 #d0d5dc !important;
+}
+
+#personality-question-screen .personality-back-button:disabled {
+  color: #c1c9d4 !important;
+  opacity: 1 !important;
+}
+
+#personality-question-screen #personality-navigation-hint {
+  color: #8b95a5 !important;
+}
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : RESULT SCREEN COLOR THEME
+   Match the supplied pale-blue panels / red accents.
+   Scoped only to the result screen.
+===================================================== */
+#personality-result-screen {
+  color: #333333 !important;
+  background: #ffffff !important;
+  border: 3px solid #171717 !important;
+  border-bottom-width: 8px !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+#personality-result-screen .personality-result-header h2,
+#personality-result-screen .personality-eyebrow {
+  color: #c91b24 !important;
+}
+
+#personality-result-screen .personality-result-lead,
+#personality-result-screen .personality-result-name,
+#personality-result-screen .personality-match-rate,
+#personality-result-screen .personality-axis-heading,
+#personality-result-screen .personality-type-title,
+#personality-result-screen .personality-alignment-title {
+  color: #333333 !important;
+}
+
+#personality-result-screen .personality-result-card-frame,
+#personality-result-screen .personality-report,
+#personality-result-screen .personality-hero-type,
+#personality-result-screen .personality-alignment,
+#personality-result-screen .personality-details-section {
+  color: #333333 !important;
+  background: #e6f0f0 !important;
+  border: 1px solid #cbd9d9 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 0 rgba(53, 95, 145, .10) !important;
+}
+
+#personality-result-screen .personality-result-card {
+  color: #333333 !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd3d3 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 0 rgba(53, 95, 145, .10) !important;
+}
+
+#personality-result-screen .personality-result-rank,
+#personality-result-screen .personality-type-eyebrow,
+#personality-result-screen .personality-type-name,
+#personality-result-screen .personality-alignment-label,
+#personality-result-screen .personality-alignment-quote {
+  color: #c33b4a !important;
+}
+
+#personality-result-screen .personality-result-category,
+#personality-result-screen .personality-result-description,
+#personality-result-screen .personality-report-paragraph,
+#personality-result-screen .personality-type-description,
+#personality-result-screen .personality-alignment-description,
+#personality-result-screen .personality-alignment-labels {
+  color: #555f66 !important;
+}
+
+#personality-result-screen .personality-match-track {
+  background: #cbd9d9 !important;
+}
+
+#personality-result-screen .personality-match-bar {
+  background: #c33b4a !important;
+}
+
+#personality-result-screen .personality-result-card:first-child {
+  border: 3px solid #e5dc00 !important;
+}
+
+#personality-result-screen .personality-hero-type-name {
+  color: #8fbd8a !important;
+  border-color: #8fbd8a !important;
+  background: transparent !important;
+}
+
+#personality-result-screen .personality-report-tag {
+  color: #355f91 !important;
+  border-color: rgba(53, 95, 145, .35) !important;
+  background: rgba(53, 95, 145, .06) !important;
+}
+
+#personality-result-screen .personality-primary-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 320px) !important;
+  min-height: 54px !important;
+  padding: 14px 28px !important;
+  border: 2px solid #d71920 !important;
+  border-radius: 32px !important;
+  background: #d71920 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 0 #8f0008 !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.2px !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+
+#personality-result-screen .personality-primary-button:hover {
+  background: #ffffff !important;
+  color: #d71920 !important;
+  border-color: #d71920 !important;
+  box-shadow: 0 6px 0 #d71920 !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+#personality-result-screen .personality-primary-button:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 #8f0008 !important;
+}
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : SINGLE COLUMN LAYOUT
+   Hide the left preview and center the quiz at 90vw.
+   Scoped only to #personality-test.
+===================================================== */
+#personality-test.personality-test {
+  width: 90vw !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#personality-test .personality-layout {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#personality-test .personality-preview {
+  display: none !important;
+}
+
+#personality-test .personality-controls {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : BORDERLESS COMIC INTRO
+   All rules are scoped to #personality-test only.
+===================================================== */
+#personality-test.personality-test {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  width: 90vw !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(150px, 16vw, 220px) 5vw 70px !important;
+  box-sizing: border-box !important;
+  background: #fff url("images/pt_bg.webp") center top / 100% auto repeat-y !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#personality-test.personality-test::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(125px, 16vw, 205px);
+  background: #ffdf00 url("images/bg00.webp") center top / cover no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 0 100%);
+  border: 0;
+  pointer-events: none;
+}
+
+#personality-test .personality-layout,
+#personality-test .personality-controls {
+  position: relative;
+  z-index: 1;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#personality-test .personality-layout {
+  display: block !important;
+}
+
+#personality-test .personality-preview {
+  display: none !important;
+}
+
+#personality-test .personality-controls > .personality-panel {
+  width: 100% !important;
+  max-width: none !important;
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 4vw, 56px) !important;
+  color: #222 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#personality-test #personality-start {
+  padding-top: 0 !important;
+  text-align: center;
+}
+
+#personality-test .personality-title-image-heading {
+  margin: 0 auto clamp(38px, 5vw, 64px) !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  text-align: center;
+}
+
+#personality-test .personality-title-image {
+  display: block;
+  width: min(100%, 656px);
+  height: auto;
+  margin: 0 auto;
+}
+
+#personality-test .personality-eyebrow {
+  margin-bottom: 18px;
+  color: #b51219 !important;
+}
+
+#personality-test .personality-lead {
+  margin-top: 0;
+}
+
+@media (max-width: 850px) {
+  #personality-test.personality-test {
+    padding: 125px 4vw 48px !important;
+    background-size: auto 1000px !important;
+  }
+  #personality-test.personality-test::before {
+    height: 145px;
+  }
+  #personality-test .personality-controls > .personality-panel {
+    padding: 28px 14px !important;
+  }
+  #personality-test .personality-title-image-heading {
+    margin-bottom: 34px !important;
+  }
+}
+
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : FULL-WIDTH COMIC BACKGROUND
+   Final overrides for #personality-test only.
+===================================================== */
+#personality-test.personality-test {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: clamp(205px, 17vw, 245px) 5vw 70px !important;
+  box-sizing: border-box !important;
+  background-color: #fff !important;
+  background-image: url("images/pt_bg.webp") !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+  background-repeat: repeat-y !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Yellow dotted upper band with a diagonal lower edge. */
+#personality-test.personality-test::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: clamp(150px, 16vw, 205px) !important;
+  background: #ffdf00 url("images/hero/bg00.webp") center top / cover no-repeat !important;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 0 100%) !important;
+  pointer-events: none !important;
+}
+
+/* Black outline following the diagonal edge of the yellow band. */
+#personality-test.personality-test::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  top: clamp(148px, 15.8vw, 203px) !important;
+  left: -2% !important;
+  width: 104% !important;
+  height: 4px !important;
+  background: #111 !important;
+  transform: rotate(-5.3deg) !important;
+  transform-origin: left center !important;
+  pointer-events: none !important;
+}
+
+#personality-test .personality-layout,
+#personality-test .personality-controls {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#personality-test .personality-layout {
+  display: block !important;
+}
+
+#personality-test .personality-preview {
+  display: none !important;
+}
+
+#personality-test .personality-title-image {
+  display: block !important;
+  width: min(100%, 500px) !important;
+  max-width: 500px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+
+#personality-test .personality-eyebrow {
+  margin: 18px auto 28px !important;
+  text-align: center !important;
+  color: #b51219 !important;
+}
+
+@media (max-width: 850px) {
+  #personality-test.personality-test {
+    width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 155px 4vw 48px !important;
+  }
+
+  #personality-test.personality-test::before {
+    height: 145px !important;
+  }
+
+  #personality-test.personality-test::after {
+    top: 143px !important;
+    height: 3px !important;
+  }
+
+  #personality-test .personality-title-image {
+    width: min(100%, 420px) !important;
+    max-width: 420px !important;
+  }
+
+  #personality-test .personality-eyebrow {
+    margin: 14px auto 24px !important;
+  }
+}
+
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : RESULT LAYOUT UPDATE
+   Scoped exclusively to the diagnostic result screen.
+===================================================== */
+
+/* Continue the dotted white diagnostic background to the bottom edge. */
+#personality-test.personality-test {
+  padding-bottom: 125px !important;
+  background-color: #fff !important;
+  background-image: url("images/pt_bg.webp") !important;
+  background-repeat: repeat-y !important;
+  background-position: center top !important;
+}
+
+/* TOP 3 occupies the full first row. The report is the next full-width row.
+   Remaining result panels form two aligned columns:
+   TYPE | BALANCE
+   RADAR | DETAILS
+*/
+#personality-result-screen .personality-result-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-areas:
+    "matches matches"
+    "report report"
+    "type alignment"
+    "radar details" !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+}
+
+#personality-result-screen .personality-result-matches {
+  grid-area: matches !important;
+  width: 100% !important;
+}
+
+#personality-result-screen .personality-result-stack {
+  display: contents !important;
+}
+
+#personality-result-screen .personality-report {
+  grid-area: report !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-type-section {
+  grid-area: type !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-alignment {
+  grid-area: alignment !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-radar-section {
+  grid-area: radar !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-details-section {
+  grid-area: details !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Match the supplied result-panel frame treatment. */
+#personality-result-screen .personality-result-card-frame,
+#personality-result-screen .personality-report,
+#personality-result-screen .personality-alignment {
+  color: #333333 !important;
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-right: 3px solid #000000 !important;
+  border-bottom: 5.5px solid #000000 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 0 rgba(53, 95, 145, .10) !important;
+}
+
+/* Keep the report and result content comfortably spaced in the new layout. */
+#personality-result-screen .personality-report {
+  padding: 30px 36px !important;
+}
+
+@media (max-width: 850px) {
+  #personality-result-screen .personality-result-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "matches"
+      "report"
+      "type"
+      "alignment"
+      "radar"
+      "details" !important;
+    gap: 18px !important;
+  }
+
+  #personality-result-screen .personality-report {
+    padding: 22px 18px !important;
+  }
+}
+
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : RESULT DETAIL REFINEMENTS
+   Scoped exclusively to the diagnostic result screen.
+===================================================== */
+
+/* Result title uses the existing supplied logo asset. */
+#personality-result-screen .personality-result-title-image {
+  display: block !important;
+  width: min(100%, 500px) !important;
+  max-width: 500px !important;
+  height: auto !important;
+  margin: 0 auto 12px !important;
+}
+
+/* Smaller match percentage labels. */
+#personality-result-screen .personality-match-rate {
+  font-size: 15px !important;
+}
+
+/* Highlight Rank 1 only; Rank 2 and Rank 3 retain their existing appearance. */
+#personality-result-screen .personality-result-card.rank-1 {
+  background: #fffef6 !important;
+  border: 3px solid #ffeb6c !important;
+}
+
+/* Left-align the generated personality analysis paragraphs. */
+#personality-result-screen .personality-report-content,
+#personality-result-screen .personality-report-content p {
+  text-align: left !important;
+}
+
+/* Remove the inner hero/villain type panel's frame and shadow. */
+#personality-result-screen #personality-hero-type {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* =====================================================
+   MARVEL PERSONALITY TEST : RESULT PANEL HEADER STYLE
+   Scoped exclusively to the diagnostic result screen.
+===================================================== */
+
+/* Center the hero/villain type content in both axes of its panel. */
+#personality-result-screen .personality-type-section {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#personality-result-screen #personality-hero-type {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+
+/* Radar chart label color. */
+#personality-result-screen .personality-radar-label {
+  fill: #929292 !important;
+  color: #929292 !important;
+}
+
+/* Full-width black title bars on the four result panels. */
+#personality-result-screen .personality-report > .personality-axis-heading,
+#personality-result-screen .personality-type-section > .personality-axis-heading,
+#personality-result-screen .personality-alignment > .personality-axis-heading,
+#personality-result-screen .personality-radar-section > .personality-axis-heading,
+#personality-result-screen .personality-details-section > .personality-axis-heading {
+  display: block !important;
+  width: calc(100% + 4px) !important;
+  box-sizing: border-box !important;
+  margin: -2px -2px 20px !important;
+  padding: 22px 18px 18px !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px 9px 0 0 !important;
+  text-align: center !important;
+}
+
+#personality-result-screen .personality-axis-heading .heading-ruby {
+  display: block !important;
+  margin-top: 8px !important;
+  color: #bfc3c9 !important;
+}
+
+
+
+/* =====================================================
+   RESULT PANELS: flush black headers and centered content
+   Scoped only to MARVEL PERSONALITY TEST result screen.
+===================================================== */
+
+/* Remove panel inner padding so the black heading touches the frame edges. */
+#personality-result-screen .personality-report,
+#personality-result-screen .personality-alignment,
+#personality-result-screen .personality-result-card-frame {
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Full-bleed header sits flush against the panel border. */
+#personality-result-screen .personality-report > .personality-axis-heading,
+#personality-result-screen .personality-type-section > .personality-axis-heading,
+#personality-result-screen .personality-alignment > .personality-axis-heading,
+#personality-result-screen .personality-radar-section > .personality-axis-heading,
+#personality-result-screen .personality-details-section > .personality-axis-heading {
+  width: 100% !important;
+  margin: 0 0 20px !important;
+  padding: 22px 18px 18px !important;
+  border-radius: 0 !important;
+}
+
+/* Keep each panel's result content centered within the remaining white area. */
+#personality-result-screen .personality-report,
+#personality-result-screen .personality-alignment,
+#personality-result-screen .personality-type-section,
+#personality-result-screen .personality-radar-section,
+#personality-result-screen .personality-details-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+#personality-result-screen .personality-report-content,
+#personality-result-screen .personality-alignment-result,
+#personality-result-screen #personality-hero-type,
+#personality-result-screen .personality-radar-chart,
+#personality-result-screen .personality-axis-chart {
+  width: calc(100% - 48px) !important;
+  max-width: 100% !important;
+  margin: auto 24px !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-report-content {
+  padding: 12px 0 28px !important;
+}
+#personality-result-screen .personality-alignment-result,
+#personality-result-screen #personality-hero-type,
+#personality-result-screen .personality-radar-chart,
+#personality-result-screen .personality-axis-chart {
+  padding: 12px 0 28px !important;
+}
+
+/* Axis bars. */
+#personality-result-screen .personality-axis-track {
+  background: #c8cedc !important;
+}
+#personality-result-screen .personality-axis-bar {
+  background: #da0101 !important;
+}
+
+/* Hero/villain type badge: solid type color with white lettering. */
+#personality-result-screen .personality-hero-type-name {
+  margin-bottom: 0 !important;
+  color: #ffffff !important;
+  border-color: currentColor !important;
+}
+#personality-result-screen .personality-hero-type-name.type-trailblazer {
+  background: #68c6b0 !important;
+  border-color: #68c6b0 !important;
+}
+#personality-result-screen .personality-hero-type-name.type-strategist {
+  background: #75a9ed !important;
+  border-color: #75a9ed !important;
+}
+#personality-result-screen .personality-hero-type-name.type-guardian {
+  background: #91c878 !important;
+  border-color: #91c878 !important;
+}
+#personality-result-screen .personality-hero-type-name.type-leader {
+  background: #d5b45f !important;
+  border-color: #d5b45f !important;
+}
+#personality-result-screen .personality-hero-type-name.type-avenger {
+  background: #e06a78 !important;
+  border-color: #e06a78 !important;
+}
+#personality-result-screen .personality-hero-type-name.type-conqueror {
+  background: #e17b65 !important;
+  border-color: #e17b65 !important;
+}
+#personality-result-screen .personality-hero-type-name.type-mastermind {
+  background: #9a91e8 !important;
+  border-color: #9a91e8 !important;
+}
+#personality-result-screen .personality-hero-type-name.type-trickster {
+  background: #e2a45d !important;
+  border-color: #e2a45d !important;
+}
+#personality-result-screen .personality-hero-type-name.type-tyrant {
+  background: #db718d !important;
+  border-color: #db718d !important;
+}
+#personality-result-screen .personality-hero-type-name.type-destroyer {
+  background: #c58be5 !important;
+  border-color: #c58be5 !important;
+}
+
+/* Japanese type label uses the same color as its corresponding badge. */
+#personality-result-screen .personality-hero-type-japanese {
+  color: inherit !important;
+}
+#personality-result-screen #personality-hero-type:has(.type-trailblazer) .personality-hero-type-japanese { color: #68c6b0 !important; }
+#personality-result-screen #personality-hero-type:has(.type-strategist) .personality-hero-type-japanese { color: #75a9ed !important; }
+#personality-result-screen #personality-hero-type:has(.type-guardian) .personality-hero-type-japanese { color: #91c878 !important; }
+#personality-result-screen #personality-hero-type:has(.type-leader) .personality-hero-type-japanese { color: #d5b45f !important; }
+#personality-result-screen #personality-hero-type:has(.type-avenger) .personality-hero-type-japanese { color: #e06a78 !important; }
+#personality-result-screen #personality-hero-type:has(.type-conqueror) .personality-hero-type-japanese { color: #e17b65 !important; }
+#personality-result-screen #personality-hero-type:has(.type-mastermind) .personality-hero-type-japanese { color: #9a91e8 !important; }
+#personality-result-screen #personality-hero-type:has(.type-trickster) .personality-hero-type-japanese { color: #e2a45d !important; }
+#personality-result-screen #personality-hero-type:has(.type-tyrant) .personality-hero-type-japanese { color: #db718d !important; }
+#personality-result-screen #personality-hero-type:has(.type-destroyer) .personality-hero-type-japanese { color: #c58be5 !important; }
+
+
+/* Add inner spacing only to the No.1–No.3 character ranking area. */
+#personality-result-screen .personality-result-matches .personality-result-list {
+  padding: 22px 24px !important;
+  box-sizing: border-box !important;
+}
