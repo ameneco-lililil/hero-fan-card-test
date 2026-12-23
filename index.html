@@ -599,23 +599,26 @@
           <div id="personality-report-content" class="personality-report-content"></div>
         </section>
 
-        <section class="personality-result-section personality-type-section personality-result-card-frame">
-          <h3 class="personality-axis-heading">
-            HERO / VILLAIN TYPE
-            <span class="heading-ruby">あなたのヒーロー/ヴィランタイプ</span>
-          </h3>
-          <div id="personality-hero-type" class="personality-hero-type"></div>
-        </section>
-      </div>
 
-      <!-- 中段：1カラム -->
-      <section class="personality-alignment personality-result-full" aria-live="polite">
-        <h3 class="personality-axis-heading">
-          HERO / VILLAIN BALANCE
-          <span class="heading-ruby">あなたのヒーロー/ヴィラン傾向</span>
-        </h3>
-        <div id="personality-alignment-result" class="personality-alignment-result"></div>
-      </section>
+
+        <div class="personality-type-balance-row">
+          <section class="personality-result-section personality-type-section personality-result-card-frame">
+            <h3 class="personality-axis-heading">
+              HERO / VILLAIN TYPE
+              <span class="heading-ruby">あなたのヒーロー/ヴィランタイプ</span>
+            </h3>
+            <div id="personality-hero-type" class="personality-hero-type"></div>
+          </section>
+
+          <section class="personality-alignment personality-result-full" aria-live="polite">
+            <h3 class="personality-axis-heading">
+              HERO / VILLAIN BALANCE
+              <span class="heading-ruby">あなたのヒーロー/ヴィラン傾向</span>
+            </h3>
+            <div id="personality-alignment-result" class="personality-alignment-result"></div>
+          </section>
+        </div>
+      </div>
 
       <!-- 下段左：レーダーチャート -->
       <section class="personality-result-section personality-radar-section personality-result-card-frame">
@@ -635,6 +638,18 @@
         <div id="personality-axis-chart" class="personality-axis-chart"></div>
       </section>
     </div>
+
+
+    <section id="personality-assemble-team" class="personality-assemble-team personality-result-full" aria-live="polite">
+      <div class="personality-assemble-heading">
+        <h3 class="personality-axis-heading">
+          YOUR ASSEMBLE TEAM
+          <span class="heading-ruby">あなたを中心に編成されたチーム</span>
+        </h3>
+        <p class="personality-assemble-lead">あなたの性格や価値観をもとに、力を補い合えるメンバーを選出しました。</p>
+      </div>
+      <div id="personality-assemble-team-list" class="personality-assemble-team-list"></div>
+    </section>
 
     <p class="personality-disclaimer">
       ※この診断はエンターテインメントを目的としたものであり、

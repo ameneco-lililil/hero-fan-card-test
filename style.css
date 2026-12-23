@@ -3970,6 +3970,7 @@ body::before {
   grid-template-areas:
     "matches matches"
     "report report"
+    "team team"
     "type alignment"
     "radar details" !important;
   align-items: stretch !important;
@@ -3987,6 +3988,12 @@ body::before {
 
 #personality-result-screen .personality-report {
   grid-area: report !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-assemble-team {
+  grid-area: team !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -4039,6 +4046,7 @@ body::before {
     grid-template-areas:
       "matches"
       "report"
+      "team"
       "type"
       "alignment"
       "radar"
@@ -4278,4 +4286,361 @@ body::before {
 #personality-result-screen .personality-result-matches .personality-result-list {
   padding: 22px 24px !important;
   box-sizing: border-box !important;
+}
+
+
+/* TOP1共通点タグ：MATCH率・ゲージに代わる表示 */
+#personality-result-screen .personality-common-section {
+  margin-top: 18px;
+}
+
+#personality-result-screen .personality-common-heading {
+  margin: 0 0 9px;
+  color: #333333;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+#personality-result-screen .personality-common-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+#personality-result-screen .personality-common-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+#personality-result-screen .personality-common-tag-feature {
+  color: #315d58;
+  background: #e5f1ed;
+  border: 1px solid #c4ded5;
+}
+
+#personality-result-screen .personality-common-tag-value {
+  color: #66542c;
+  background: #f7f0dc;
+  border: 1px solid #e7d9ad;
+}
+
+#personality-result-screen .personality-common-empty {
+  color: #687276;
+  font-size: 0.82rem;
+}
+
+
+/* =========================
+   YOUR ASSEMBLE TEAM
+========================= */
+#personality-result-screen .personality-assemble-team {
+  margin-top: 28px;
+  padding: 0;
+  border: 1px solid #171717;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+  overflow: hidden;
+}
+#personality-result-screen .personality-assemble-heading {
+  text-align: center;
+  margin: 0;
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid #171717;
+  background: #fff;
+}
+#personality-result-screen .personality-assemble-eyebrow {
+  margin: 0 0 8px;
+  color: #555;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+#personality-result-screen .personality-assemble-heading .personality-axis-heading {
+  margin: 0 0 10px;
+  color: #111;
+}
+#personality-result-screen .personality-assemble-lead {
+  margin: 0 auto;
+  max-width: 680px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.8;
+}
+#personality-result-screen .personality-assemble-team-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 22px;
+}
+#personality-result-screen .personality-team-lead {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1px solid #171717;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+}
+#personality-result-screen .personality-team-role-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #333;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+#personality-result-screen .personality-team-lead strong {
+  display: block;
+  color: #111;
+  font-size: 20px;
+  line-height: 1.5;
+}
+#personality-result-screen .personality-team-lead > p,
+#personality-result-screen .personality-team-role-intro,
+#personality-result-screen .personality-team-reason {
+  margin: 8px 0 0;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.8;
+}
+#personality-result-screen .personality-team-traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+#personality-result-screen .personality-team-trait-group {
+  padding: 14px;
+  border: 1px solid #bcbcbc;
+  background: #fff;
+}
+#personality-result-screen .personality-team-trait-group h4 {
+  margin: 0;
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+#personality-result-screen .personality-team-trait-group > p {
+  margin: 4px 0 10px;
+  color: #555;
+  font-size: 11px;
+}
+#personality-result-screen .personality-team-trait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#personality-result-screen .personality-team-trait-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid #222;
+  border-radius: 2px;
+  background: #fff;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 700;
+}
+#personality-result-screen .personality-team-trait-group.is-strength .personality-team-trait-tag {
+  background: #171717;
+  color: #fff;
+}
+#personality-result-screen .personality-team-member {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #171717;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+}
+#personality-result-screen .personality-team-member h4 {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  line-height: 1.5;
+}
+#personality-result-screen .personality-team-member .personality-team-reason {
+  padding-top: 10px;
+  border-top: 1px solid #bbb;
+  color: #333;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-assemble-team { padding: 22px 15px; }
+  #personality-result-screen .personality-assemble-team-list { grid-template-columns: 1fr; }
+  #personality-result-screen .personality-team-lead { padding: 17px; }
+  #personality-result-screen .personality-team-traits { grid-template-columns: 1fr; }
+}
+
+/* YOUR ASSEMBLE TEAM — align with the white/black result panels */
+#personality-result-screen .personality-assemble-team {
+  border: 3px solid #171717;
+  border-bottom-width: 7px;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+#personality-result-screen .personality-assemble-heading {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid #171717;
+  background: #fff;
+}
+#personality-result-screen .personality-assemble-team-list {
+  padding: 22px;
+  gap: 14px;
+}
+#personality-result-screen .personality-team-lead {
+  padding: 20px;
+  border: 2px solid #f0e56d;
+  border-radius: 12px;
+  background: #fffef5;
+}
+#personality-result-screen .personality-team-member {
+  padding: 18px 20px;
+  border: 1px solid #d0d0d0;
+  border-radius: 12px;
+  background: #fff;
+}
+#personality-result-screen .personality-team-role-label {
+  color: #b33a4b;
+  letter-spacing: .07em;
+}
+#personality-result-screen .personality-team-member h4 {
+  margin-bottom: 8px;
+}
+#personality-result-screen .personality-team-role-intro {
+  margin-top: 7px;
+}
+#personality-result-screen .personality-team-member .personality-team-reason {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dedede;
+}
+#personality-result-screen .personality-team-empty {
+  color: #777;
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-assemble-team-list { padding: 14px; }
+  #personality-result-screen .personality-team-lead,
+  #personality-result-screen .personality-team-member { padding: 15px; }
+}
+
+/* YOUR ASSEMBLE TEAM — match the black title band used by HERO / VILLAIN TYPE */
+#personality-result-screen .personality-assemble-heading {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid #171717;
+  background: #050505;
+  color: #fff;
+  text-align: center;
+}
+#personality-result-screen .personality-assemble-heading .personality-axis-heading {
+  margin: 0 0 10px;
+  color: #fff;
+}
+#personality-result-screen .personality-assemble-heading .heading-ruby {
+  color: rgba(255,255,255,.78);
+}
+#personality-result-screen .personality-assemble-lead {
+  color: rgba(255,255,255,.9);
+}
+#personality-result-screen .personality-team-trait-tags {
+  justify-content: center;
+  align-items: center;
+}
+#personality-result-screen .personality-team-assigned-trait-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 10px;
+}
+#personality-result-screen .personality-team-assigned-trait {
+  padding: 5px 13px;
+  border-color: #c9d9d4;
+  border-radius: 999px;
+  background: #e5f0ed;
+  color: #315b51;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+/* YOUR ASSEMBLE TEAM v5 refinements */
+#personality-result-screen .personality-assemble-heading .personality-axis-heading {
+  color: #fff !important;
+}
+#personality-result-screen .personality-assemble-heading .personality-axis-heading .heading-ruby {
+  color: rgba(255,255,255,.82) !important;
+}
+#personality-result-screen .personality-team-trait-group {
+  border-radius: 12px;
+}
+#personality-result-screen .personality-team-trait-tag {
+  border-radius: 999px;
+}
+#personality-result-screen .personality-team-assigned-trait {
+  border-radius: 999px;
+}
+/* Result order: TOP 3 → personality analysis → assemble team → remaining blocks.
+   Let the stack children participate in the result grid so these sections
+   appear vertically in the requested sequence without changing later blocks. */
+#personality-result-screen .personality-result-stack {
+  display: contents;
+}
+#personality-result-screen .personality-result-matches,
+#personality-result-screen .personality-result-stack > .personality-report,
+#personality-result-screen .personality-result-stack > .personality-assemble-team,
+#personality-result-screen .personality-result-stack > .personality-type-section {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+}
+#personality-result-screen .personality-result-stack > .personality-assemble-team {
+  margin-top: 0;
+}
+#personality-result-screen .personality-result-stack > .personality-assemble-team .personality-assemble-team-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 16px;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-result-stack > .personality-assemble-team .personality-assemble-team-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-result-stack > .personality-assemble-team .personality-assemble-team-list {
+    padding: 12px;
+  }
+}
+
+
+/* HERO / VILLAIN TYPE + BALANCE: side-by-side on desktop and tablet.
+   Keep the pair in the same position after YOUR ASSEMBLE TEAM. */
+#personality-result-screen .personality-type-balance-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+  grid-column: 1 / -1;
+  align-items: stretch;
+}
+#personality-result-screen .personality-type-balance-row > .personality-type-section,
+#personality-result-screen .personality-type-balance-row > .personality-alignment {
+  grid-column: auto !important;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-type-balance-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 }

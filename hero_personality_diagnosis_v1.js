@@ -1,344 +1,95 @@
-
-/*
- * HERO PERSONALITY TEST - Calibrated Diagnosis Engine v2
- * Uses 10 personality questions + 5 faction questions.
- */
+/* HERO/VILLAIN PERSONALITY TEST - Motivation-aware calibrated engine v4 */
 (function (global) {
   "use strict";
-
   const AXES = ["行動力", "協調性", "正義感", "知性", "社交性", "感情性", "創造性", "責任感"];
-
-  function getQuestions(data) {
-    return data && Array.isArray(data.questions) ? data.questions : [];
-  }
-
-  function normalizeAnswers(answers, questions) {
+  const FIELDS = ["values", "aversion", "aspiration"];
+  function qs(data) { return data && Array.isArray(data.questions) ? data.questions : []; }
+  function normalize(answers, questions) {
     if (Array.isArray(answers)) {
-      if (answers.length !== questions.length) {
-        throw new Error("15問すべて回答してください。");
-      }
-      return Object.fromEntries(questions.map((q, i) => [q.id, answers[i]]));
+      if (answers.length !== questions.length) throw new Error("15問すべて回答してください。");
+      return Object.fromEntries(questions.map((q,i)=>[q.id,answers[i]]));
     }
-    if (!answers || typeof answers !== "object") {
-      throw new Error("回答データの形式が正しくありません。");
-    }
+    if (!answers || typeof answers !== "object") throw new Error("回答データの形式が正しくありません。");
     return answers;
   }
-
-  function calculateUserProfile(answers, questionsData) {
-    const questions = getQuestions(questionsData).filter(q => q.type !== "faction");
-    if (!questions.length) throw new Error("性格質問データを読み込めません。");
-
-    const normalized = normalizeAnswers(answers, getQuestions(questionsData));
-    const totals = Object.fromEntries(AXES.map(a => [a, 0]));
-    const counts = Object.fromEntries(AXES.map(a => [a, 0]));
-
-    questions.forEach(q => {
-      const selectedIndex = normalized[q.id];
-      if (!Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex >= q.options.length) {
-        throw new Error(q.id + "の回答が未入力、または不正です。");
-      }
-
-      const option = q.options[selectedIndex];
-
-      (q.axes || []).forEach(axis => {
-        const score = option && option.scores ? option.scores[axis] : undefined;
-
-        if (!AXES.includes(axis) || !Number.isFinite(score)) {
-          throw new Error(q.id + "の採点データ（" + axis + "）が不正です。");
-        }
-
-        totals[axis] += score;
-        counts[axis] += 1;
-      });
-    });
-
-    const profile = {};
-
-    AXES.forEach(axis => {
-      if (!counts[axis]) throw new Error(axis + "を測定する質問がありません。");
-      profile[axis] = Math.round(totals[axis] / counts[axis]);
-    });
-
-    return profile;
+  function validate(answers, questions) {
+    const a=normalize(answers,questions);
+    questions.forEach(q=>{const i=a[q.id];if(!Number.isInteger(i)||i<0||i>=q.options.length)throw new Error(q.id+"の回答が未入力、または不正です。");});
+    return a;
   }
-
-  function calculateFaction(answers, questionsData) {
-    const allQuestions = getQuestions(questionsData);
-    const questions = allQuestions.filter(q => q.type === "faction");
-    const normalized = normalizeAnswers(answers, allQuestions);
-
-    if (!questions.length) throw new Error("陣営判定の質問データがありません。");
-
-    let total = 0;
-
-    questions.forEach(q => {
-      const selectedIndex = normalized[q.id];
-
-      if (!Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex >= q.options.length) {
-        throw new Error(q.id + "の回答が未入力、または不正です。");
-      }
-
-      const option = q.options[selectedIndex];
-      const delta = Number(option.villainScore) - Number(option.heroScore);
-
-      if (!Number.isFinite(delta)) {
-        throw new Error(q.id + "の陣営スコアが不正です。");
-      }
-
-      total += delta - Number(q.questionOffset || 0);
-    });
-
-    const score = Number(total.toFixed(2));
-    const position = Math.max(0, Math.min(100, 50 + (score / 500) * 50));
-    const leaning = position < 40 ? "hero" : position > 60 ? "villain" : "darkHero";
-
-    const comments = {
-      hero: {
-        label: "HERO LEANING",
-        title: "あなたの傾向はヒーロー寄り",
-        quote: "誰かを守るという意志が、あなたを突き動かす。",
-        description: "どんな困難の中でも、自分が信じる正義を貫こうとする。誰かのために行動することを大切にする傾向があります。"
-      },
-      darkHero: {
-        label: "ANTI-HERO LEANING",
-        title: "あなたの傾向はアンチヒーロー寄り",
-        quote: "正義を貫くために、正攻法を選ぶとは限らない。",
-        description: "守るためなら、時にルールを破ることも厭わない。光と闇、その狭間で自分なりの信念を貫こうとする傾向があります。"
-      },
-      villain: {
-        label: "VILLAIN LEANING",
-        title: "あなたの傾向はヴィラン寄り",
-        quote: "正義は、立場によってその姿を変える。",
-        description: "あなたの信念は、時に世界の常識や秩序と対立する。それでも、自分が信じる理想を実現しようとする意志を持っています。"
-      }
-    };
-
-    return {
-      faction: score > 0 ? "villain" : "hero",
-      factionScore: score,
-      alignment: {
-        ...comments[leaning],
-        leaning,
-        position: Number(position.toFixed(1)),
-        heroPercent: Number((100 - position).toFixed(1)),
-        villainPercent: Number(position.toFixed(1))
-      }
-    };
+  function calculateUserProfile(answers, data) {
+    const all=qs(data), a=validate(answers,all), personality=all.filter(q=>q.type==="personality");
+    const total=Object.fromEntries(AXES.map(x=>[x,0])), count=Object.fromEntries(AXES.map(x=>[x,0]));
+    personality.forEach(q=>{const o=q.options[a[q.id]];(q.axes||[]).forEach(axis=>{if(!AXES.includes(axis)||!Number.isFinite(o.scores?.[axis]))throw new Error(q.id+"の採点データが不正です。");total[axis]+=o.scores[axis];count[axis]++;});});
+    const out={}; AXES.forEach(x=>{if(!count[x])throw new Error(x+"を測定する質問がありません。");out[x]=Math.round(total[x]/count[x]);}); return out;
   }
-
-  // ヒーロー／ヴィランそれぞれ5種類のタイプ
-    const HERO_TYPES = {
-      trailblazer: {
-        id: "trailblazer", name: "THE VANGUARD",
-        japaneseName: "道を切り拓く開拓者",
-        description: "未知へ挑み、新たな可能性を切り拓く。", axis: "突破力"
-      },
-      strategist: {
-        id: "strategist", name: "THE STRATEGIST",
-        japaneseName: "戦局を操る策士",
-        description: "知略と洞察で、勝利への道筋を描く。", axis: "知略"
-      },
-      guardian: {
-        id: "guardian", name: "THE GUARDIAN",
-        japaneseName: "仲間を守り抜く守護者",
-        description: "大切なものを守るため、最後まで立ち向かう。", axis: "共感力"
-      },
-      leader: {
-        id: "leader", name: "THE LEADER",
-        japaneseName: "仲間を導く指揮官",
-        description: "人々を結束させ、困難を乗り越える。", axis: "カリスマ性"
-      },
-      avenger: {
-        id: "avenger", name: "THE AVENGER",
-        japaneseName: "信念を貫く理想家",
-        description: "揺るがぬ信念を胸に、自らの正義を貫く。", axis: "信念"
-      }
-    };
-
-    const VILLAIN_TYPES = {
-      conqueror: {
-        id: "conqueror", name: "THE CONQUEROR",
-        japaneseName: "世界を支配する征服者",
-        description: "大きな野心を胸に、自らが信じる理想の実現を目指す。", axis: "突破力"
-      },
-      mastermind: {
-        id: "mastermind", name: "THE MASTER MIND",
-        japaneseName: "裏で糸を引く黒幕",
-        description: "緻密な計算と知略で、状況を自分の思惑へと導く。", axis: "知略"
-      },
-      trickster: {
-        id: "trickster", name: "THE TRICKSTER",
-        japaneseName: "混沌を操る策略家",
-        description: "既成概念に縛られず、予測不能な発想で局面を揺さぶる。", axis: "共感力"
-      },
-      tyrant: {
-        id: "tyrant", name: "THE TYRANT",
-        japaneseName: "力で君臨する支配者",
-        description: "圧倒的な存在感と意志で、周囲を自らのもとへ従わせる。", axis: "カリスマ性"
-      },
-      destroyer: {
-        id: "destroyer", name: "THE DESTROYER",
-        japaneseName: "すべてを破壊する破壊者",
-        description: "揺るがぬ信念を掲げ、既存の秩序を根底から覆そうとする。", axis: "信念"
-      }
-    };
-
-    // 8つの性格軸から5つのヒーロー指標を算出
-    function calculateHeroProfile(userProfile) {
-      return {
-        "突破力": Math.round((userProfile["行動力"] + userProfile["創造性"]) / 2),
-        "知略": Math.round((userProfile["知性"] + userProfile["責任感"]) / 2),
-        "共感力": Math.round((userProfile["協調性"] + userProfile["感情性"]) / 2),
-        "カリスマ性": Math.round((userProfile["社交性"] + userProfile["行動力"]) / 2),
-        "信念": Math.round((userProfile["正義感"] + userProfile["責任感"]) / 2)
-      };
-    }
-  
-    // 陣営は後半5問の判定結果を使用し、性格軸の最高値で陣営内タイプを選択
-    function calculateHeroType(userProfile, faction) {
-      if (faction !== "hero" && faction !== "villain") {
-        throw new Error("ヒーロー／ヴィランの陣営判定が不正です。");
-      }
-
-      const heroProfile = calculateHeroProfile(userProfile);
-      const typeSet = faction === "villain" ? VILLAIN_TYPES : HERO_TYPES;
-      const typeOrder = faction === "villain"
-        ? ["conqueror", "mastermind", "trickster", "tyrant", "destroyer"]
-        : ["trailblazer", "strategist", "guardian", "leader", "avenger"];
-
-      const selectedId = typeOrder.reduce((bestId, currentId) => {
-        const bestScore = heroProfile[typeSet[bestId].axis];
-        const currentScore = heroProfile[typeSet[currentId].axis];
-        return currentScore > bestScore ? currentId : bestId;
-      }, typeOrder[0]);
-
-      return {
-        ...typeSet[selectedId],
-        faction,
-        score: heroProfile[typeSet[selectedId].axis],
-        profile: heroProfile
-      };
-    }
-  
-    function calculateDistance(userProfile, characterScores) {
-    let sum = 0;
-
-    AXES.forEach(axis => {
-      const score = characterScores && characterScores[axis];
-
-      if (!Number.isFinite(score)) {
-        throw new Error("キャラクターの" + axis + "スコアが不正です。");
-      }
-
-      sum += Math.pow(userProfile[axis] - score, 2);
-    });
-
-    return Math.sqrt(sum / AXES.length);
+  function calculateFaction(answers,data) {
+    const all=qs(data), a=validate(answers,all), fs=all.filter(q=>q.type==="faction");
+    if(fs.length!==2)throw new Error("陣営判定は2問に設定してください。");
+    let sum=0;fs.forEach(q=>{const o=q.options[a[q.id]];sum+=(Number(o.villainScore)-Number(o.heroScore));});
+    const factionScore=Math.round(50+sum/(fs.length*2));
+    return {faction:factionScore>=50?"villain":"hero",factionScore,alignment:factionScore>=60?"VILLAIN":factionScore<=40?"HERO":"DARK HERO"};
   }
-
-  function rankCharacters(userProfile, charactersData, topN, faction) {
-    const characters = Array.isArray(charactersData)
-      ? charactersData
-      : charactersData && charactersData.characters;
-
-    if (!Array.isArray(characters) || !characters.length) {
-      throw new Error("キャラクターデータを読み込めません。");
-    }
-
-    const candidates = faction
-      ? characters.filter(c => c.faction === faction)
-      : characters;
-
-    if (!candidates.length) {
-      throw new Error("該当する陣営のキャラクターがいません。");
-    }
-
-    const count = Number.isInteger(topN) && topN > 0 ? topN : 3;
-
-    return candidates.map((character, index) => {
-      const distance = calculateDistance(userProfile, character.scores);
-      const bias = Number.isFinite(character.matchingBias) ? character.matchingBias : 0;
-      const adjustedDistance = distance - bias;
-
-      return {
-        rank: 0,
-        characterId: character.id,
-        name: character.name,
-        category: character.category,
-        description: character.description,
-        faction: character.faction,
-        main_works: character.main_works,
-        matchRate: Math.max(0, Math.min(100, Math.round(100 - distance))),
-        distance: Number(distance.toFixed(2)),
-        adjustedDistance: Number(adjustedDistance.toFixed(2)),
-        scores: character.scores,
-        originalIndex: index
-      };
-    })
-      .sort((a, b) => a.adjustedDistance - b.adjustedDistance || a.originalIndex - b.originalIndex)
-      .slice(0, Math.min(count, candidates.length))
-      .map((item, index) => {
-        delete item.originalIndex;
-        item.rank = index + 1;
-        return item;
-      });
+  function calculateMotivation(answers,data) {
+    const all=qs(data),a=validate(answers,all),out={};
+    all.filter(q=>q.type==="motivation").forEach(q=>{out[q.motivationField]=q.options[a[q.id]].motivation;});
+    if(FIELDS.some(f=>!out[f]))throw new Error("価値観質問データが不足しています。"); return out;
   }
-
-  function getDiagnosisResult(answers, questionsData, charactersData, topN) {
-    const userProfile = calculateUserProfile(answers, questionsData);
-    const factionResult = calculateFaction(answers, questionsData);
-
-    const topMatches = rankCharacters(
-      userProfile,
-      charactersData,
-      topN || 3,
-      factionResult.faction
-    );
-
-    const heroType = calculateHeroType(userProfile, factionResult.faction);
-
-    return {
-      testTitle: "HERO PERSONALITY TEST",
-      heroType,
-      heroProfile: heroType.profile,
-      answeredCount: getQuestions(questionsData).length,
-      userProfile,
-      faction: factionResult.faction,
-      factionScore: factionResult.factionScore,
-      alignment: factionResult.alignment,
-      topMatches,
-      note: "マッチ率は性格スコアの類似度を示すエンタメ上の指標です。登場機会の偏りを抑える補正をランキングに適用しています。"
-    };
+  function distance(user,scores) {let sum=0;AXES.forEach(a=>{if(!Number.isFinite(scores?.[a]))throw new Error("キャラクターの"+a+"スコアが不正です。");sum+=(user[a]-scores[a])**2;});return Math.sqrt(sum/AXES.length);}
+  function rankCharacters(user, faction, motivation, data, topN) {
+    const chars=Array.isArray(data)?data:data?.characters;if(!Array.isArray(chars)||!chars.length)throw new Error("キャラクターデータがありません。");
+    const n=Number.isInteger(topN)&&topN>0?topN:3;
+    return chars.map((ch,index)=>{
+      const d=distance(user,ch.scores), mc=ch.motivation_classification||{};
+      let motivePenalty=0; FIELDS.forEach(f=>{if(mc[f]!==motivation[f])motivePenalty+=1;});
+      const factionPenalty=ch.faction===faction.faction?0:5;
+      const bias=Number.isFinite(ch.matchingBias)?ch.matchingBias:0;
+      const exposure=Number.isFinite(ch.exposureBias)?ch.exposureBias:0;
+      const adjusted=d+(motivePenalty*7)+factionPenalty-bias-exposure;
+      return {rank:0,characterId:ch.id,name:ch.name,category:ch.category,description:ch.description,faction:ch.faction,main_works:ch.main_works,
+        motivation_classification:mc,
+        matchRate:Math.max(0,Math.min(100,Math.round(100-d))),distance:Number(d.toFixed(2)),motivationPenalty:motivePenalty,factionPenalty,adjustedDistance:Number(adjusted.toFixed(2)),scores:ch.scores,originalIndex:index};
+    }).sort((a,b)=>a.adjustedDistance-b.adjustedDistance||a.originalIndex-b.originalIndex).slice(0,Math.min(n,chars.length)).map((x,i)=>{delete x.originalIndex;x.rank=i+1;return x;});
   }
-
-  async function loadData() {
-    const responses = await Promise.all([
-      fetch("./hero_personality_questions_v3.json"),
-      fetch("./hero_personality_characters_faction_calibrated_v2.json")
-    ]);
-
-    if (!responses[0].ok || !responses[1].ok) {
-      throw new Error("診断データJSONを読み込めません。ファイル名と配置場所を確認してください。");
-    }
-
-    const data = await Promise.all(responses.map(r => r.json()));
-
-    return {
-      questions: data[0],
-      characters: data[1]
-    };
-  }
-
-  global.HeroPersonalityDiagnosis = {
-    axes: AXES,
-    loadData,
-    calculateUserProfile,
-    calculateFaction,
-    calculateHeroProfile,
-    calculateHeroType,
-    rankCharacters,
-    getDiagnosisResult
+  const TYPE_SETS = {
+    hero: [
+      {id:"trailblazer",name:"THE VANGUARD",japaneseName:"道を切り拓く開拓者",description:"未知へ挑み、新たな可能性を切り拓く。",axis:"突破力"},
+      {id:"strategist",name:"THE STRATEGIST",japaneseName:"戦局を操る策士",description:"知略と洞察で、勝利への道筋を描く。",axis:"知略"},
+      {id:"guardian",name:"THE GUARDIAN",japaneseName:"仲間を守り抜く守護者",description:"大切なものを守るため、最後まで立ち向かう。",axis:"共感力"},
+      {id:"leader",name:"THE LEADER",japaneseName:"仲間を導く指揮官",description:"人々を結束させ、困難を乗り越える。",axis:"カリスマ性"},
+      {id:"avenger",name:"THE AVENGER",japaneseName:"信念を貫く理想家",description:"揺るがぬ信念を胸に、自らの正義を貫く。",axis:"信念"}
+    ],
+    villain: [
+      {id:"conqueror",name:"THE CONQUEROR",japaneseName:"世界を支配する征服者",description:"大きな野心を胸に、自らが信じる理想の実現を目指す。",axis:"突破力"},
+      {id:"mastermind",name:"THE MASTER MIND",japaneseName:"裏で糸を引く黒幕",description:"緻密な計算と知略で、状況を自分の思惑へと導く。",axis:"知略"},
+      {id:"trickster",name:"THE TRICKSTER",japaneseName:"混沌を操る策略家",description:"既成概念に縛られず、予測不能な発想で局面を揺さぶる。",axis:"共感力"},
+      {id:"tyrant",name:"THE TYRANT",japaneseName:"力で君臨する支配者",description:"圧倒的な存在感と意志で、周囲を自らのもとへ従わせる。",axis:"カリスマ性"},
+      {id:"destroyer",name:"THE DESTROYER",japaneseName:"すべてを破壊する破壊者",description:"揺るがぬ信念を掲げ、既存の秩序を根底から覆そうとする。",axis:"信念"}
+    ]
   };
-
+  function calculateHeroProfile(p) {
+    return {"突破力":Math.round((p["行動力"]+p["創造性"])/2),"知略":Math.round((p["知性"]+p["責任感"])/2),"共感力":Math.round((p["協調性"]+p["感情性"])/2),"カリスマ性":Math.round((p["社交性"]+p["行動力"])/2),"信念":Math.round((p["正義感"]+p["責任感"])/2)};
+  }
+  function calculateHeroType(profile, faction) {
+    const hp=calculateHeroProfile(profile), types=TYPE_SETS[faction.faction];
+    const selected=types.reduce((best,t)=>hp[t.axis]>hp[best.axis]?t:best,types[0]);
+    return {...selected,faction:faction.faction,score:hp[selected.axis],profile:hp};
+  }
+  function calculateAlignment(faction) {
+    const position=Math.max(0,Math.min(100,faction.factionScore));
+    const leaning=position<40?"hero":position>60?"villain":"darkHero";
+    const comments={
+      hero:{label:"HERO LEANING",title:"あなたの傾向はヒーロー寄り",quote:"誰かを守るという意志が、あなたを突き動かす。",description:"自分が信じる正義を貫き、誰かのために行動することを大切にする傾向があります。"},
+      darkHero:{label:"ANTI-HERO LEANING",title:"あなたの傾向はアンチヒーロー寄り",quote:"正義を貫くために、正攻法を選ぶとは限らない。",description:"守るためなら、時にルールを破ることも厭わない。光と闇、その狭間で自分なりの信念を貫こうとする傾向があります。"},
+      villain:{label:"VILLAIN LEANING",title:"あなたの傾向はヴィラン寄り",quote:"正義は、立場によってその姿を変える。",description:"自分が信じる理想を実現しようとする意志が、世界の常識や秩序と対立することもあります。"}
+    };
+    return {...comments[leaning],leaning,position:Number(position.toFixed(1)),heroPercent:Number((100-position).toFixed(1)),villainPercent:Number(position.toFixed(1))};
+  }
+  function getDiagnosisResult(answers,questionsData,charactersData,topN) {
+    const userProfile=calculateUserProfile(answers,questionsData), faction=calculateFaction(answers,questionsData), motivation=calculateMotivation(answers,questionsData);
+    const topMatches=rankCharacters(userProfile,faction,motivation,charactersData,topN||3), heroType=calculateHeroType(userProfile,faction), heroProfile=calculateHeroProfile(userProfile), alignment=calculateAlignment(faction);
+    return {testTitle:"HERO/VILLAIN PERSONALITY TEST",answeredCount:qs(questionsData).length,userProfile,faction:faction.faction,factionScore:faction.factionScore,alignment,motivation,heroType,heroProfile,topMatches,note:"8軸の性格類似度に、陣営と3つの価値観の一致度を加えたエンタメ診断です。"};
+  }
+  async function loadData(){const r=await Promise.all([fetch("./hero_personality_questions_v4_15q.json"),fetch("./hero_personality_characters_motivation_v3_218_calibrated.json")]);if(r.some(x=>!x.ok))throw new Error("診断データJSONを読み込めません。ファイル名と配置場所を確認してください。");const d=await Promise.all(r.map(x=>x.json()));return {questions:d[0],characters:d[1]};}
+  global.HeroPersonalityDiagnosis={axes:AXES,loadData,calculateUserProfile,calculateFaction,calculateMotivation,calculateHeroProfile,calculateHeroType,rankCharacters,getDiagnosisResult};
 })(window);

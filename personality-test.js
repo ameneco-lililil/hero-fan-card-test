@@ -185,67 +185,117 @@ document.addEventListener("DOMContentLoaded", function () {
     // 結果ランキングを作成
     function renderResults(result) {
       resultList.replaceChildren();
-  
+
+      const axisTagLabels = {
+        "行動力": "行動力",
+        "協調性": "協調性",
+        "正義感": "正義感",
+        "知性": "知性",
+        "社交性": "社交性",
+        "感情性": "感情表現",
+        "創造性": "創造性",
+        "責任感": "責任感"
+      };
+
       result.topMatches.forEach(function (character, index) {
         const card = document.createElement("div");
-  
-        card.className =
-          "personality-result-card rank-" + (index + 1);
-  
+        card.className = "personality-result-card rank-" + (index + 1);
+
         const rank = document.createElement("div");
         rank.className = "personality-result-rank";
         rank.textContent = "似ているキャラクター No." + (index + 1);
-  
+
         const name = document.createElement("h3");
         name.className = "personality-result-name";
         name.textContent = character.name;
-  
+
         const category = document.createElement("div");
         category.className = "personality-result-category";
-        const works = Array.isArray(character.main_works)
-          ? character.main_works
-          : [];
-
+        const works = Array.isArray(character.main_works) ? character.main_works : [];
         category.textContent = works.length
-          ? "主な登場作品：" + works.map(work => `『${work}』`).join("")
+          ? "主な登場作品：" + works.map(work => `『${work}』`).join("／")
           : "";
-  
-        const rate = document.createElement("div");
-        rate.className = "personality-match-rate";
-        rate.textContent = character.matchRate + "% MATCH";
-  
-        const track = document.createElement("div");
-        track.className = "personality-match-track";
-  
-        const bar = document.createElement("div");
-        bar.className = "personality-match-bar";
-        bar.style.width = character.matchRate + "%";
-  
-        track.appendChild(bar);
-  
+
         const description = document.createElement("p");
         description.className = "personality-result-description";
         description.textContent = character.description || "";
-  
-        card.append(
-          rank,
-          name,
-          category,
-          rate,
-          track,
-          description
-        );
-  
+
+        card.append(rank, name, category, description);
+
+        // 1位のみ、ユーザーとの共通点を追加表示する。
+        if (index === 0) {
+          const featureSection = document.createElement("section");
+          featureSection.className = "personality-common-section";
+
+          const featureHeading = document.createElement("h4");
+          featureHeading.className = "personality-common-heading";
+          featureHeading.textContent = "あなたと共通する特徴";
+
+          const featureTags = document.createElement("div");
+          featureTags.className = "personality-common-tags";
+
+          const profile = result.userProfile || {};
+          const characterScores = character.scores || {};
+          const closestAxes = Object.keys(axisTagLabels)
+            .map(axis => ({
+              axis,
+              gap: Math.abs((Number(profile[axis]) || 0) - (Number(characterScores[axis]) || 0))
+            }))
+            .sort((a, b) => a.gap - b.gap)
+            .slice(0, 4);
+
+          closestAxes.forEach(item => {
+            const tag = document.createElement("span");
+            tag.className = "personality-common-tag personality-common-tag-feature";
+            tag.textContent = axisTagLabels[item.axis];
+            featureTags.appendChild(tag);
+          });
+
+          featureSection.append(featureHeading, featureTags);
+
+          const valueSection = document.createElement("section");
+          valueSection.className = "personality-common-section";
+
+          const valueHeading = document.createElement("h4");
+          valueHeading.className = "personality-common-heading";
+          valueHeading.textContent = "共通する価値観";
+
+          const valueTags = document.createElement("div");
+          valueTags.className = "personality-common-tags";
+
+          const userMotivation = result.motivation || {};
+          const characterMotivation = character.motivation_classification || {};
+          ["values", "aversion", "aspiration"].forEach(field => {
+            if (userMotivation[field] && characterMotivation[field] === userMotivation[field]) {
+              const tag = document.createElement("span");
+              tag.className = "personality-common-tag personality-common-tag-value";
+              tag.textContent = userMotivation[field];
+              valueTags.appendChild(tag);
+            }
+          });
+
+          if (valueTags.children.length === 0) {
+            const empty = document.createElement("span");
+            empty.className = "personality-common-empty";
+            empty.textContent = "今回の回答と完全に一致する価値観項目はありません";
+            valueTags.appendChild(empty);
+          }
+
+          valueSection.append(valueHeading, valueTags);
+          card.append(featureSection, valueSection);
+        }
+
         resultList.appendChild(card);
       });
-  
+
       renderPersonalizedReport(result);
       renderHeroType(result.heroType);
       renderRadarChart(result.heroProfile);
       renderAlignmentChart(result.alignment);
       renderAxisChart(result.userProfile);
+      renderAssembleTeam(result);
     }
-  
+
     // 回答スコアと1位キャラクターの特性から個別レポートを生成
     function renderPersonalizedReport(result) {
       const container = document.getElementById("personality-report-content");
@@ -339,6 +389,158 @@ document.addEventListener("DOMContentLoaded", function () {
           p.textContent = text;
         }
         container.appendChild(p);
+      });
+    }
+
+    // 不足特性ごとに専門メンバーを選ぶ補完型チーム
+    function renderAssembleTeam(result) {
+      const container = document.getElementById("personality-assemble-team-list");
+      if (!container || !result || !result.topMatches || !result.topMatches.length) return;
+      container.replaceChildren();
+
+      const lead = result.topMatches[0];
+      const topIds = new Set(result.topMatches.map(c => String(c.id || c.characterId || "")));
+      const allCharacters = charactersData && Array.isArray(charactersData.characters)
+        ? charactersData.characters : [];
+      const axes = ["行動力", "協調性", "正義感", "知性", "社交性", "感情性", "創造性", "責任感"];
+      const profile = result.userProfile || {};
+      const axisMeta = {
+        "行動力": {name:"INITIATOR", jp:"行動・突破", intro:"迷いを振り切って一歩を踏み出し、停滞した状況を動かす実行力をもたらします。", detail:"決断したらすぐに動き、危険な局面でも前進する力"},
+        "協調性": {name:"CONNECTOR", jp:"連携・調和", intro:"異なる考えを持つ仲間をつなぎ、チームとして力を発揮するための調整力をもたらします。", detail:"仲間の立場を理解し、協力関係を築く力"},
+        "正義感": {name:"JUSTICE KEEPER", jp:"正義・信念", intro:"困難な状況でも譲れない信念を示し、チームが進むべき方向を支えます。", detail:"自分の信じる正しさを貫き、守るべきもののために戦う力"},
+        "知性": {name:"STRATEGIST", jp:"戦略・分析", intro:"情報を読み解き、論理と知識を使って複雑な問題の突破口を見つけます。", detail:"分析・知識・論理的思考によって解決策を導く力"},
+        "社交性": {name:"COMMUNICATOR", jp:"対話・交流", intro:"人との接点を広げ、交渉や発信を通じてチームの可能性を広げます。", detail:"初対面の相手とも関係を築き、周囲を巻き込む力"},
+        "感情性": {name:"EMPATH", jp:"共感・感受", intro:"人の痛みや感情の機微をくみ取り、合理性だけでは見落とす大切な視点をもたらします。", detail:"他者の気持ちを感じ取り、感情を行動の原動力に変える力"},
+        "創造性": {name:"INNOVATOR", jp:"創造・発想", intro:"既存の常識に縛られない発想で、新しい選択肢や予想外の解決策を生み出します。", detail:"独創的なアイデアで、前例のない方法を生み出す力"},
+        "責任感": {name:"GUARDIAN", jp:"責任・守護", intro:"任された役割を最後まで背負い、大切な仲間や目的を守り抜く安定感をもたらします。", detail:"困難から逃げず、最後まで役割と仲間を守り抜く力"}
+      };
+
+      const axisValues = axes.map(axis => ({axis, value:Number(profile[axis]) || 0}));
+      const strongestAxes = [...axisValues].sort((a,b)=>b.value-a.value).slice(0,3);
+
+      // 各特性の質問数・選択肢スコアの分布差を補正する。
+      // その特性を測る質問の全選択肢組み合わせから理論分布を作り、
+      // ユーザーの素点を特性ごとのパーセンタイル（0〜100）に変換する。
+      const personalityQuestions = (questionsData && Array.isArray(questionsData.questions))
+        ? questionsData.questions.filter(q => q.type === "personality" && Array.isArray(q.axes))
+        : [];
+      const axisPercentiles = axisValues.map(item => {
+        const related = personalityQuestions.filter(q => q.axes.includes(item.axis));
+        let distribution = [0];
+        related.forEach(question => {
+          const optionScores = (question.options || []).map(option => Number(option.scores && option.scores[item.axis]));
+          const next = [];
+          distribution.forEach(total => optionScores.forEach(score => {
+            if (Number.isFinite(score)) next.push(total + score);
+          }));
+          distribution = next;
+        });
+        if (!related.length || !distribution.length) {
+          return {...item, percentile:50};
+        }
+        distribution = distribution.map(total => total / related.length).sort((a,b)=>a-b);
+        let lower = 0, upper = 0;
+        distribution.forEach(value => {
+          if (value < item.value) lower++;
+          else if (value === item.value) upper++;
+        });
+        const percentile = 100 * (lower + upper / 2) / distribution.length;
+        return {...item, percentile};
+      });
+
+      const percentileAverage = axisPercentiles.reduce((sum,item)=>sum+item.percentile,0) / axisPercentiles.length;
+      // 補正後の平均パーセンタイルより6ポイント以上低い特性を不足とする。
+      // 素点ではなく各特性固有の採点分布を基準にすることで、特定軸への偏りを抑える。
+      const gaps = axisPercentiles.filter(item => item.percentile <= percentileAverage - 6)
+        .sort((a,b)=>a.percentile-b.percentile).slice(0,4);
+
+      const leadCard = document.createElement("div");
+      leadCard.className = "personality-team-lead";
+      const leadLabel = document.createElement("span");
+      leadLabel.className = "personality-team-role-label";
+      leadLabel.textContent = "TEAM CENTER / YOUR MATCH No.1";
+      const leadName = document.createElement("strong");
+      leadName.textContent = lead.name;
+      const leadText = document.createElement("p");
+      leadText.textContent = "あなたの強みを活かしながら、不足しがちな特性を持つ仲間がチームを支えます。";
+      const traitPanel = document.createElement("div");
+      traitPanel.className = "personality-team-traits";
+      [
+        {title:"YOUR STRENGTHS", subtitle:"あなたが得意とする特性", items:strongestAxes, className:"is-strength"},
+        {title:"YOUR GAPS", subtitle:"あなたに不足しがちな特性", items:gaps, className:"is-gap"}
+      ].forEach(group => {
+        const groupEl = document.createElement("section");
+        groupEl.className = "personality-team-trait-group " + group.className;
+        const heading = document.createElement("h4"); heading.textContent = group.title;
+        const sub = document.createElement("p"); sub.textContent = group.subtitle;
+        const tags = document.createElement("div"); tags.className = "personality-team-trait-tags";
+        if (!group.items.length) {
+          const empty = document.createElement("span"); empty.className = "personality-team-empty";
+          empty.textContent = "特に大きな不足はありません"; tags.appendChild(empty);
+        }
+        group.items.forEach(item => { const tag = document.createElement("span"); tag.className = "personality-team-trait-tag"; tag.textContent = item.axis; tags.appendChild(tag); });
+        groupEl.append(heading,sub,tags); traitPanel.appendChild(groupEl);
+      });
+      leadCard.append(leadLabel,leadName,leadText,traitPanel);
+      container.appendChild(leadCard);
+
+      const used = new Set(topIds);
+      gaps.forEach(gap => {
+        const meta = axisMeta[gap.axis];
+
+        // 対象特性のスコア上位40%を候補プールにし、
+        // プール内では全キャラクターを同じ確率で抽選する。
+        // スコア順の1位固定や陣営・価値観による加点は行わない。
+        const scoredCandidates = allCharacters
+          .filter(character => {
+            const id = String(character.id || character.characterId || "");
+            return id && !used.has(id) && character.scores
+              && Number.isFinite(Number(character.scores[gap.axis]));
+          })
+          .map(character => ({
+            character,
+            score: Number(character.scores[gap.axis])
+          }))
+          .sort((a, b) => b.score - a.score);
+
+        if (!scoredCandidates.length) return;
+        const cutoffIndex = Math.max(0, Math.ceil(scoredCandidates.length * 0.4) - 1);
+        const cutoffScore = scoredCandidates[cutoffIndex].score;
+        const candidatePool = scoredCandidates
+          .filter(item => item.score >= cutoffScore)
+          .map(item => item.character);
+
+        // Fisher-Yatesで候補プールを公平にシャッフルし、先頭を選出。
+        for (let i = candidatePool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidatePool[i], candidatePool[j]] = [candidatePool[j], candidatePool[i]];
+        }
+        const character = candidatePool[0];
+        if (!character) return;
+        used.add(String(character.id || character.characterId || ""));
+
+        const card = document.createElement("article");
+        card.className = "personality-team-member";
+        const role = document.createElement("span");
+        role.className = "personality-team-role-label";
+        role.textContent = meta.name + " ／ " + meta.jp;
+        const assignedTrait = document.createElement("div");
+        assignedTrait.className = "personality-team-assigned-trait-wrap";
+        const assignedTag = document.createElement("span");
+        assignedTag.className = "personality-team-trait-tag personality-team-assigned-trait";
+        assignedTag.textContent = gap.axis;
+        assignedTrait.appendChild(assignedTag);
+        const name = document.createElement("h4"); name.textContent = character.name;
+        const characterDescription = String(character.description || "").trim();
+        const intro = document.createElement("p");
+        intro.className = "personality-team-role-intro";
+        // キャラクターごとの紹介文を先に見せ、共通テンプレートに埋もれない構成にする。
+        intro.textContent = characterDescription || `${character.name}は、独自の個性と経験を持つキャラクターです。`;
+        const reason = document.createElement("p");
+        reason.className = "personality-team-reason";
+        reason.textContent = `あなたのチームでは「${gap.axis}」を補うメンバー。${meta.detail}を活かして、チームの弱点を支えます。`;
+        card.append(role,assignedTrait,name,intro,reason);
+        container.appendChild(card);
       });
     }
 
