@@ -4644,3 +4644,297 @@ body::before {
     gap: 22px;
   }
 }
+
+
+
+/* =========================
+   MARVEL PERSONALITY TEST - CHARACTER COMPATIBILITY
+   既存デザインに合わせた相性診断追加スタイル
+========================= */
+.personality-match-preferences{margin:24px 0 22px;padding:17px 18px;border:1px solid #d7dfe8;border-radius:12px;background:rgba(255,255,255,.92);text-align:left}
+.personality-match-preferences h3{margin:0 0 13px;color:#355f91;font-size:15px;font-weight:900}
+.personality-match-preferences h3 span{display:block;margin-top:3px;color:#7a8797;font-size:11px;font-weight:600}
+.personality-match-preferences label{display:block;margin:12px 0 6px;color:#34445a;font-size:12px;font-weight:800}
+.personality-match-preferences select{box-sizing:border-box;width:100%;min-height:42px;padding:8px 12px;color:#26384d;background:#fff;border:1px solid #aab9ca;border-radius:7px;font:inherit}
+.personality-match-preferences>p{margin:10px 0 0;color:#778394;font-size:11px;line-height:1.6}
+.personality-compatibility-section{margin:38px 0 28px;padding:clamp(18px,3vw,30px);background:#fff;border:3px solid #171717;border-bottom-width:8px;border-radius:16px}
+.personality-compatibility-header{margin-bottom:22px;text-align:center}
+.personality-compatibility-header h2{margin:5px 0 8px;color:#355f91;font-size:clamp(20px,3vw,28px);font-weight:950}
+.personality-compatibility-header>p:last-child{margin:0;color:#687587;font-size:13px;line-height:1.7}
+.personality-compatibility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.personality-compatibility-card{min-width:0;padding:20px 17px;border:1px solid #d8e0e9;border-top:5px solid #3d6798;border-radius:12px;background:#fbfcfe;text-align:left}
+.personality-compatibility-card.compatibility-enemy{border-top-color:#b94b4b}
+.personality-compatibility-card.compatibility-soulmate{border-top-color:#a66b91}
+.personality-compatibility-kicker{margin:0 0 4px;color:#3d6798;font-size:11px;font-weight:950;letter-spacing:.08em}
+.compatibility-enemy .personality-compatibility-kicker{color:#b94b4b}
+.compatibility-soulmate .personality-compatibility-kicker{color:#a66b91}
+.personality-compatibility-subtitle{margin:0 0 15px;color:#26384d;font-size:18px;font-weight:900}
+.personality-compatibility-name{min-height:2.8em;margin:0 0 8px;color:#1f2937;font-size:17px;line-height:1.45}
+.personality-compatibility-rate{margin:0 0 14px;color:#355f91;font-size:26px;font-weight:950;font-variant-numeric:tabular-nums}
+.compatibility-enemy .personality-compatibility-rate{color:#b94b4b}
+.compatibility-soulmate .personality-compatibility-rate{color:#a66b91}
+.personality-compatibility-reason{margin:0;color:#34445a;font-size:13px;line-height:1.85}
+.personality-compatibility-note{margin:13px 0 0;padding-top:10px;color:#7b8795;border-top:1px solid #e5eaf0;font-size:10px;line-height:1.65}
+@media(max-width:850px){.personality-compatibility-grid{grid-template-columns:1fr}.personality-compatibility-card{padding:18px}.personality-compatibility-name{min-height:0}}
+
+
+/* Compatibility section refinements requested on 2026-12-24 */
+#personality-result-screen .personality-compatibility-section{margin:28px 0;padding:0;border:1px solid #171717;border-radius:0;background:#fff;overflow:hidden}
+#personality-result-screen .personality-compatibility-header{margin:0;padding:22px 18px 18px;background:#050505;color:#fff;text-align:center}
+#personality-result-screen .personality-compatibility-header h2{margin:0 0 8px;color:#fff;font-size:clamp(20px,3vw,28px);font-weight:950;letter-spacing:.02em}
+#personality-result-screen .personality-compatibility-header>p:last-child{margin:0;color:#e5e5e5;font-size:13px;line-height:1.7}
+#personality-result-screen .personality-compatibility-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 26px}
+#personality-result-screen .personality-compatibility-card{padding:20px 22px}
+#personality-result-screen .personality-compatibility-name{min-height:0;margin-bottom:5px}
+#personality-result-screen .personality-compatibility-intro{margin:0 0 12px;color:#647184;font-size:12px;line-height:1.7}
+#personality-result-screen .personality-compatibility-note{display:none}
+@media(max-width:600px){#personality-result-screen .personality-compatibility-grid{padding:14px}.personality-compatibility-card{padding:17px}}
+
+/* Compatibility panel: align with the HERO / VILLAIN RADAR CHART frame */
+#personality-result-screen .personality-compatibility-section {
+  margin: 34px 0 30px;
+  padding: 0;
+  background: #fff;
+  border: 4px solid #111;
+  border-bottom-width: 10px;
+  border-radius: 22px;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .10);
+  overflow: hidden;
+}
+#personality-result-screen .personality-compatibility-header {
+  margin: 0;
+  padding: 42px 24px 34px;
+  background: #050505;
+  color: #fff;
+  text-align: center;
+}
+#personality-result-screen .personality-compatibility-header h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(25px, 3.2vw, 40px);
+  line-height: 1.2;
+  font-weight: 950;
+  letter-spacing: .025em;
+}
+#personality-result-screen .personality-compatibility-header > p:last-child {
+  margin: 0;
+  color: #d2d2d2;
+  font-size: clamp(13px, 1.35vw, 17px);
+  line-height: 1.7;
+}
+#personality-result-screen .personality-compatibility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  padding: 24px;
+}
+#personality-result-screen .personality-compatibility-card {
+  min-width: 0;
+  padding: 20px 18px;
+}
+#personality-result-screen .personality-compatibility-name {
+  min-height: 0;
+  margin-bottom: 5px;
+}
+#personality-result-screen .personality-compatibility-intro {
+  margin: 0 0 12px;
+  color: #647184;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#personality-result-screen .personality-compatibility-note { display: none; }
+
+@media (max-width: 850px) {
+  #personality-result-screen .personality-compatibility-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+  #personality-result-screen .personality-compatibility-card { padding: 19px 20px; }
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-compatibility-section {
+    margin: 24px 0;
+    border-radius: 17px;
+    border-width: 3px;
+    border-bottom-width: 8px;
+  }
+  #personality-result-screen .personality-compatibility-header { padding: 28px 15px 24px; }
+  #personality-result-screen .personality-compatibility-header h2 { font-size: clamp(21px, 6vw, 28px); }
+  #personality-result-screen .personality-compatibility-grid { padding: 13px; }
+  #personality-result-screen .personality-compatibility-card { padding: 17px; }
+}
+
+/* Final visual refinements requested on 2026-12-24 */
+#personality-result-screen .personality-compatibility-header h2 {
+  font-size: 20px !important;
+}
+#personality-result-screen .personality-compatibility-header > p:last-child {
+  font-size: 13px !important;
+}
+
+#personality-result-screen .personality-result-matches,
+#personality-result-screen .personality-report,
+#personality-result-screen .personality-type-section,
+#personality-result-screen .personality-alignment,
+#personality-result-screen .personality-radar-section,
+#personality-result-screen .personality-details-section,
+#personality-result-screen .personality-assemble-team {
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .10) !important;
+}
+
+/* YOUR CHARACTER COMPATIBILITY header text colors */
+#personality-result-screen .personality-compatibility-header h2 {
+  color: #ffffff !important;
+}
+#personality-result-screen .personality-compatibility-header > p:last-child {
+  color: #bfc3c9 !important;
+}
+
+
+/* Four compatibility results: 2 columns on desktop, 1 column on narrow screens */
+#personality-result-screen .personality-compatibility-card.compatibility-work { border-top-color: #668a72; }
+#personality-result-screen .compatibility-work .personality-compatibility-kicker,
+#personality-result-screen .compatibility-work .personality-compatibility-rate { color: #668a72; }
+#personality-result-screen .personality-compatibility-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-compatibility-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* YOUR CHARACTER COMPATIBILITY — personal profile summary */
+#personality-result-screen .personality-compatibility-lead {
+  grid-column: 1 / -1;
+  padding: 20px 22px;
+  border: 2px solid #f0e56d;
+  border-radius: 12px;
+  background: #fffef5;
+  color: #171717;
+}
+#personality-result-screen .personality-compatibility-lead-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #b33a4b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+#personality-result-screen .personality-compatibility-lead-name {
+  display: block;
+  color: #111;
+  font-size: 20px;
+  line-height: 1.5;
+}
+#personality-result-screen .personality-compatibility-profile-heading {
+  margin: 13px 0 7px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+#personality-result-screen .personality-compatibility-profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+#personality-result-screen .personality-compatibility-profile-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid #e4dca0;
+  border-radius: 999px;
+  background: #fff;
+  color: #343434;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+#personality-result-screen .personality-compatibility-lead-summary {
+  margin: 12px 0 0;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.85;
+  text-align: left;
+}
+#personality-result-screen .personality-compatibility-lead-note {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #e8e8e8;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.8;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-compatibility-lead { padding: 16px; }
+}
+
+
+/* YOUR CHARACTER COMPATIBILITY header — match YOUR ASSEMBLE TEAM exactly */
+#personality-result-screen .personality-compatibility-header {
+  padding: 24px 20px 20px !important;
+  border-bottom: 1px solid #171717 !important;
+  background: #050505 !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+#personality-result-screen .personality-compatibility-header .personality-axis-heading {
+  margin: 0 0 10px !important;
+  color: #fff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 1px !important;
+  text-align: center !important;
+}
+#personality-result-screen .personality-compatibility-header .heading-ruby {
+  display: block !important;
+  margin-top: 8px !important;
+  color: rgba(255,255,255,.82) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+#personality-result-screen .personality-compatibility-header .personality-assemble-lead {
+  margin: 0 auto !important;
+  max-width: 680px !important;
+  color: rgba(255,255,255,.9) !important;
+  font-size: 13px !important;
+  line-height: 1.8 !important;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-compatibility-header {
+    padding: 24px 15px 20px !important;
+  }
+}
+
+/* Compatibility profile tags and per-result related tags */
+#personality-result-screen .personality-compatibility-profile-subheading {
+  margin: 12px 0 7px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+}
+#personality-result-screen .personality-compatibility-personality-tags {
+  margin-top: 0;
+}
+
+/* 相性スコア直下の「あなたと共通／相反する要素」タグ */
+#personality-result-screen .personality-compatibility-elements { margin: -3px 0 13px; }
+#personality-result-screen .personality-compatibility-elements-heading { margin: 0 0 7px; color: #647184; font-size: 11px; font-weight: 800; }
+#personality-result-screen .personality-compatibility-elements-tags { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
+#personality-result-screen .personality-compatibility-elements-tag { display: inline-flex; align-items: center; padding: 5px 10px; border: 1px solid #d6e0eb; border-radius: 999px; background: #eef3f8; color: #34445a; font-size: 11px; font-weight: 700; line-height: 1.45; }
+ display: inline-flex; align-items: center; padding: 5px 10px; border: 1px solid #d6e0eb; border-radius: 999px; background: #eef3f8; color: #34445a; font-size: 11px; font-weight: 700; line-height: 1.45; }
+#personality-result-screen .compatibility-enemy .personality-compatibility-elements-tag { border-color: #e8caca; background: #fbefef; color: #9a4141; }
+#personality-result-screen .compatibility-soulmate .personality-compatibility-elements-tag { border-color: #ead6e3; background: #f8eff4; color: #87516f; }
+
+/* Compatibility narrative: keep the three explanatory paragraphs visually distinct. */
+.compatibility-narrative-block { display: flex; flex-direction: column; gap: 12px; }
+.compatibility-narrative-block .compatibility-narrative-paragraph { margin: 0; }

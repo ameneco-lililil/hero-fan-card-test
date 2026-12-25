@@ -23,6 +23,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const radarChart = document.getElementById("personality-radar-chart");
     const axisChart = document.getElementById("personality-axis-chart");
     const errorMessage = document.getElementById("personality-error");
+    const compatibilityContainer = document.getElementById("personality-compatibility-results");
+    const userGenderSelect = document.getElementById("personality-user-gender");
+    const partnerPreferenceSelect = document.getElementById("personality-partner-preference");
+    const userAgeSelect = document.getElementById("personality-user-age");
+    const userOccupationSelect = document.getElementById("personality-user-occupation");
   
     let questionsData = null;
     let charactersData = null;
@@ -64,9 +69,9 @@ document.addEventListener("DOMContentLoaded", function () {
   
       if (
         questionsData.questions.length !== 15 ||
-        charactersData.characters.length !== 218
+        charactersData.characters.length !== 250
       ) {
-        throw new Error("診断データの内容を確認してください（15問・218キャラクター）。");
+        throw new Error("診断データの内容を確認してください（15問・250キャラクター）。");
       }
     }
   
@@ -294,9 +299,537 @@ document.addEventListener("DOMContentLoaded", function () {
       renderAlignmentChart(result.alignment);
       renderAxisChart(result.userProfile);
       renderAssembleTeam(result);
+      renderCompatibilityResults(result.userProfile, charactersData.characters, {
+        userGender: userGenderSelect ? userGenderSelect.value : "unspecified",
+        partnerPreference: partnerPreferenceSelect ? partnerPreferenceSelect.value : "any",
+        userAge: userAgeSelect ? userAgeSelect.value : "unknown",
+        userOccupation: userOccupationSelect ? userOccupationSelect.value : "unknown"
+      }, result.topMatches[0], result);
     }
 
-    // 回答スコアと1位キャラクターの特性から個別レポートを生成
+    // Character metadata lives in the character JSON (not in a separate hard-coded ID list).
+    const AGE_ORDER = ["0-10","10-20","20-30","30-40","40-50","50-60","60-70","70-80","80-90","90-100","100+"];
+    const OCCUPATION_ALIASES = {
+      "学生":"学生", "会社員":"会社員", "経営者・管理職":"経営者・管理職", "公務員":"公務員",
+      "医療・福祉":"医療・福祉", "教育・研究":"教育・研究", "科学・研究":"教育・研究",
+      "IT・エンジニア":"IT・エンジニア", "技術・エンジニア":"IT・エンジニア",
+      "クリエイティブ・芸術":"クリエイティブ・芸術", "営業・販売":"営業・販売", "サービス":"接客・サービス",
+      "接客・サービス":"接客・サービス", "製造・建設":"製造・建設", "運輸・物流":"運輸・物流",
+      "軍事・警察":"軍事・警察", "諜報・スパイ":"自営業・専門職", "王族・政治":"経営者・管理職",
+      "法律・司法":"自営業・専門職", "犯罪・裏社会":"その他", "自営業・専門職":"自営業・専門職",
+      "その他":"その他", "不明":"その他"
+    };
+    const OCCUPATION_GROUPS = {
+      "学生":"study", "教育・研究":"study", "会社員":"business", "経営者・管理職":"business",
+      "営業・販売":"business", "公務員":"public", "軍事・警察":"public", "医療・福祉":"care",
+      "IT・エンジニア":"tech", "クリエイティブ・芸術":"creative", "接客・サービス":"service",
+      "製造・建設":"technical", "運輸・物流":"technical", "自営業・専門職":"professional", "その他":"other"
+    };
+    function normalizeOccupation(value) {
+      return OCCUPATION_ALIASES[value] || value || "その他";
+    }
+    function chooseRandomFromTop(items, scoreKey, excludedIds, limit = 8) {
+      const available = items.filter(item => !excludedIds.has(String(item.character.id)));
+      if (!available.length) return null;
+      const sorted = [...available].sort((a,b) => b[scoreKey]-a[scoreKey]);
+      const topScore = sorted[0][scoreKey];
+      const pool = sorted.filter(item => item[scoreKey] >= topScore - 9).slice(0, limit);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+
+    function ageCompatibility(userAge, characterAge) {
+      if (!userAge || userAge === "unknown" || !characterAge || characterAge === "unknown") return 50;
+      const a = AGE_ORDER.indexOf(userAge), b = AGE_ORDER.indexOf(characterAge);
+      if (a < 0 || b < 0) return 50;
+      const distance = Math.abs(a-b);
+      return [100,82,64,46,30,18][Math.min(distance,5)];
+    }
+
+    function occupationCompatibility(userOccupation, characterOccupation) {
+      if (!userOccupation || userOccupation === "unknown" || !characterOccupation || characterOccupation === "不明") return 45;
+      const user = normalizeOccupation(userOccupation);
+      const character = normalizeOccupation(characterOccupation);
+      if (user === character) return 100;
+      const userGroup = OCCUPATION_GROUPS[user] || "other";
+      const characterGroup = OCCUPATION_GROUPS[character] || "other";
+      return userGroup === characterGroup ? 72 : 38;
+    }
+
+    function isRomanticallyCompatible(character, userGender) {
+      const preference = character.romanticPreference || "unknown";
+      if (!userGender || userGender === "unspecified") return true;
+      if (preference === "unknown") return true; // 不明は異性愛などと決めつけず候補に残す
+      if (preference === "all" || preference === "both") return true;
+      if (userGender === "other") return false;
+      return preference === userGender;
+    }
+
+    function getCompatibilityGaps(profile, character, weights) {
+      // 相性判定はユーザー本人の性格8軸と候補キャラクターの性格8軸だけで行う。
+      // MATCH No.1の性格スコアは相性計算に混ぜない。
+      return Object.keys(profile).map(axis => {
+        const userScore = Number(profile[axis]) || 0;
+        const characterScore = Number(character.scores && character.scores[axis]) || 0;
+        const userGap = Math.abs(userScore - characterScore);
+        return {
+          axis,
+          gap: userGap,
+          user: userScore,
+          other: characterScore,
+          weight: weights[axis] || 1
+        };
+      });
+    }
+
+    function renderCompatibilityResults(profile, allCharacters, preferences, topCharacter, diagnosisResult) {
+      if (!compatibilityContainer || !Array.isArray(allCharacters)) return;
+      const preference = preferences.partnerPreference || "any";
+      const userOccupation = preferences.userOccupation || "unknown";
+      const candidates = allCharacters.filter(c => c && c.scores && c.id);
+      if (!candidates.length) return;
+
+      const buddyWeights = {"行動力":1.15,"協調性":1.35,"正義感":1.1,"知性":1.15,"社交性":0.8,"感情性":0.9,"創造性":0.9,"責任感":1.25};
+      const enemyWeights = {"行動力":1.0,"協調性":1.15,"正義感":1.4,"知性":0.9,"社交性":0.7,"感情性":0.85,"創造性":0.8,"責任感":1.2};
+      const loveWeights = {"行動力":0.65,"協調性":1.2,"正義感":0.9,"知性":0.75,"社交性":0.85,"感情性":1.4,"創造性":0.55,"責任感":1.1};
+      const workWeights = {"行動力":0.9,"協調性":1.35,"正義感":0.75,"知性":1.3,"社交性":0.9,"感情性":0.55,"創造性":1.1,"責任感":1.5};
+      const mean = items => items.reduce((sum,item) => sum + item.gap * item.weight, 0) / Math.max(1, items.reduce((sum,item) => sum + item.weight, 0));
+      const scored = candidates.map(character => {
+        const buddyGaps = getCompatibilityGaps(profile, character, buddyWeights);
+        const enemyGaps = getCompatibilityGaps(profile, character, enemyWeights);
+        const loveGaps = getCompatibilityGaps(profile, character, loveWeights);
+        const workGaps = getCompatibilityGaps(profile, character, workWeights);
+        const personalityBuddy = 100 - mean(buddyGaps);
+        const personalityEnemy = mean(enemyGaps);
+        const personalityLove = 100 - mean(loveGaps);
+        const personalityWork = 100 - mean(workGaps);
+        const ageScore = ageCompatibility(preferences.userAge, character.ageRange);
+        const occupationScore = occupationCompatibility(userOccupation, character.occupationCategory || character.occupation);
+        const profileScore = ageScore * 0.5 + occupationScore * 0.5;
+        return {
+          character,
+          buddy: Math.max(0, Math.min(100, personalityBuddy * 0.78 + profileScore * 0.22)),
+          enemy: Math.max(0, Math.min(100, personalityEnemy)),
+          love: Math.max(0, Math.min(100, personalityLove)),
+          work: Math.max(0, Math.min(100, personalityWork * 0.48 + occupationScore * 0.52)),
+          buddyGaps, enemyGaps, loveGaps, workGaps, ageScore, occupationScore,
+          userProfile: profile,
+          userMotivation: diagnosisResult && diagnosisResult.motivation ? diagnosisResult.motivation : {},
+          userOccupation: userOccupation,
+          characterOccupation: character.occupationCategory || character.occupation || "その他"
+        };
+      });
+
+      // 候補を段階的に絞り、上位の幅を持たせて抽選する。単純な最高点固定を避ける。
+      const usedIds = new Set();
+      function pickFromPool(pool, key, tolerance, limit) {
+        const available = pool.filter(x => !usedIds.has(String(x.character.id)));
+        if (!available.length) return null;
+        const sorted = [...available].sort((a,b) => b[key] - a[key]);
+        const cutoff = sorted[0][key] - tolerance;
+        const shortlist = sorted.filter(x => x[key] >= cutoff).slice(0, limit);
+        // 上位候補内でスコアに応じた重み付き抽選。差を残しつつ結果に変化を出す。
+        const min = Math.min(...shortlist.map(x => x[key]));
+        const weights = shortlist.map(x => Math.max(1, Math.exp((x[key] - min) / 12)));
+        const total = weights.reduce((a,b) => a+b, 0);
+        let roll = Math.random() * total;
+        for (let i=0; i<shortlist.length; i++) {
+          roll -= weights[i];
+          if (roll <= 0) { usedIds.add(String(shortlist[i].character.id)); return shortlist[i]; }
+        }
+        const chosen = shortlist[shortlist.length-1]; usedIds.add(String(chosen.character.id)); return chosen;
+      }
+
+      const normalizedUserJob = normalizeOccupation(userOccupation);
+      const sameJob = scored.filter(x => normalizedUserJob !== "その他" && normalizeOccupation(x.character.occupationCategory || x.character.occupation) === normalizedUserJob);
+      const userGroup = OCCUPATION_GROUPS[normalizedUserJob] || "other";
+      const relatedJob = scored.filter(x => (OCCUPATION_GROUPS[normalizeOccupation(x.character.occupationCategory || x.character.occupation)] || "other") === userGroup);
+      let workPool = sameJob.length >= 4 ? sameJob : relatedJob.length >= 4 ? relatedJob : scored;
+      // 候補母集団が広がっても職業一致の加点は残す
+      const workPartner = (!userOccupation || userOccupation === "unknown") ? null : pickFromPool(workPool, "work", 22, 18);
+      const bestBuddy = pickFromPool(scored, "buddy", 20, 22);
+      const archEnemy = pickFromPool(scored, "enemy", 22, 22);
+      const soulmateGenderPool = scored.filter(item => {
+        const c = item.character;
+        const gender = c.gender || "unknown";
+        const genderMatches = preference === "any" || (preference === "other" ? gender === "other" || gender === "unknown" : gender === preference);
+        return genderMatches && isRomanticallyCompatible(c, preferences.userGender);
+      });
+
+      // SOULMATEは「恋愛対象条件」→「性格8軸の近さ」→「共通価値観2項目以上」の順で選出。
+      // 年代スコアは一切使わない。価値観は段落②・タグと同じ3項目を照合する。
+      const soulmateValueMatches = item => {
+        const userValues = item.userMotivation || (diagnosisResult && diagnosisResult.motivation) || {};
+        const characterValues = item.character.motivation_classification || {};
+        return ["values", "aspiration", "aversion"].filter(field => {
+          const userValue = String(userValues[field] || "").trim();
+          const characterValue = String(characterValues[field] || "").trim();
+          return userValue && characterValue && userValue === characterValue;
+        });
+      };
+
+      // 先に恋愛対象条件内の全候補から共通価値観2項目以上を満たすキャラを抽出する。
+      // その後で性格8軸スコア順に上位候補を絞る。先に22名へ切ると、
+      // 条件を満たすキャラが23位以下にいる場合に誤って「候補なし」になるため。
+      const match1CharacterId = topCharacter && (topCharacter.id || topCharacter.characterId);
+      const soulmateValueQualifiedPool = soulmateGenderPool.filter(item => {
+        const candidateId = item.character && (item.character.id || item.character.characterId);
+        // MATCH No.1と同じキャラクターは運命のパートナー候補から除外する。
+        if (match1CharacterId != null && candidateId != null && String(candidateId) === String(match1CharacterId)) return false;
+        return soulmateValueMatches(item).length >= 2;
+      });
+      const soulmatePersonalitySorted = [...soulmateValueQualifiedPool].sort((a, b) => b.love - a.love);
+      const soulmateTopScore = soulmatePersonalitySorted.length ? soulmatePersonalitySorted[0].love : 0;
+      const soulmateEligiblePool = soulmatePersonalitySorted
+        .filter(item => item.love >= soulmateTopScore - 20)
+        .slice(0, 22);
+      const soulmate = soulmateEligiblePool.length
+        ? soulmateEligiblePool[Math.floor(Math.random() * soulmateEligiblePool.length)]
+        : null;
+
+      compatibilityContainer.replaceChildren();
+      const topCharacterId = topCharacter && (topCharacter.id || topCharacter.characterId);
+      const fullMatch1Character = topCharacterId
+        ? allCharacters.find(character => String(character.id) === String(topCharacterId)) || topCharacter
+        : topCharacter;
+      renderCompatibilityLead(compatibilityContainer, diagnosisResult, preferences);
+      [
+        {key:"work", title:"WORK PARTNER", subtitle:"仕事仲間", result:workPartner, score:workPartner ? Math.round(workPartner.work) : null},
+        {key:"buddy", title:"BEST BUDDY", subtitle:"最高の相棒", result:bestBuddy, score:bestBuddy ? Math.round(bestBuddy.buddy) : null},
+        {key:"enemy", title:"ARCH ENEMY", subtitle:"宿命のライバル", result:archEnemy, score:archEnemy ? Math.round(archEnemy.enemy) : null},
+        {key:"soulmate", title:"SOULMATE", subtitle:"運命のパートナー", result:soulmate, score:soulmate ? Math.round(soulmate.love) : null}
+      ].forEach(item => {
+        const card = document.createElement("article");
+        card.className = "personality-compatibility-card compatibility-" + item.key;
+        const eyebrow = document.createElement("p"); eyebrow.className = "personality-compatibility-kicker"; eyebrow.textContent = item.title;
+        const subtitle = document.createElement("h3"); subtitle.className = "personality-compatibility-subtitle"; subtitle.textContent = item.subtitle;
+        if (!item.result) {
+          const message = document.createElement("p"); message.className = "personality-compatibility-reason";
+          message.textContent = item.key === "work"
+            ? "職業が未選択のため、仕事仲間の診断はありません。"
+            : item.key === "soulmate"
+              ? "選択した恋愛対象の条件に合うキャラクターが見つかりませんでした。"
+              : "条件に合うキャラクターが見つかりませんでした。";
+          card.append(eyebrow, subtitle, message); compatibilityContainer.appendChild(card); return;
+        }
+        const name = document.createElement("h4"); name.className = "personality-compatibility-name"; name.textContent = item.result.character.name;
+        const intro = document.createElement("p");
+        intro.className = "personality-compatibility-intro";
+        const mainWorks = Array.isArray(item.result.character.main_works) ? item.result.character.main_works.filter(Boolean) : [];
+        intro.textContent = mainWorks.length
+          ? "主な登場作品：" + mainWorks.map(work => `『${work}』`).join("／")
+          : "主な登場作品：作品情報なし";
+        const rate = document.createElement("div"); rate.className = "personality-compatibility-rate"; rate.textContent = (item.key === "enemy" ? "対立傾向 " : "相性スコア ") + item.score + " / 100";
+        const elementSection = renderCompatibilityElements(item.key, item.result, preferences, diagnosisResult);
+        const reason = document.createElement("div"); reason.className = "personality-compatibility-reason compatibility-narrative-block";
+        buildCompatibilityReason(item.key, item.result, preferences, fullMatch1Character).forEach((paragraph, index) => {
+          if (!paragraph) return;
+          const p = document.createElement("p");
+          p.className = "compatibility-narrative-paragraph compatibility-narrative-paragraph-" + (index + 1);
+          p.textContent = paragraph;
+          reason.appendChild(p);
+        });
+        card.append(eyebrow, subtitle, name, intro, rate);
+        if (elementSection) card.appendChild(elementSection);
+        card.appendChild(reason);
+        compatibilityContainer.appendChild(card);
+      });
+    }
+
+    function renderCompatibilityLead(container, diagnosisResult, preferences) {
+      if (!container || !diagnosisResult) return;
+      const leadCharacter = diagnosisResult.topMatches && diagnosisResult.topMatches[0];
+      const card = document.createElement("section");
+      card.className = "personality-compatibility-lead";
+
+      const label = document.createElement("span");
+      label.className = "personality-compatibility-lead-label";
+      label.textContent = "YOUR MATCH No.1";
+
+      const name = document.createElement("strong");
+      name.className = "personality-compatibility-lead-name";
+      name.textContent = leadCharacter ? leadCharacter.name : "あなたの診断結果";
+
+      const genderLabels = {male:"男性", female:"女性", other:"その他"};
+      const preferenceLabels = {any:"性別を問わない", male:"男性キャラクター", female:"女性キャラクター", other:"その他・性別不明を含む"};
+      const ageLabels = {"0-10":"10歳未満", "10-20":"10代", "20-30":"20代", "30-40":"30代", "40-50":"40代", "50-60":"50代", "60-70":"60代", "70-80":"70代", "80-90":"80代", "90-100":"90代", "100+":"100歳以上"};
+      // 選択したユーザー自身の条件であることが明確になるよう、
+      // キャラクター情報とは分けてプロフィールタグとして表示する。
+      const profileHeading = document.createElement("p");
+      profileHeading.className = "personality-compatibility-profile-heading";
+      profileHeading.textContent = "あなたのプロフィール";
+
+      const profileTags = document.createElement("div");
+      profileTags.className = "personality-compatibility-profile-tags";
+      const profileItems = [
+        ["性別", genderLabels[preferences.userGender]],
+        ["年代", ageLabels[preferences.userAge]],
+        ["職業", preferences.userOccupation && preferences.userOccupation !== "unknown" ? preferences.userOccupation : ""],
+        ["恋愛対象", preferenceLabels[preferences.partnerPreference]]
+      ];
+      profileItems.forEach(([title, value]) => {
+        if (!value) return;
+        const tag = document.createElement("span");
+        tag.className = "personality-compatibility-profile-tag";
+        tag.textContent = `${title}：${value}`;
+        profileTags.appendChild(tag);
+      });
+
+      // ユーザー自身の性格・価値観を、相性診断でも再利用できる短いタグにする。
+      const profile = diagnosisResult.userProfile || {};
+      const axisLabels = {
+        "行動力": "行動力がある", "協調性": "周囲と協力する", "正義感": "信念を大切にする",
+        "知性": "論理的に考える", "社交性": "人との関わりを広げる", "感情性": "感情や気持ちを大切にする",
+        "創造性": "新しい発想を生み出す", "責任感": "責任を持ってやり遂げる"
+      };
+      const strongestAxes = Object.keys(axisLabels)
+        .map(axis => ({axis, score:Number(profile[axis]) || 0}))
+        .sort((a,b) => b.score-a.score).slice(0,2).filter(item => item.score > 0);
+      const motivation = diagnosisResult.motivation || {};
+      const personalityHeading = document.createElement("p");
+      personalityHeading.className = "personality-compatibility-profile-subheading";
+      personalityHeading.textContent = "あなたの性格・価値観";
+      const personalityTags = document.createElement("div");
+      personalityTags.className = "personality-compatibility-profile-tags personality-compatibility-personality-tags";
+      const userProfileTags = [];
+      strongestAxes.forEach(item => userProfileTags.push(axisLabels[item.axis]));
+      if (motivation.values) userProfileTags.push(`大切にする価値観：${motivation.values}`);
+      if (motivation.aspiration) userProfileTags.push(`目指すこと：${motivation.aspiration}`);
+      if (motivation.aversion) userProfileTags.push(`避けたいこと：${motivation.aversion}`);
+      userProfileTags.forEach(labelText => {
+        const tag = document.createElement("span");
+        tag.className = "personality-compatibility-profile-tag";
+        tag.textContent = labelText;
+        personalityTags.appendChild(tag);
+      });
+
+      const note = document.createElement("p");
+      note.className = "personality-compatibility-lead-note";
+      note.append(document.createTextNode("※以下の相性診断は"));
+      note.append(document.createTextNode("MATCH No.1のキャラクターではなく、あなた自身の性格や価値観をもとに判定しています。"));
+
+      card.append(label, name, profileHeading, profileTags, personalityHeading, personalityTags, note);
+      container.appendChild(card);
+    }
+
+
+    // 各相性診断で、ユーザー自身のプロフィールと候補キャラクターの特徴から
+    // 診断種別に応じた「共通／相反する要素」をスコア直下に表示する。
+    function renderCompatibilityElements(type, result, preferences, diagnosisResult) {
+      if (!result || !result.character) return null;
+      const character = result.character;
+      const userMotivation = diagnosisResult && diagnosisResult.motivation ? diagnosisResult.motivation : {};
+      const characterMotivation = character.motivation_classification || {};
+      const tags = [];
+      let heading = "あなたと共通する要素";
+
+      if (type === "work") {
+        const occupation = preferences.userOccupation && preferences.userOccupation !== "unknown"
+          ? preferences.userOccupation : "";
+        if (occupation) tags.push(`職業：${occupation}`);
+      } else if (type === "buddy") {
+        // ユーザーと候補キャラクター双方のスコアが高く、差も小さい軸だけを
+        // 「共通する要素」として表示する。キャラクター側の得意軸だけを表示しない。
+        const sharedAxes = getSharedBuddyAxes(result);
+        sharedAxes.forEach(item => tags.push(item.axis));
+      } else if (type === "enemy") {
+        heading = "あなたと相反する要素";
+        ["values", "aspiration", "aversion"].forEach(field => {
+          const userValue = userMotivation[field];
+          const characterValue = characterMotivation[field];
+          if (userValue && characterValue && userValue !== characterValue) {
+            const fieldLabel = field === "values" ? "大切にする価値観" : field === "aspiration" ? "目指すこと" : "避けたいこと";
+            tags.push(`${fieldLabel}：${userValue} ↔ ${characterValue}`);
+          }
+        });
+      } else if (type === "soulmate") {
+        heading = "あなたと共通する価値観";
+        // 段落②と同じユーザー価値観データを優先し、タグと説明文の判定元を統一する。
+        // 一部の結果では diagnosisResult.motivation と result.userMotivation の参照元が異なり、
+        // 説明文には共通価値観が出ているのにタグだけ表示されないことがあった。
+        const soulmateUserMotivation = result.userMotivation || userMotivation;
+        ["values", "aspiration", "aversion"].forEach(field => {
+          const userValue = String(soulmateUserMotivation[field] || "").trim();
+          const characterValue = String(characterMotivation[field] || "").trim();
+          if (userValue && characterValue && userValue === characterValue) {
+            tags.push(userValue);
+          }
+        });
+      }
+
+      // SOULMATEは一致項目が0件でも見出しごと消さず、判定結果を明示する。
+      // 一致していない価値観を「共通」と偽ってタグ表示しない。
+      if (!tags.length && type !== "soulmate") return null;
+      const section = document.createElement("section");
+      section.className = "personality-compatibility-elements compatibility-elements-" + type;
+      const title = document.createElement("p");
+      title.className = "personality-compatibility-elements-heading";
+      title.textContent = heading;
+      const list = document.createElement("div");
+      list.className = "personality-compatibility-elements-tags";
+      if (tags.length) {
+        tags.forEach(text => {
+          const tag = document.createElement("span");
+          tag.className = "personality-compatibility-elements-tag";
+          tag.textContent = text;
+          list.appendChild(tag);
+        });
+      } else {
+        const empty = document.createElement("span");
+        empty.className = "personality-compatibility-elements-empty";
+        empty.textContent = "今回の診断では、完全に一致する価値観はありません";
+        list.appendChild(empty);
+      }
+      section.append(title, list);
+      return section;
+    }
+
+    function getSharedBuddyAxes(result) {
+      const userScores = result && result.userProfile ? result.userProfile : {};
+      const charScores = result && result.character && result.character.scores ? result.character.scores : {};
+      return Object.keys(charScores).map(axis => ({
+        axis,
+        user: Number(userScores[axis]) || 0,
+        character: Number(charScores[axis]) || 0,
+        gap: Math.abs((Number(userScores[axis]) || 0) - (Number(charScores[axis]) || 0))
+      }))
+        .filter(item => item.user >= 60 && item.character >= 60)
+        .sort((a, b) => a.gap - b.gap || b.user + b.character - a.user - a.character)
+        .slice(0, 3);
+    }
+
+    function buildCompatibilityReason(type, result, preferences, match1Character) {
+      const character = result.character || {};
+      const name = character.name || "このキャラクター";
+      const clean = value => String(value || "").replace(/\s+/g, " ").trim();
+      const description = clean(character.description);
+      const spec = character.compatibilityNarrativeSpec || {};
+      const seed = spec.closingSeeds || {};
+      const axisDescriptions = {
+        "行動力":"考えるだけで終わらせず、自ら行動に移そうとする力",
+        "協調性":"周囲と協力し、互いの違いを受け入れながら物事を進める姿勢",
+        "正義感":"自分なりの正しさを大切にし、それを守ろうとする気持ち",
+        "知性":"情報を整理し、物事の本質や解決策を見極めようとする力",
+        "社交性":"人との交流を通じて関係を築き、周囲とのつながりを広げる力",
+        "感情性":"自分や他者の感情を受け止め、気持ちに寄り添う感受性",
+        "創造性":"固定観念にとらわれず、新しい発想や表現を生み出す力",
+        "責任感":"自分の役割や選択に向き合い、結果を引き受ける姿勢"
+      };
+      const paragraphs = [];
+
+      // WORK PARTNER: keep the existing occupation/role matching explanation intact.
+      if (type === "work") {
+        const userJob = preferences.userOccupation && preferences.userOccupation !== "unknown" ? preferences.userOccupation : "";
+        const charJob = character.occupationDetail && character.occupationDetail !== "不明"
+          ? character.occupationDetail : (character.occupationCategory || character.occupation || "");
+        const workStyles = {
+          "学生":"学びや経験を重ね、自分にできることを広げていく姿勢",
+          "会社員":"自分の役割を果たし、周囲と連携して物事を進める力",
+          "経営者・管理職":"全体を見渡し、方針を決めて人や組織を導く力",
+          "公務員":"公平さを意識し、人々の暮らしや社会を支える姿勢",
+          "医療・福祉":"相手の状況をくみ取り、必要な支援につなげる力",
+          "教育・研究":"問いを掘り下げ、知識を深めて人や社会に還元する姿勢",
+          "IT・エンジニア":"仕組みを理解し、課題を分析して解決する力",
+          "クリエイティブ・芸術":"発想や表現を具体的な形にして価値を生み出す力",
+          "営業・販売":"相手のニーズを捉え、価値を伝えて信頼を築く力",
+          "接客・サービス":"相手の立場を考え、その場に合った対応を選ぶ力",
+          "製造・建設":"技術を活かし、確かな成果を形にする力",
+          "運輸・物流":"段取りと判断力で、人や物の流れを支える力",
+          "軍事・警察":"規律と判断力を持ち、人々や仲間を守る姿勢",
+          "自営業・専門職":"専門性と自分の判断を活かして課題に向き合う力"
+        };
+        const style = workStyles[userJob] || "自分の経験や得意分野を活かして課題に向き合う力";
+        const role = charJob ? `${name}が担ってきた${charJob}という役割` : `${name}が物語の中で担ってきた役割`;
+        paragraphs.push(`あなたが${userJob ? `「${userJob}」として` : ""}${style}は、${role}と活かし方の面で接点があります。同じ仕事をしているという意味ではなく、異なる経験や専門性を持ち寄り、足りない部分を補い合える組み合わせです。`);
+        paragraphs.push(`${name}の経験から刺激を受けながら、あなたの視点も活かせる仕事仲間になりそうです。`);
+        return paragraphs;
+      }
+
+      // Paragraph 1: a short character-led introduction, separate from the user's profile.
+      paragraphs.push(description ? `${name}は、${description.replace(/[。.!！?？]+$/g, "")}人物です。` : `${name}は、独自の信念や行動原理を持つキャラクターです。`);
+
+      // Paragraph 2: dynamically explain only the tags actually shown for this result.
+      if (type === "buddy") {
+        const axes = getSharedBuddyAxes(result).map(item => item.axis).filter(axis => axisDescriptions[axis]).slice(0, 2);
+        if (axes.length) {
+          const axisLabels = axes.map(axis => `「${axis}」`).join("と");
+          const details = axes.map(axis => axisDescriptions[axis]);
+          let sharedText = `あなたとの共通する性格として当てはまるのは${axisLabels}です。あなたと${name}は、${details[0]}が共通しています。`;
+          if (details.length === 2) sharedText += `また、${details[1]}にも共通点があります。`;
+          paragraphs.push(sharedText);
+        } else {
+          paragraphs.push(`今回の診断では、あなたと${name}の性格傾向に複数の共通点が見られました。互いの考え方や行動の仕方を理解しやすい組み合わせです。`);
+        }
+      } else if (type === "enemy") {
+        const userMotivation = result.userMotivation || {};
+        const charMotivation = character.motivation_classification || {};
+        const labels = {values:"大切にする価値観",aspiration:"目指すこと",aversion:"避けたいこと"};
+        const diffs = Object.keys(labels).filter(key => userMotivation[key] && charMotivation[key] && userMotivation[key] !== charMotivation[key]);
+        if (diffs.length) paragraphs.push(`あなたと${name}では、${diffs.slice(0,2).map(key => `${labels[key]}の捉え方`).join("や")}に違いがあります。何を優先するかが異なるため、同じ状況でも選ぶ判断や行動が分かれやすい関係です。`);
+        else paragraphs.push(`あなたと${name}は、物事を判断するときの優先順位に違いが生まれやすい組み合わせです。`);
+      } else if (type === "soulmate") {
+        const userMotivation = result.userMotivation || {};
+        const charMotivation = character.motivation_classification || {};
+        const valueDescriptions = {
+          "愛する人・家族":"大切な人とのつながりを守り、身近な人を思いやること",
+          "正義・信念":"自分が正しいと信じることを大切にし、その信念に誠実であること",
+          "知識・真実":"物事を深く知り、真実や納得できる答えを求めること",
+          "自由・自立":"自分の意思で選び、自分らしい生き方を大切にすること",
+          "力・影響力":"自分の力を高め、周囲や社会に変化をもたらすこと",
+          "仲間・共同体":"仲間とのつながりを大切にし、支え合える居場所を築くこと",
+          "不正・不公正":"不公平な扱いや理不尽な状況を受け入れず、公平さを守ること",
+          "喪失・危害":"大切な人や存在を失うことを避け、傷つけないようにすること",
+          "束縛・支配":"他者に支配されず、自分と相手の意思や自由を尊重すること",
+          "混乱・無秩序":"無用な混乱を避け、安心できる秩序や安定を保つこと",
+          "無力・敗北":"無力なままでいることを避け、困難を乗り越える力を身につけること",
+          "裏切り・不信":"裏切りを避け、誠実さと信頼に基づく関係を築くこと",
+          "力・変革":"現状を変える力を持ち、自分や周囲の可能性を広げること",
+          "大切な人を守る":"大切な人を危険から守り、安心して過ごせるようにすること",
+          "居場所・承認":"自分を受け入れてくれる居場所を見つけ、存在を認め合うこと",
+          "正義・平和":"争いや不公正を減らし、誰もが安心して暮らせる状態を目指すこと",
+          "自由・自分の道":"周囲の期待に縛られず、自分で選んだ道を歩むこと"
+        };
+        const sharedValues = ["values", "aspiration", "aversion"]
+          .map(key => {
+            const userValue = String(userMotivation[key] || "").trim();
+            const characterValue = String(charMotivation[key] || "").trim();
+            return userValue && userValue === characterValue ? userValue : "";
+          })
+          .filter((value, index, list) => value && list.indexOf(value) === index)
+          .filter(value => valueDescriptions[value])
+          .slice(0, 2);
+        if (sharedValues.length) {
+          const first = valueDescriptions[sharedValues[0]];
+          let sharedText = `あなたと${name}は、${first}`;
+          if (sharedValues.length === 2) sharedText += `と${valueDescriptions[sharedValues[1]]}`;
+          sharedText += `を大切にしているため、価値観の相性の良さがあります。`;
+          paragraphs.push(sharedText);
+        } else {
+          paragraphs.push(`あなたと${name}は、大切にしているものを知り、互いの考え方を尊重することで、少しずつ理解を深めていける組み合わせです。`);
+        }
+      } else {
+        const userMotivation = result.userMotivation || {};
+        const charMotivation = character.motivation_classification || {};
+        const labels = {values:"大切にする価値観",aspiration:"目指すこと",aversion:"避けたいこと"};
+        const shared = Object.keys(labels).filter(key => userMotivation[key] && charMotivation[key] && userMotivation[key] === charMotivation[key]);
+        if (shared.length) paragraphs.push(`あなたと${name}は、${shared.slice(0,2).map(key => labels[key]).join("や")}に共通する感覚を持っています。大切にしたいものが重なるため、相手の選択や気持ちを理解しやすい関係です。`);
+        else paragraphs.push(`あなたと${name}は、相手の考え方や大切にしているものを知ることで、少しずつ理解を深めていける組み合わせです。`);
+      }
+
+      // Paragraph 3: use the character-specific BEST BUDDY closing stored in character data.
+      const closings = {
+        enemy: "簡単には譲れないものがあるからこそ、互いの存在が強い刺激になります。競い合う中で、自分の信念を改めて確かめるライバルになりそうです。",
+        soulmate: "無理に相手を変えようとせず、それぞれの考えや歩幅を尊重することが大切です。時間をかけて安心と信頼を育てていけるパートナーになれそうです。"
+      };
+      const closing = type === "buddy"
+        ? clean(spec.bestBuddyClosing) || "互いの違いを認めながら、いざというときには自然に力を貸し合える相棒になれそうです。"
+        : type === "soulmate"
+          ? clean(spec.soulmateClosing) || "互いの気持ちや価値観を尊重しながら、少しずつ安心と信頼を育てていけるパートナーになれそうです。"
+          : closings[type] || "互いを尊重しながら、少しずつ信頼を深めていける関係になりそうです。";
+      paragraphs.push(closing);
+      return paragraphs;
+    }
+
     function renderPersonalizedReport(result) {
       const container = document.getElementById("personality-report-content");
       if (!container || !result || !result.userProfile || !result.topMatches.length) return;

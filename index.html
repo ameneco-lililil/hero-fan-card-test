@@ -533,6 +533,63 @@
     <p class="personality-note">
       正解・不正解はありません。直感で回答してください。
     </p>
+
+    <!-- 相性診断のプロフィール設定（任意） -->
+    <div class="personality-match-preferences">
+      <h3>相性診断の設定</h3>
+      <label for="personality-user-gender">あなたの性別（任意）</label>
+      <select id="personality-user-gender">
+        <option value="unspecified">回答しない</option>
+        <option value="male">男性</option>
+        <option value="female">女性</option>
+        <option value="other">その他</option>
+      </select>
+
+      <label for="personality-user-age">あなたの年代（任意）</label>
+      <select id="personality-user-age">
+        <option value="unknown">回答しない</option>
+        <option value="0-10">0〜10歳</option>
+        <option value="10-20">10〜20歳</option>
+        <option value="20-30">20〜30歳</option>
+        <option value="30-40">30〜40歳</option>
+        <option value="40-50">40〜50歳</option>
+        <option value="50-60">50〜60歳</option>
+        <option value="60-70">60〜70歳</option>
+        <option value="70-80">70〜80歳</option>
+        <option value="80-90">80〜90歳</option>
+        <option value="90-100">90〜100歳</option>
+        <option value="100+">100歳以上</option>
+      </select>
+
+      <label for="personality-user-occupation">あなたの職業（任意）</label>
+      <select id="personality-user-occupation">
+        <option value="unknown">回答しない</option>
+        <option value="学生">学生</option>
+        <option value="会社員">会社員</option>
+        <option value="経営者・管理職">経営者・管理職</option>
+        <option value="公務員">公務員</option>
+        <option value="医療・福祉">医療・福祉</option>
+        <option value="教育・研究">教育・研究</option>
+        <option value="IT・エンジニア">IT・エンジニア</option>
+        <option value="クリエイティブ・芸術">クリエイティブ・芸術</option>
+        <option value="営業・販売">営業・販売</option>
+        <option value="接客・サービス">接客・サービス</option>
+        <option value="製造・建設">製造・建設</option>
+        <option value="運輸・物流">運輸・物流</option>
+        <option value="軍事・警察">軍事・警察</option>
+        <option value="自営業・専門職">自営業・専門職</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <label for="personality-partner-preference">恋愛対象</label>
+      <select id="personality-partner-preference">
+        <option value="any">性別を問わない</option>
+        <option value="male">男性キャラクター</option>
+        <option value="female">女性キャラクター</option>
+        <option value="other">その他・性別不明を含む</option>
+      </select>
+    </div>
+
     <button type="button" id="personality-start-button"
       class="personality-primary-button">
       START
@@ -640,6 +697,7 @@
     </div>
 
 
+
     <section id="personality-assemble-team" class="personality-assemble-team personality-result-full" aria-live="polite">
       <div class="personality-assemble-heading">
         <h3 class="personality-axis-heading">
@@ -649,6 +707,17 @@
         <p class="personality-assemble-lead">あなたの性格や価値観をもとに、力を補い合えるメンバーを選出しました。</p>
       </div>
       <div id="personality-assemble-team-list" class="personality-assemble-team-list"></div>
+    </section>
+
+    <section class="personality-compatibility-section personality-result-full" aria-live="polite">
+      <div class="personality-compatibility-header">
+        <h3 class="personality-axis-heading">
+          YOUR CHARACTER COMPATIBILITY
+          <span class="heading-ruby">他のマーベルキャラクターとの相性</span>
+        </h3>
+        <p class="personality-assemble-lead">あなた自身の性格や価値観をもとに、マーベルキャラクターとの相性を診断しました。</p>
+      </div>
+      <div id="personality-compatibility-results" class="personality-compatibility-grid"></div>
     </section>
 
     <p class="personality-disclaimer">
