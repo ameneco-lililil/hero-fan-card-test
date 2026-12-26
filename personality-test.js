@@ -357,10 +357,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function isRomanticallyCompatible(character, userGender) {
-      const preference = character.romanticPreference || "unknown";
+      const rawPreference = String(character.romanticPreference || "unknown").trim();
+      const preference = ({
+        "男性": "male",
+        "女性": "female",
+        "男性・女性": "both",
+        "男女": "both",
+        "不明": "unknown",
+        "該当なし": "unknown",
+        "unknown": "unknown",
+        "all": "all",
+        "both": "both",
+        "male": "male",
+        "female": "female"
+      })[rawPreference] || "unknown";
       if (!userGender || userGender === "unspecified") return true;
-      if (preference === "unknown") return true; // 不明は異性愛などと決めつけず候補に残す
-      if (preference === "all" || preference === "both") return true;
+      if (preference === "unknown" || preference === "all" || preference === "both") return true;
       if (userGender === "other") return false;
       return preference === userGender;
     }
@@ -384,7 +396,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function renderCompatibilityResults(profile, allCharacters, preferences, topCharacter, diagnosisResult) {
       if (!compatibilityContainer || !Array.isArray(allCharacters)) return;
-      const preference = preferences.partnerPreference || "any";
+      const preference = preferences.partnerPreference === "other" ? "any" : (preferences.partnerPreference || "any");
       const userOccupation = preferences.userOccupation || "unknown";
       const candidates = allCharacters.filter(c => c && c.scores && c.id);
       if (!candidates.length) return;
@@ -452,7 +464,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const soulmateGenderPool = scored.filter(item => {
         const c = item.character;
         const gender = c.gender || "unknown";
-        const genderMatches = preference === "any" || (preference === "other" ? gender === "other" || gender === "unknown" : gender === preference);
+        const genderMatches = preference === "any" || gender === preference;
         return genderMatches && isRomanticallyCompatible(c, preferences.userGender);
       });
 
@@ -472,12 +484,21 @@ document.addEventListener("DOMContentLoaded", function () {
       // その後で性格8軸スコア順に上位候補を絞る。先に22名へ切ると、
       // 条件を満たすキャラが23位以下にいる場合に誤って「候補なし」になるため。
       const match1CharacterId = topCharacter && (topCharacter.id || topCharacter.characterId);
-      const soulmateValueQualifiedPool = soulmateGenderPool.filter(item => {
+      const soulmateGenderEligiblePool = soulmateGenderPool.filter(item => {
         const candidateId = item.character && (item.character.id || item.character.characterId);
         // MATCH No.1と同じキャラクターは運命のパートナー候補から除外する。
-        if (match1CharacterId != null && candidateId != null && String(candidateId) === String(match1CharacterId)) return false;
-        return soulmateValueMatches(item).length >= 2;
+        return !(match1CharacterId != null && candidateId != null && String(candidateId) === String(match1CharacterId));
       });
+      let soulmateValueQualifiedPool = soulmateGenderEligiblePool.filter(item => soulmateValueMatches(item).length >= 2);
+      // 「その他・性別不明を含む」は該当キャラクターが少ないため、
+      // 2項目一致が存在しない場合に限り1項目一致、さらに該当者がいなければ
+      // 性別条件内の全候補へ段階的に広げ、診断結果が空欄になるのを防ぐ。
+      if (!soulmateValueQualifiedPool.length) {
+        soulmateValueQualifiedPool = soulmateGenderEligiblePool.filter(item => soulmateValueMatches(item).length >= 1);
+      }
+      if (!soulmateValueQualifiedPool.length) {
+        soulmateValueQualifiedPool = soulmateGenderEligiblePool;
+      }
       const soulmatePersonalitySorted = [...soulmateValueQualifiedPool].sort((a, b) => b.love - a.love);
       const soulmateTopScore = soulmatePersonalitySorted.length ? soulmatePersonalitySorted[0].love : 0;
       const soulmateEligiblePool = soulmatePersonalitySorted
@@ -501,8 +522,13 @@ document.addEventListener("DOMContentLoaded", function () {
       ].forEach(item => {
         const card = document.createElement("article");
         card.className = "personality-compatibility-card compatibility-" + item.key;
+        const heading = document.createElement("div");
+        heading.className = "personality-compatibility-card-heading";
         const eyebrow = document.createElement("p"); eyebrow.className = "personality-compatibility-kicker"; eyebrow.textContent = item.title;
         const subtitle = document.createElement("h3"); subtitle.className = "personality-compatibility-subtitle"; subtitle.textContent = item.subtitle;
+        heading.append(eyebrow, subtitle);
+        const content = document.createElement("div");
+        content.className = "personality-compatibility-card-content";
         if (!item.result) {
           const message = document.createElement("p"); message.className = "personality-compatibility-reason";
           message.textContent = item.key === "work"
@@ -510,7 +536,8 @@ document.addEventListener("DOMContentLoaded", function () {
             : item.key === "soulmate"
               ? "選択した恋愛対象の条件に合うキャラクターが見つかりませんでした。"
               : "条件に合うキャラクターが見つかりませんでした。";
-          card.append(eyebrow, subtitle, message); compatibilityContainer.appendChild(card); return;
+          content.appendChild(message);
+          card.append(heading, content); compatibilityContainer.appendChild(card); return;
         }
         const name = document.createElement("h4"); name.className = "personality-compatibility-name"; name.textContent = item.result.character.name;
         const intro = document.createElement("p");
@@ -529,9 +556,10 @@ document.addEventListener("DOMContentLoaded", function () {
           p.textContent = paragraph;
           reason.appendChild(p);
         });
-        card.append(eyebrow, subtitle, name, intro, rate);
-        if (elementSection) card.appendChild(elementSection);
-        card.appendChild(reason);
+        content.append(name, intro, rate);
+        if (elementSection) content.appendChild(elementSection);
+        content.appendChild(reason);
+        card.append(heading, content);
         compatibilityContainer.appendChild(card);
       });
     }
@@ -551,7 +579,7 @@ document.addEventListener("DOMContentLoaded", function () {
       name.textContent = leadCharacter ? leadCharacter.name : "あなたの診断結果";
 
       const genderLabels = {male:"男性", female:"女性", other:"その他"};
-      const preferenceLabels = {any:"性別を問わない", male:"男性キャラクター", female:"女性キャラクター", other:"その他・性別不明を含む"};
+      const preferenceLabels = {any:"性別を問わない", male:"男性キャラクター", female:"女性キャラクター"};
       const ageLabels = {"0-10":"10歳未満", "10-20":"10代", "20-30":"20代", "30-40":"30代", "40-50":"40代", "50-60":"50代", "60-70":"60代", "70-80":"70代", "80-90":"80代", "90-100":"90代", "100+":"100歳以上"};
       // 選択したユーザー自身の条件であることが明確になるよう、
       // キャラクター情報とは分けてプロフィールタグとして表示する。
@@ -761,12 +789,62 @@ document.addEventListener("DOMContentLoaded", function () {
           paragraphs.push(`今回の診断では、あなたと${name}の性格傾向に複数の共通点が見られました。互いの考え方や行動の仕方を理解しやすい組み合わせです。`);
         }
       } else if (type === "enemy") {
+        // 価値観の「項目名」だけを並べるのではなく、
+        // ユーザーとキャラクターそれぞれの具体的な分類内容を文章に反映する。
         const userMotivation = result.userMotivation || {};
         const charMotivation = character.motivation_classification || {};
-        const labels = {values:"大切にする価値観",aspiration:"目指すこと",aversion:"避けたいこと"};
-        const diffs = Object.keys(labels).filter(key => userMotivation[key] && charMotivation[key] && userMotivation[key] !== charMotivation[key]);
-        if (diffs.length) paragraphs.push(`あなたと${name}では、${diffs.slice(0,2).map(key => `${labels[key]}の捉え方`).join("や")}に違いがあります。何を優先するかが異なるため、同じ状況でも選ぶ判断や行動が分かれやすい関係です。`);
-        else paragraphs.push(`あなたと${name}は、物事を判断するときの優先順位に違いが生まれやすい組み合わせです。`);
+        const valueDescriptions = {
+          values: {
+            "愛する人・家族":"家族や大切な人との絆を守ること",
+            "仲間・共同体":"仲間と支え合い、居場所や共同体を築くこと",
+            "自由・自立":"誰かに支配されず、自分の意思で選ぶこと",
+            "正義・信念":"正しいと信じることを貫き、公正さを守ること",
+            "知識・真実":"知識や真実を追求し、新しい可能性を切り開くこと",
+            "力・影響力":"大きな力や影響力を手にし、世界を動かすこと",
+            "居場所・承認":"自分を受け入れてくれる居場所や、他者からの理解を得ること",
+            "正義・平和":"争いや不公正を減らし、誰もが安心できる世界を築くこと",
+            "力・変革":"現状を変える力を持ち、自分や周囲の可能性を広げること"
+          },
+          aspiration: {
+            "大切な人を守る":"大切な人や弱い立場の人を守り抜くこと",
+            "自由・自分の道":"束縛から解放され、自分らしい人生を選ぶこと",
+            "正義・平和":"不正を正し、誰もが安心できる世界を実現すること",
+            "知識・真実":"真実を明らかにし、知識や技術で未来を切り開くこと",
+            "力・変革":"力や影響力を得て、社会や世界を大きく変えること",
+            "居場所・承認":"理解され、認められ、自分の居場所を得ること",
+            "自由・自立":"自分の意思で選び、自立した生き方を貫くこと",
+            "力・影響力":"強大な力や影響力を手に入れ、自分の望む秩序を築くこと"
+          },
+          aversion: {
+            "喪失・危害":"大切な人を失うことや、無関係な人が傷つくこと",
+            "束縛・支配":"自由を奪われ、他者に支配されること",
+            "裏切り・不信":"信頼を裏切られ、仲間や大切な人に見捨てられること",
+            "不正・不公正":"差別や搾取、不正がまかり通ること",
+            "無力・敗北":"何もできず、守りたいものを守れないこと",
+            "混乱・無秩序":"制御不能な混乱や、無責任な行動が広がること",
+            "孤立・拒絶":"誰にも理解されず、居場所やつながりを失うこと",
+            "弱さ・無力":"自分の弱さを突きつけられ、状況を変えられないこと"
+          }
+        };
+        const fieldLabels = {values:"大切にする価値観", aspiration:"目指すこと", aversion:"避けたいこと"};
+        const differentFields = ["values", "aspiration", "aversion"].filter(field => {
+          const userValue = String(userMotivation[field] || "").trim();
+          const characterValue = String(charMotivation[field] || "").trim();
+          return userValue && characterValue && userValue !== characterValue;
+        }).slice(0, 2);
+
+        if (differentFields.length) {
+          const contrastSentences = differentFields.map(field => {
+            const userValue = String(userMotivation[field]).trim();
+            const characterValue = String(charMotivation[field]).trim();
+            const userDescription = valueDescriptions[field][userValue] || userValue;
+            const characterDescription = valueDescriptions[field][characterValue] || characterValue;
+            return `あなたは「${userDescription}」を重視する一方、${name}は「${characterDescription}」を重視します`;
+          });
+          paragraphs.push(`${contrastSentences.join("。また、")}。そのため、同じ出来事に直面しても、何を守り、どの道を選ぶかで意見が分かれやすい関係です。`);
+        } else {
+          paragraphs.push(`あなたと${name}では、物事を判断するときに重視する点に違いが見られます。何を守り、どのような未来を選ぶかという視点の違いが、対立につながることがありそうです。`);
+        }
       } else if (type === "soulmate") {
         const userMotivation = result.userMotivation || {};
         const charMotivation = character.motivation_classification || {};

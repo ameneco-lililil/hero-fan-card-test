@@ -4987,3 +4987,381 @@ body::before {
     padding-right: 10px !important;
   }
 }
+
+
+/* MOBILE FIX v93: keep HERO / VILLAIN TYPE visible above HERO / VILLAIN BALANCE. */
+@media (max-width: 600px) {
+  #personality-result-screen .personality-type-balance-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #personality-result-screen .personality-type-balance-row > .personality-type-section {
+    display: flex !important;
+    flex: none !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    visibility: visible !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 220px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    order: 0 !important;
+  }
+
+  #personality-result-screen .personality-type-section > .personality-axis-heading {
+    display: block !important;
+    flex: none !important;
+    visibility: visible !important;
+    width: calc(100% + 4px) !important;
+  }
+
+  #personality-result-screen #personality-hero-type {
+    display: flex !important;
+    flex: none !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    visibility: visible !important;
+    width: 100% !important;
+    min-height: 150px !important;
+    height: auto !important;
+    padding: 18px 12px !important;
+    overflow: visible !important;
+    color: #263445 !important;
+  }
+
+  #personality-result-screen #personality-hero-type > * {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #personality-result-screen .personality-type-balance-row > .personality-alignment {
+    order: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+
+
+
+/* MOBILE RESULT WIDTH + ASSEMBLE TEAM HEADER MATCH */
+@media (max-width: 850px) {
+  /* The previous 4vw page gutter was still constraining the whole result frame.
+     Reduce the parent gutter only while the result screen is active. */
+  #personality-test.personality-test:has(#personality-result-screen:not([hidden])) {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  #personality-test:has(#personality-result-screen:not([hidden])) .personality-controls {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #personality-test:has(#personality-result-screen:not([hidden])) #personality-result-screen {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Match the black title band, typography and spacing of
+     YOUR CHARACTER COMPATIBILITY (reference screenshot 5). */
+  #personality-result-screen .personality-assemble-heading {
+    display: block !important;
+    box-sizing: border-box !important;
+    padding: 24px 15px 20px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #171717 !important;
+    border-radius: 0 !important;
+    background: #050505 !important;
+    color: #fff !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .personality-axis-heading {
+    margin: 0 0 10px !important;
+    color: #fff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 1px !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .heading-ruby {
+    display: block !important;
+    margin-top: 8px !important;
+    color: rgba(255,255,255,.82) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .personality-assemble-lead {
+    margin: 0 auto !important;
+    max-width: 680px !important;
+    color: #bfc3c9 !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+  }
+}
+
+
+
+/* =====================================================
+   MOBILE RESULT SCREEN REFINEMENTS — v95
+   Explicit final overrides for the requested mobile details.
+===================================================== */
+@media (max-width: 850px) {
+  /* Result logo size */
+  #personality-result-screen .personality-result-title-image {
+    max-width: 380px !important;
+  }
+
+  /* TOP 3 cards container */
+  #personality-result-screen .personality-result-matches .personality-result-list {
+    padding: 22px 15px !important;
+  }
+
+  /* Remove horizontal inset from long-form analysis text */
+  #personality-result-screen .personality-report-content,
+  #personality-result-screen .personality-type-content,
+  #personality-result-screen .personality-alignment-content,
+  #personality-result-screen .personality-details-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Round the upper corners of HERO / VILLAIN TYPE heading,
+     matching the other black title bands. */
+  #personality-result-screen .personality-type-section > .personality-axis-heading {
+    border-radius: 9px 9px 0 0 !important;
+  }
+
+  /* Make the diagonal black separator follow the actual diagonal
+     edge of the yellow header. The previous -5.3deg was too shallow. */
+  #personality-test.personality-test::after {
+    top: 165px !important;
+    transform: rotate(-10.6deg) !important;
+    transform-origin: left center !important;
+  }
+
+  /* YOUR ASSEMBLE TEAM: same complete black header treatment as
+     YOUR CHARACTER COMPATIBILITY, including title, subtitle and lead. */
+  #personality-result-screen .personality-assemble-heading {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px 20px 20px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #171717 !important;
+    border-radius: 0 !important;
+    background: #050505 !important;
+    color: #fff !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .personality-axis-heading {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 1px !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .heading-ruby {
+    display: block !important;
+    margin-top: 8px !important;
+    color: rgba(255,255,255,.82) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #personality-result-screen .personality-assemble-heading .personality-assemble-lead {
+    display: block !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    color: #bfc3c9 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+  }
+}
+
+
+/* COMPATIBILITY RESULT CARD HEADERS — full-width colored title bands on all devices */
+#personality-result-screen .personality-compatibility-card {
+  --compatibility-header-color: #3c6798;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-top: 1px solid #d8e0e9 !important;
+  border-radius: 12px !important;
+}
+
+#personality-result-screen .personality-compatibility-card.compatibility-work {
+  --compatibility-header-color: #668a72;
+}
+#personality-result-screen .personality-compatibility-card.compatibility-buddy {
+  --compatibility-header-color: #3c6798;
+}
+#personality-result-screen .personality-compatibility-card.compatibility-enemy {
+  --compatibility-header-color: #b94b4b;
+}
+#personality-result-screen .personality-compatibility-card.compatibility-soulmate {
+  --compatibility-header-color: #e18dc3;
+}
+
+#personality-result-screen .personality-compatibility-card-heading {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 10px 12px 11px !important;
+  background: var(--compatibility-header-color) !important;
+  border-radius: 11px 11px 0 0 !important;
+  text-align: left !important;
+}
+
+#personality-result-screen .personality-compatibility-card-heading .personality-compatibility-kicker {
+  display: block !important;
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .08em !important;
+}
+
+#personality-result-screen .personality-compatibility-card-heading .personality-compatibility-subtitle {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+}
+
+#personality-result-screen .personality-compatibility-card-content {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 14px 12px 16px !important;
+  text-align: left !important;
+}
+
+
+/* ROOT-CAUSE FIX v97:
+   The assemble heading itself was styled, but the parent section retained
+   10px/22px horizontal padding from older mobile rules. That inset the
+   black header, unlike the compatibility section whose parent has padding:0. */
+@media (max-width: 850px) {
+  #personality-result-screen #personality-assemble-team.personality-assemble-team {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    border: 3px solid #171717 !important;
+    border-bottom-width: 8px !important;
+    border-radius: 17px !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+  }
+
+  #personality-result-screen #personality-assemble-team .personality-assemble-heading {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 28px 15px 24px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #171717 !important;
+    border-radius: 0 !important;
+    background: #050505 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen #personality-assemble-team .personality-assemble-heading > .personality-axis-heading {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 1px !important;
+    text-align: center !important;
+  }
+
+  #personality-result-screen #personality-assemble-team .personality-assemble-heading .heading-ruby {
+    display: block !important;
+    margin-top: 8px !important;
+    color: #d2d2d2 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #personality-result-screen #personality-assemble-team .personality-assemble-heading .personality-assemble-lead,
+  #personality-result-screen #personality-assemble-team > .personality-assemble-heading > p {
+    display: block !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    color: #d2d2d2 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+  }
+}
+
+
+/* MOBILE v98: requested inner spacing for the compatibility result frame. */
+@media (max-width: 600px) {
+  #personality-result-screen .personality-compatibility-grid {
+    padding: 14px !important;
+  }
+}

@@ -1,7 +1,7 @@
 {
   "version": "1.3",
   "title": "HERO PERSONALITY TEST - Characters with Main Works",
-  "character_count": 250,
+  "character_count": 255,
   "faction_counts": {
     "hero": 154,
     "villain": 64
@@ -1027,7 +1027,7 @@
         "ロキ"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
-      "gender": "other",
+      "gender": "male",
       "romanticPreference": "both",
       "ageRange": "100+",
       "occupation": "経営者・管理職",
@@ -1896,7 +1896,9 @@
         "アイアンマン3",
         "スパイダーマン：ホームカミング",
         "アベンジャーズ／エンドゲーム",
-        "スパイダーマン：ファー・フロム・ホーム"
+        "スパイダーマン：ファー・フロム・ホーム",
+        "デッドプール＆ウルヴァリン",
+        "スパイダーマン：ノー・ウェイ・ホーム"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -2351,7 +2353,8 @@
         "ガーディアンズ・オブ・ギャラクシー：リミックス",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3"
+        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3",
+        "ソー：ラブ＆サンダー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -2391,7 +2394,8 @@
         "ガーディアンズ・オブ・ギャラクシー：リミックス",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3"
+        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3",
+        "ソー：ラブ＆サンダー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -2431,7 +2435,8 @@
         "ガーディアンズ・オブ・ギャラクシー：リミックス",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3"
+        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3",
+        "ソー：ラブ＆サンダー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -2511,7 +2516,8 @@
         "ガーディアンズ・オブ・ギャラクシー：リミックス",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3"
+        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3",
+        "ソー：ラブ＆サンダー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "female",
@@ -3155,7 +3161,8 @@
       "matchingBias": -0.0572,
       "main_works": [
         "ドクター・ストレンジ",
-        "ドクター・ストレンジ／マルチバース・オブ・マッドネス"
+        "ドクター・ストレンジ／マルチバース・オブ・マッドネス",
+        "アベンジャーズ／エンドゲーム"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "female",
@@ -6058,7 +6065,7 @@
     },
     {
       "id": "162",
-      "name": "スパイダーマン（PS4世界）",
+      "name": "スパイダーマン（アース1048）",
       "category": "スパイダーバース映画",
       "description": "熟練した経験と責任感を持ち、異なる世界の仲間とも協力する。",
       "scores": {
@@ -6074,7 +6081,9 @@
       "faction": "hero",
       "matchingBias": 4.2618,
       "main_works": [
-        "スパイダーマン：アクロス・ザ・スパイダーバース（カメオ）"
+        "Marvel's Spider-Man",
+        "Marvel's Spider-Man: Miles Morales",
+        "Marvel's Spider-Man 2"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -7324,7 +7333,8 @@
         "ブラックパンサー",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "ブラックパンサー／ワカンダ・フォーエバー"
+        "ブラックパンサー／ワカンダ・フォーエバー",
+        "シビル・ウォー／キャプテン・アメリカ"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "gender": "male",
@@ -8330,7 +8340,7 @@
       "id": "224",
       "name": "グウェン・ステイシー（アース120703）",
       "category": "旧20世紀FOX映画・アメイジング・スパイダーマン",
-      "description": "アース120703のグウェン。科学への関心と自立心を持つ高校生で、父ジョージ・ステイシーは警察官。ピーター・パーカーと恋人になる。 知性と勇気をもって危機に向き合う一方、ピーターとの未来を望む普通の若者としての願いも持つ。",
+      "description": "聡明で自立心が強く、科学への情熱と行動力を備える。危機にも冷静に向き合い、大切な人を支える勇気を持つ。",
       "scores": {
         "行動力": 82,
         "協調性": 82,
@@ -8344,7 +8354,8 @@
       "faction": "hero",
       "matchingBias": 0,
       "main_works": [
-        "アメイジング・スパイダーマン"
+        "アメイジング・スパイダーマン",
+        "アメイジング・スパイダーマン2"
       ],
       "main_works_note": "主な登場作品。",
       "gender": "female",
@@ -8563,7 +8574,7 @@
         "ドクター・ストレンジ"
       ],
       "main_works_note": "主な登場作品。",
-      "gender": "unknown",
+      "gender": "male",
       "romanticPreference": "unknown",
       "ageRange": "unknown",
       "occupation": "暗黒次元の支配者",
@@ -8635,7 +8646,7 @@
         "Marvel Comics：複数作品"
       ],
       "main_works_note": "主な登場作品。",
-      "gender": "unknown",
+      "gender": "male",
       "romanticPreference": "unknown",
       "ageRange": "unknown",
       "occupation": "悪魔的存在・契約者",
@@ -9211,7 +9222,7 @@
         "アベンジャーズ／エイジ・オブ・ウルトロン以降"
       ],
       "main_works_note": "主な登場作品。",
-      "gender": "unknown",
+      "gender": "female",
       "romanticPreference": "unknown",
       "ageRange": "unknown",
       "occupation": "AIアシスタント",
@@ -9247,7 +9258,7 @@
         "スパイダーマン：ファー・フロム・ホーム"
       ],
       "main_works_note": "主な登場作品。",
-      "gender": "unknown",
+      "gender": "female",
       "romanticPreference": "unknown",
       "ageRange": "unknown",
       "occupation": "AI・拡張現実システム",
@@ -9405,6 +9416,612 @@
       "occupationDisplayBasis": "主な登場作品における役割。",
       "occupationDisplayConfidence": "medium",
       "occupationDisplayNote": "役割を簡潔に表記。"
+    },
+    {
+      "id": "254",
+      "name": "デス／リオ・ヴィダル",
+      "category": "MCU",
+      "description": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+      "scores": {
+        "行動力": 82,
+        "協調性": 48,
+        "正義感": 50,
+        "知性": 88,
+        "社交性": 72,
+        "感情性": 65,
+        "創造性": 82,
+        "責任感": 72
+      },
+      "faction": "neutral",
+      "matchingBias": 0,
+      "main_works": [
+        "アガサ・オール・アロング"
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "自由・自立",
+      "aversion": "束縛・支配",
+      "aspiration": "自由・自立",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的に基づく主分類。公式作品紹介を参照し、人物像の解釈を含む。",
+        "rationale": "仲間への誠実さを大切にし、経験を積みながら自信と責任を身につける。",
+        "source_title": "公式作品・キャラクター紹介（個別の動機解釈は作中描写に基づく）",
+        "source_url": "https://www.marvel.com/characters/kraglin",
+        "confidence": "medium",
+        "review_required": false
+      },
+      "motivation_classification": {
+        "values": "自由・自立",
+        "values_mapping_confidence": "medium",
+        "aspiration": "自由・自立",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "束縛・支配",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "female",
+      "romanticPreference": "unknown",
+      "ageRange": "unknown",
+      "occupation": "その他・専門職",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "unknown",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "死そのものを体現する宇宙的存在／魔女",
+      "occupationCategory": "その他・専門職",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "作品内で確認できる行動・役割を基準に扱う。",
+        "conflictTriggers": [
+          "束縛・支配"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "作品内の明確な描写を優先。未確認の関係性は追加しない。",
+          "confidence": "medium",
+          "sources": [],
+          "scoring_use": false,
+          "note": "個別の相性エピソードは確定描写に基づいて後日精査可能。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "254",
+        "universeOrContinuity": "MCU / マルチバース",
+        "originAndContext": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "formativeExperiences": "作品内で描かれた登場・行動・選択をもとに人物像を整理。",
+        "characterDevelopment": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "coreMotivation": "自由・自立",
+        "centralConflict": "束縛・支配",
+        "aspiration": "自由・自立",
+        "importantRelationships": [],
+        "mainStoryWorks": [
+          "アガサ・オール・アロング"
+        ],
+        "narrativeSummary": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "evidenceLevel": "公式作品描写を基礎にした要約。詳細な解釈を含む。",
+        "researchConfidence": "medium",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [],
+        "researchNote": "別媒体・別ユニバースの設定を混在させず、MCU／指定作品の描写を基準に整理。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "bestBuddy": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "archEnemy": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "soulmate": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "backgroundReference": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
+    },
+    {
+      "id": "255",
+      "name": "カホーリ",
+      "category": "MCU",
+      "description": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+      "scores": {
+        "行動力": 88,
+        "協調性": 92,
+        "正義感": 95,
+        "知性": 78,
+        "社交性": 72,
+        "感情性": 88,
+        "創造性": 90,
+        "責任感": 92
+      },
+      "faction": "hero",
+      "matchingBias": 0,
+      "main_works": [
+        "ホワット・イフ...? シーズン2",
+        "ホワット・イフ...? シーズン3"
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "仲間・共同体",
+      "aversion": "喪失・危害",
+      "aspiration": "正義・平和",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的に基づく主分類。公式作品紹介を参照し、人物像の解釈を含む。",
+        "rationale": "仲間への誠実さを大切にし、経験を積みながら自信と責任を身につける。",
+        "source_title": "公式作品・キャラクター紹介（個別の動機解釈は作中描写に基づく）",
+        "source_url": "https://www.marvel.com/characters/kraglin",
+        "confidence": "medium",
+        "review_required": false
+      },
+      "motivation_classification": {
+        "values": "仲間・共同体",
+        "values_mapping_confidence": "medium",
+        "aspiration": "正義・平和",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "喪失・危害",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "female",
+      "romanticPreference": "unknown",
+      "ageRange": "unknown",
+      "occupation": "軍事・警察",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "unknown",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "モホーク族の戦士・指導者",
+      "occupationCategory": "軍事・警察",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "作品内で確認できる行動・役割を基準に扱う。",
+        "conflictTriggers": [
+          "喪失・危害"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "作品内の明確な描写を優先。未確認の関係性は追加しない。",
+          "confidence": "medium",
+          "sources": [],
+          "scoring_use": false,
+          "note": "個別の相性エピソードは確定描写に基づいて後日精査可能。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "255",
+        "universeOrContinuity": "MCU / マルチバース",
+        "originAndContext": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "formativeExperiences": "作品内で描かれた登場・行動・選択をもとに人物像を整理。",
+        "characterDevelopment": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "coreMotivation": "仲間・共同体",
+        "centralConflict": "喪失・危害",
+        "aspiration": "正義・平和",
+        "importantRelationships": [],
+        "mainStoryWorks": [
+          "ホワット・イフ...? シーズン2",
+          "ホワット・イフ...? シーズン3"
+        ],
+        "narrativeSummary": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "evidenceLevel": "公式作品描写を基礎にした要約。詳細な解釈を含む。",
+        "researchConfidence": "medium",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [],
+        "researchNote": "別媒体・別ユニバースの設定を混在させず、MCU／指定作品の描写を基準に整理。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "bestBuddy": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "archEnemy": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "soulmate": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "backgroundReference": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
+    },
+    {
+      "id": "256",
+      "name": "コーグ",
+      "category": "MCU",
+      "description": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+      "scores": {
+        "行動力": 72,
+        "協調性": 88,
+        "正義感": 78,
+        "知性": 58,
+        "社交性": 82,
+        "感情性": 88,
+        "創造性": 65,
+        "責任感": 82
+      },
+      "faction": "hero",
+      "matchingBias": 0,
+      "main_works": [
+        "マイティ・ソー バトルロイヤル",
+        "アベンジャーズ／エンドゲーム",
+        "ソー：ラブ＆サンダー",
+        "デッドプール＆ウルヴァリン"
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "仲間・共同体",
+      "aversion": "孤立・拒絶",
+      "aspiration": "大切な人を守る",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的に基づく主分類。公式作品紹介を参照し、人物像の解釈を含む。",
+        "rationale": "仲間への誠実さを大切にし、経験を積みながら自信と責任を身につける。",
+        "source_title": "公式作品・キャラクター紹介（個別の動機解釈は作中描写に基づく）",
+        "source_url": "https://www.marvel.com/characters/kraglin",
+        "confidence": "medium",
+        "review_required": false
+      },
+      "motivation_classification": {
+        "values": "仲間・共同体",
+        "values_mapping_confidence": "medium",
+        "aspiration": "大切な人を守る",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "孤立・拒絶",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "male",
+      "romanticPreference": "unknown",
+      "ageRange": "unknown",
+      "occupation": "戦士・軍事",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "unknown",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "クロナン人の戦士",
+      "occupationCategory": "戦士・軍事",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "作品内で確認できる行動・役割を基準に扱う。",
+        "conflictTriggers": [
+          "孤立・拒絶"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "作品内の明確な描写を優先。未確認の関係性は追加しない。",
+          "confidence": "medium",
+          "sources": [],
+          "scoring_use": false,
+          "note": "個別の相性エピソードは確定描写に基づいて後日精査可能。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "256",
+        "universeOrContinuity": "MCU / マルチバース",
+        "originAndContext": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "formativeExperiences": "作品内で描かれた登場・行動・選択をもとに人物像を整理。",
+        "characterDevelopment": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "coreMotivation": "仲間・共同体",
+        "centralConflict": "孤立・拒絶",
+        "aspiration": "大切な人を守る",
+        "importantRelationships": [],
+        "mainStoryWorks": [
+          "マイティ・ソー バトルロイヤル",
+          "アベンジャーズ／エンドゲーム",
+          "ソー：ラブ＆サンダー",
+          "デッドプール＆ウルヴァリン"
+        ],
+        "narrativeSummary": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "evidenceLevel": "公式作品描写を基礎にした要約。詳細な解釈を含む。",
+        "researchConfidence": "medium",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [],
+        "researchNote": "別媒体・別ユニバースの設定を混在させず、MCU／指定作品の描写を基準に整理。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "bestBuddy": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "archEnemy": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "soulmate": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "backgroundReference": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
+    },
+    {
+      "id": "257",
+      "name": "グランドマスター",
+      "category": "MCU",
+      "description": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+      "scores": {
+        "行動力": 55,
+        "協調性": 35,
+        "正義感": 25,
+        "知性": 78,
+        "社交性": 92,
+        "感情性": 45,
+        "創造性": 72,
+        "責任感": 38
+      },
+      "faction": "villain",
+      "matchingBias": 0,
+      "main_works": [
+        "マイティ・ソー バトルロイヤル",
+        "ガーディアンズ・オブ・ギャラクシー：リミックス（クレジット映像）",
+        "ホワット・イフ...? "
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "力・影響力",
+      "aversion": "退屈・停滞",
+      "aspiration": "力・変革",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的に基づく主分類。公式作品紹介を参照し、人物像の解釈を含む。",
+        "rationale": "仲間への誠実さを大切にし、経験を積みながら自信と責任を身につける。",
+        "source_title": "公式作品・キャラクター紹介（個別の動機解釈は作中描写に基づく）",
+        "source_url": "https://www.marvel.com/characters/kraglin",
+        "confidence": "medium",
+        "review_required": false
+      },
+      "motivation_classification": {
+        "values": "力・影響力",
+        "values_mapping_confidence": "medium",
+        "aspiration": "力・変革",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "退屈・停滞",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "male",
+      "romanticPreference": "unknown",
+      "ageRange": "unknown",
+      "occupation": "経営者・管理職",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "unknown",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "サカールの統治者・闘技大会の主催者",
+      "occupationCategory": "経営者・管理職",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "作品内で確認できる行動・役割を基準に扱う。",
+        "conflictTriggers": [
+          "退屈・停滞"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "作品内の明確な描写を優先。未確認の関係性は追加しない。",
+          "confidence": "medium",
+          "sources": [],
+          "scoring_use": false,
+          "note": "個別の相性エピソードは確定描写に基づいて後日精査可能。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "257",
+        "universeOrContinuity": "MCU / マルチバース",
+        "originAndContext": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "formativeExperiences": "作品内で描かれた登場・行動・選択をもとに人物像を整理。",
+        "characterDevelopment": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "coreMotivation": "力・影響力",
+        "centralConflict": "退屈・停滞",
+        "aspiration": "力・変革",
+        "importantRelationships": [],
+        "mainStoryWorks": [
+          "マイティ・ソー バトルロイヤル",
+          "ガーディアンズ・オブ・ギャラクシー：リミックス（クレジット映像）",
+          "ホワット・イフ...? "
+        ],
+        "narrativeSummary": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "evidenceLevel": "公式作品描写を基礎にした要約。詳細な解釈を含む。",
+        "researchConfidence": "medium",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [],
+        "researchNote": "別媒体・別ユニバースの設定を混在させず、MCU／指定作品の描写を基準に整理。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "bestBuddy": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "archEnemy": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "soulmate": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "backgroundReference": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
+    },
+    {
+      "id": "258",
+      "name": "コレクター／タニリーア・ティヴァン",
+      "category": "MCU",
+      "description": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+      "scores": {
+        "行動力": 42,
+        "協調性": 38,
+        "正義感": 55,
+        "知性": 95,
+        "社交性": 65,
+        "感情性": 42,
+        "創造性": 88,
+        "責任感": 48
+      },
+      "faction": "neutral",
+      "matchingBias": 0,
+      "main_works": [
+        "マイティ・ソー／ダーク・ワールド",
+        "ガーディアンズ・オブ・ギャラクシー",
+        "アベンジャーズ／インフィニティ・ウォー"
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "知識・真実",
+      "aversion": "喪失・危害",
+      "aspiration": "知識・真実",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的に基づく主分類。公式作品紹介を参照し、人物像の解釈を含む。",
+        "rationale": "仲間への誠実さを大切にし、経験を積みながら自信と責任を身につける。",
+        "source_title": "公式作品・キャラクター紹介（個別の動機解釈は作中描写に基づく）",
+        "source_url": "https://www.marvel.com/characters/kraglin",
+        "confidence": "medium",
+        "review_required": false
+      },
+      "motivation_classification": {
+        "values": "知識・真実",
+        "values_mapping_confidence": "medium",
+        "aspiration": "知識・真実",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "喪失・危害",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "male",
+      "romanticPreference": "unknown",
+      "ageRange": "unknown",
+      "occupation": "研究・専門職",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "unknown",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "宇宙の秘宝・生命体の収集家",
+      "occupationCategory": "研究・専門職",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "作品内で確認できる行動・役割を基準に扱う。",
+        "conflictTriggers": [
+          "喪失・危害"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "作品内の明確な描写を優先。未確認の関係性は追加しない。",
+          "confidence": "medium",
+          "sources": [],
+          "scoring_use": false,
+          "note": "個別の相性エピソードは確定描写に基づいて後日精査可能。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "258",
+        "universeOrContinuity": "MCU / マルチバース",
+        "originAndContext": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "formativeExperiences": "作品内で描かれた登場・行動・選択をもとに人物像を整理。",
+        "characterDevelopment": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "coreMotivation": "知識・真実",
+        "centralConflict": "喪失・危害",
+        "aspiration": "知識・真実",
+        "importantRelationships": [],
+        "mainStoryWorks": [
+          "マイティ・ソー／ダーク・ワールド",
+          "ガーディアンズ・オブ・ギャラクシー",
+          "アベンジャーズ／インフィニティ・ウォー"
+        ],
+        "narrativeSummary": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "evidenceLevel": "公式作品描写を基礎にした要約。詳細な解釈を含む。",
+        "researchConfidence": "medium",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [],
+        "researchNote": "別媒体・別ユニバースの設定を混在させず、MCU／指定作品の描写を基準に整理。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "bestBuddy": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "archEnemy": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "soulmate": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "backgroundReference": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
     }
   ],
   "matchingCalibration": {
