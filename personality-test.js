@@ -134,6 +134,8 @@ document.addEventListener("DOMContentLoaded", function () {
           String.fromCharCode(65 + index) + ". " + option.label;
   
         button.addEventListener("click", function () {
+          // Prevent mobile browsers from keeping the tapped option in a focused state.
+          button.blur();
           selectAnswer(index);
         });
   
@@ -734,14 +736,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const spec = character.compatibilityNarrativeSpec || {};
       const seed = spec.closingSeeds || {};
       const axisDescriptions = {
-        "行動力":"考えるだけで終わらせず、自ら行動に移そうとする力",
-        "協調性":"周囲と協力し、互いの違いを受け入れながら物事を進める姿勢",
-        "正義感":"自分なりの正しさを大切にし、それを守ろうとする気持ち",
-        "知性":"情報を整理し、物事の本質や解決策を見極めようとする力",
-        "社交性":"人との交流を通じて関係を築き、周囲とのつながりを広げる力",
-        "感情性":"自分や他者の感情を受け止め、気持ちに寄り添う感受性",
-        "創造性":"固定観念にとらわれず、新しい発想や表現を生み出す力",
-        "責任感":"自分の役割や選択に向き合い、結果を引き受ける姿勢"
+        "行動力":"考えるだけで終わらせず自ら行動に移そうとする力",
+        "協調性":"周囲と協力し互いの違いを受け入れながら物事を進める姿勢",
+        "正義感":"自分なりの正しさを大切にしそれを守ろうとする気持ち",
+        "知性":"情報を整理し物事の本質や解決策を見極めようとする力",
+        "社交性":"人との交流を通じて関係を築き周囲とのつながりを広げる力",
+        "感情性":"自分や他者の感情を受け止め気持ちに寄り添う感受性",
+        "創造性":"固定観念にとらわれず新しい発想や表現を生み出す力",
+        "責任感":"自分の役割や選択に向き合い結果を引き受ける姿勢"
       };
       const paragraphs = [];
 
@@ -789,28 +791,27 @@ document.addEventListener("DOMContentLoaded", function () {
           paragraphs.push(`今回の診断では、あなたと${name}の性格傾向に複数の共通点が見られました。互いの考え方や行動の仕方を理解しやすい組み合わせです。`);
         }
       } else if (type === "enemy") {
-        // 価値観の「項目名」だけを並べるのではなく、
-        // ユーザーとキャラクターそれぞれの具体的な分類内容を文章に反映する。
+        // 相反する価値観の違いは最大1項目だけ選び、指定の固定テンプレートに当てはめる。
         const userMotivation = result.userMotivation || {};
         const charMotivation = character.motivation_classification || {};
         const valueDescriptions = {
           values: {
-            "愛する人・家族":"家族や大切な人との絆を守ること",
-            "仲間・共同体":"仲間と支え合い、居場所や共同体を築くこと",
-            "自由・自立":"誰かに支配されず、自分の意思で選ぶこと",
-            "正義・信念":"正しいと信じることを貫き、公正さを守ること",
-            "知識・真実":"知識や真実を追求し、新しい可能性を切り開くこと",
-            "力・影響力":"大きな力や影響力を手にし、世界を動かすこと",
-            "居場所・承認":"自分を受け入れてくれる居場所や、他者からの理解を得ること",
-            "正義・平和":"争いや不公正を減らし、誰もが安心できる世界を築くこと",
-            "力・変革":"現状を変える力を持ち、自分や周囲の可能性を広げること"
+            "愛する人・家族":"家族や大切な人との絆",
+            "仲間・共同体":"仲間との支え合いや共同体",
+            "自由・自立":"自分の意思で選べる自由",
+            "正義・信念":"正しいと信じることや公正さ",
+            "知識・真実":"知識や真実の追求",
+            "力・影響力":"大きな力や影響力",
+            "居場所・承認":"自分を受け入れてくれる居場所や他者からの理解",
+            "正義・平和":"争いや不公正のない平和",
+            "力・変革":"現状を変え、新しい可能性を切り開く力"
           },
           aspiration: {
-            "大切な人を守る":"大切な人や弱い立場の人を守り抜くこと",
-            "自由・自分の道":"束縛から解放され、自分らしい人生を選ぶこと",
+            "大切な人を守る":"大切な人や弱い立場の人を守ること",
+            "自由・自分の道":"束縛されず自分らしい道を選ぶこと",
             "正義・平和":"不正を正し、誰もが安心できる世界を実現すること",
             "知識・真実":"真実を明らかにし、知識や技術で未来を切り開くこと",
-            "力・変革":"力や影響力を得て、社会や世界を大きく変えること",
+            "力・変革":"力や影響力を得て、社会や世界を変えること",
             "居場所・承認":"理解され、認められ、自分の居場所を得ること",
             "自由・自立":"自分の意思で選び、自立した生き方を貫くこと",
             "力・影響力":"強大な力や影響力を手に入れ、自分の望む秩序を築くこと"
@@ -826,46 +827,42 @@ document.addEventListener("DOMContentLoaded", function () {
             "弱さ・無力":"自分の弱さを突きつけられ、状況を変えられないこと"
           }
         };
-        const fieldLabels = {values:"大切にする価値観", aspiration:"目指すこと", aversion:"避けたいこと"};
-        const differentFields = ["values", "aspiration", "aversion"].filter(field => {
+        const differentField = ["values", "aspiration", "aversion"].find(field => {
           const userValue = String(userMotivation[field] || "").trim();
           const characterValue = String(charMotivation[field] || "").trim();
           return userValue && characterValue && userValue !== characterValue;
-        }).slice(0, 2);
+        });
 
-        if (differentFields.length) {
-          const contrastSentences = differentFields.map(field => {
-            const userValue = String(userMotivation[field]).trim();
-            const characterValue = String(charMotivation[field]).trim();
-            const userDescription = valueDescriptions[field][userValue] || userValue;
-            const characterDescription = valueDescriptions[field][characterValue] || characterValue;
-            return `あなたは「${userDescription}」を重視する一方、${name}は「${characterDescription}」を重視します`;
-          });
-          paragraphs.push(`${contrastSentences.join("。また、")}。そのため、同じ出来事に直面しても、何を守り、どの道を選ぶかで意見が分かれやすい関係です。`);
+        if (differentField) {
+          const userValue = String(userMotivation[differentField]).trim();
+          const characterValue = String(charMotivation[differentField]).trim();
+          const userDescription = valueDescriptions[differentField][userValue] || userValue;
+          const characterDescription = valueDescriptions[differentField][characterValue] || characterValue;
+          paragraphs.push(`あなたは${userDescription}を重視する一方、${name}は${characterDescription}を重視します。そのため、同じ出来事に直面しても、何を守り、どの道を選ぶかで意見が分かれやすい関係です。`);
         } else {
-          paragraphs.push(`あなたと${name}では、物事を判断するときに重視する点に違いが見られます。何を守り、どのような未来を選ぶかという視点の違いが、対立につながることがありそうです。`);
+          paragraphs.push(`あなたと${name}では、大切にする価値観に違いがあり、同じ出来事に直面しても、何を守り、どの道を選ぶかで意見が分かれやすい関係です。`);
         }
       } else if (type === "soulmate") {
         const userMotivation = result.userMotivation || {};
         const charMotivation = character.motivation_classification || {};
         const valueDescriptions = {
-          "愛する人・家族":"大切な人とのつながりを守り、身近な人を思いやること",
-          "正義・信念":"自分が正しいと信じることを大切にし、その信念に誠実であること",
-          "知識・真実":"物事を深く知り、真実や納得できる答えを求めること",
-          "自由・自立":"自分の意思で選び、自分らしい生き方を大切にすること",
-          "力・影響力":"自分の力を高め、周囲や社会に変化をもたらすこと",
-          "仲間・共同体":"仲間とのつながりを大切にし、支え合える居場所を築くこと",
-          "不正・不公正":"不公平な扱いや理不尽な状況を受け入れず、公平さを守ること",
-          "喪失・危害":"大切な人や存在を失うことを避け、傷つけないようにすること",
+          "愛する人・家族":"大切な人とのつながりを守り身近な人を思いやること",
+          "正義・信念":"自分が正しいと信じることを大切にしその信念に誠実であること",
+          "知識・真実":"物事を深く知り真実や納得できる答えを求めること",
+          "自由・自立":"自分の意思で選び自分らしい生き方を大切にすること",
+          "力・影響力":"自分の力を高め周囲や社会に変化をもたらすこと",
+          "仲間・共同体":"仲間とのつながりを大切にし支え合える居場所を築くこと",
+          "不正・不公正":"不公平な扱いや理不尽な状況を受け入れず公平さを守ること",
+          "喪失・危害":"大切な人や存在を失うことを避け傷つけないようにすること",
           "束縛・支配":"他者に支配されず、自分と相手の意思や自由を尊重すること",
-          "混乱・無秩序":"無用な混乱を避け、安心できる秩序や安定を保つこと",
-          "無力・敗北":"無力なままでいることを避け、困難を乗り越える力を身につけること",
-          "裏切り・不信":"裏切りを避け、誠実さと信頼に基づく関係を築くこと",
-          "力・変革":"現状を変える力を持ち、自分や周囲の可能性を広げること",
-          "大切な人を守る":"大切な人を危険から守り、安心して過ごせるようにすること",
-          "居場所・承認":"自分を受け入れてくれる居場所を見つけ、存在を認め合うこと",
-          "正義・平和":"争いや不公正を減らし、誰もが安心して暮らせる状態を目指すこと",
-          "自由・自分の道":"周囲の期待に縛られず、自分で選んだ道を歩むこと"
+          "混乱・無秩序":"無用な混乱を避け安心できる秩序や安定を保つこと",
+          "無力・敗北":"無力なままでいることを避け困難を乗り越える力を身につけること",
+          "裏切り・不信":"裏切りを避け誠実さと信頼に基づく関係を築くこと",
+          "力・変革":"現状を変える力を持ち自分や周囲の可能性を広げること",
+          "大切な人を守る":"大切な人を危険から守り安心して過ごせるようにすること",
+          "居場所・承認":"自分を受け入れてくれる居場所を見つけ存在を認め合うこと",
+          "正義・平和":"争いや不公正を減らし誰もが安心して暮らせる状態を目指すこと",
+          "自由・自分の道":"周囲の期待に縛られず自分で選んだ道を歩むこと"
         };
         const sharedValues = ["values", "aspiration", "aversion"]
           .map(key => {
@@ -963,7 +960,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "社交性": ["人との関わりを広げる力", "人との関わりに気を配りすぎて、一人で落ち着く時間が足りなくなること"],
         "感情性": ["感情の動きや人の気持ちを受け取る感度", "感情が大きく揺れたとき、冷静さを保つのが難しくなること"],
         "創造性": ["既存の方法にとらわれない発想力", "独自の方法を優先して、周囲との認識にずれが生まれること"],
-        "責任感": ["自分の役割や選択に向き合い、結果を引き受ける姿勢", "何でも自分で背負い込み、助けを求めるのが遅くなること"]
+        "責任感": ["自分の役割や選択に向き合い結果を引き受ける姿勢", "何でも自分で背負い込み、助けを求めるのが遅くなること"]
       };
       const axisNames = Object.keys(traits);
       const userScores = axisNames.map(axis => ({ axis, value: Number(profile[axis]) || 0 }));

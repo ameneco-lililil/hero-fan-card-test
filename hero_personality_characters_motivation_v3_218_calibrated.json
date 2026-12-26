@@ -3,7 +3,7 @@
   "title": "HERO PERSONALITY TEST - Character Motivation Dataset",
   "source_dataset": "hero_personality_characters_faction_calibrated_v2(3).json",
   "source_version": "1.3",
-  "character_count": 255,
+  "character_count": 256,
   "research_fields": {
     "values": "キャラクターが最も重視する価値観",
     "aversion": "キャラクターが最も避けたいもの・許せないもの",
@@ -48,7 +48,8 @@
         "スパイダーマン：ホームカミング",
         "アベンジャーズ／インフィニティ・ウォー",
         "アベンジャーズ／エンドゲーム",
-        "アベンジャーズ/ドゥームズデイ"
+        "アベンジャーズ/ドゥームズデイ",
+        "アイアンマン3"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "values": "知識・発明",
@@ -2902,8 +2903,7 @@
         "シビル・ウォー／キャプテン・アメリカ",
         "ブラックパンサー",
         "アベンジャーズ／インフィニティ・ウォー",
-        "アベンジャーズ／エンドゲーム",
-        "ブラックパンサー／ワカンダ・フォーエバー"
+        "アベンジャーズ／エンドゲーム"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "values": "正義・秩序",
@@ -8456,7 +8456,8 @@
         "ガーディアンズ・オブ・ギャラクシー",
         "ガーディアンズ・オブ・ギャラクシー：リミックス",
         "アベンジャーズ／インフィニティ・ウォー",
-        "アベンジャーズ／エンドゲーム"
+        "アベンジャーズ／エンドゲーム",
+        "ガーディアンズ・オブ・ギャラクシー：VOLUME 3"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "values": "自由・自分の意思",
@@ -11257,7 +11258,8 @@
         "アイアンマン2",
         "アベンジャーズ",
         "アイアンマン3",
-        "アベンジャーズ／エンドゲーム"
+        "アベンジャーズ／エンドゲーム",
+        "アベンジャーズ／インフィニティ・ウォー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "values": "家族・愛する人",
@@ -12370,7 +12372,7 @@
     },
     {
       "id": "087",
-      "name": "シュリ",
+      "name": "ブラック・パンサー／シュリ",
       "category": "MCU",
       "description": "天才的な発明家で好奇心旺盛。ユーモアと創造力で新しい道を切り開く。",
       "scores": {
@@ -12388,7 +12390,9 @@
       "main_works": [
         "ブラックパンサー／ワカンダ・フォーエバー",
         "アベンジャーズ／エンドゲーム",
-        "アベンジャーズ/ドゥームズデイ"
+        "アベンジャーズ/ドゥームズデイ",
+        "ブラックパンサー",
+        "アベンジャーズ／インフィニティ・ウォー"
       ],
       "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
       "values": "知識・発明",
@@ -30976,7 +30980,7 @@
       "id": "222",
       "name": "スパイダーマン／ピーター・パーカー（ピーター2）",
       "category": "旧20世紀FOX映画・スパイダーマン三部作",
-      "description": "サム・ライミ版世界のピーター。",
+      "description": "責任感と思いやりが強く人々を救うために立ち上がる。",
       "scores": {
         "行動力": 88,
         "協調性": 82,
@@ -31105,7 +31109,7 @@
       "id": "223",
       "name": "スパイダーマン／ピーター・パーカー（ピーター3）",
       "category": "旧20世紀FOX映画・アメイジング・スパイダーマン",
-      "description": "マーク・ウェブ版世界のピーター。",
+      "description": "繊細で情に厚く喪失を越えて人を救おうとする。",
       "scores": {
         "行動力": 94,
         "協調性": 68,
@@ -31230,7 +31234,7 @@
       "id": "224",
       "name": "グウェン・ステイシー（アース120703）",
       "category": "旧20世紀FOX映画・アメイジング・スパイダーマン",
-      "description": "聡明で自立心が強く、科学への情熱と行動力を備える。危機にも冷静に向き合い、大切な人を支える勇気を持つ。",
+      "description": "聡明で自立心が強く科学への情熱と勇気を持つ。",
       "scores": {
         "行動力": 82,
         "協調性": 82,
@@ -31354,7 +31358,7 @@
       "id": "225",
       "name": "グウェンプール／グウェンドリン・プール",
       "category": "Marvel作品・コミック等",
-      "description": "現実世界からマーベル世界へ来たというメタフィクション的な出自を持つ女性。",
+      "description": "奔放でユーモアにあふれ大胆な発想で道を切り開く。",
       "scores": {
         "行動力": 92,
         "協調性": 78,
@@ -31478,7 +31482,7 @@
       "id": "226",
       "name": "ウェポンXI／ウェイド・ウィルソン",
       "category": "旧20世紀FOX映画・X-MEN",
-      "description": "『ウルヴァリン：X-MEN ZERO』に登場するウェイド。",
+      "description": "冷徹で戦闘能力が高く目的のために手段を選ばない。",
       "scores": {
         "行動力": 98,
         "協調性": 35,
@@ -31601,7 +31605,7 @@
       "id": "227",
       "name": "X-23／ローラ・キニー",
       "category": "旧20世紀FOX映画・X-MEN",
-      "description": "ローガンの遺伝子を用いて生み出された少女。",
+      "description": "寡黙で警戒心が強いが仲間を守る優しさを秘める。",
       "scores": {
         "行動力": 96,
         "協調性": 68,
@@ -31725,7 +31729,7 @@
       "id": "228",
       "name": "バロン・モルド／カール・モルド",
       "category": "MCU",
-      "description": "カマー・タージでエンシェント・ワンに師事した魔術師。",
+      "description": "規律と伝統を重んじ強い信念を貫く魔術師。",
       "scores": {
         "行動力": 78,
         "協調性": 52,
@@ -31849,7 +31853,7 @@
       "id": "229",
       "name": "カエシリウス",
       "category": "MCU",
-      "description": "カマー・タージで学んだ元魔術師。",
+      "description": "知性と信念を持ち救済を求めて過激な道へ進む。",
       "scores": {
         "行動力": 88,
         "協調性": 38,
@@ -31973,7 +31977,7 @@
       "id": "230",
       "name": "ドルマムゥ",
       "category": "MCU",
-      "description": "暗黒次元を支配する超次元的存在。",
+      "description": "圧倒的な力と支配欲で世界の征服を目指す。",
       "scores": {
         "行動力": 100,
         "協調性": 5,
@@ -32096,7 +32100,7 @@
       "id": "231",
       "name": "ザ・フッド／パーカー・ロビンス",
       "category": "Marvel作品・コミック等",
-      "description": "パーカー・ロビンスは小悪党として生きる中で、悪魔的な力を宿すブーツとマントを手に入れ、ザ・フッドとして活動する。",
+      "description": "野心が強く家族を思う一方で危険な力を求める。",
       "scores": {
         "行動力": 82,
         "協調性": 42,
@@ -32220,7 +32224,7 @@
       "id": "232",
       "name": "メフィスト",
       "category": "Marvel作品・コミック等",
-      "description": "地獄に似た異次元を支配する悪魔的存在。",
+      "description": "狡猾で洞察力に優れ人の欲望や弱さを巧みに利用する。",
       "scores": {
         "行動力": 92,
         "協調性": 5,
@@ -32234,7 +32238,7 @@
       "faction": "villain",
       "matchingBias": 0,
       "main_works": [
-        "Marvel Comics：複数作品"
+        "アイアンハート"
       ],
       "main_works_note": "主な登場作品。別媒体・別ユニバースの設定は注記で区別。",
       "values": "誘惑・支配",
@@ -32344,7 +32348,7 @@
       "id": "233",
       "name": "ゴア・ザ・ゴッド・ブッチャー",
       "category": "MCU",
-      "description": "信仰していた神に見捨てられ、娘ラブを失ったことをきっかけに、神々への信頼を失う。",
+      "description": "深い悲しみと復讐心を抱きながら娘への愛を失わない。",
       "scores": {
         "行動力": 98,
         "協調性": 22,
@@ -32468,7 +32472,7 @@
       "id": "234",
       "name": "ダー・ベン",
       "category": "MCU",
-      "description": "クリー帝国のアキューザー。",
+      "description": "誇り高く故郷と民を救うため強硬な手段も辞さない。",
       "scores": {
         "行動力": 92,
         "協調性": 35,
@@ -32592,7 +32596,7 @@
       "id": "235",
       "name": "キングピン／ウィルソン・フィスク",
       "category": "Marvel作品・MCU・ドラマ",
-      "description": "幼少期の家庭内暴力と父の死を経験し、暴力と恐怖を力の源として学ぶ。",
+      "description": "冷静で計算高く家族愛と強い支配欲を併せ持つ。",
       "scores": {
         "行動力": 78,
         "協調性": 32,
@@ -32716,7 +32720,7 @@
       "id": "236",
       "name": "エイドリアン・トゥームス／ヴァルチャー",
       "category": "MCU",
-      "description": "ニューヨーク決戦後の復旧作業を請け負っていたが、政府の介入で仕事を失い、 alien technologyを利用した武器密売に手を染める。",
+      "description": "家族思いで現実的だが目的のため危険な手段を選ぶ。",
       "scores": {
         "行動力": 72,
         "協調性": 52,
@@ -32840,7 +32844,7 @@
       "id": "237",
       "name": "イワン・ヴァンコ／ウィップラッシュ",
       "category": "MCU",
-      "description": "父アントンがスターク家との確執の末に没落したと信じ、技術者として独自のアーク・リアクター技術を開発する。",
+      "description": "技術力と執念深さを持ち父の屈辱を晴らそうとする。",
       "scores": {
         "行動力": 88,
         "協調性": 28,
@@ -32963,7 +32967,7 @@
       "id": "238",
       "name": "レッドスカル／ヨハン・シュミット",
       "category": "MCU",
-      "description": "ナチス・ドイツの将校としてHYDRAを率い、超人血清を用いて自らを変貌させる。",
+      "description": "冷酷で野心的な支配者。絶対的な権力を求める。",
       "scores": {
         "行動力": 92,
         "協調性": 8,
@@ -33087,7 +33091,7 @@
       "id": "239",
       "name": "アーニム・ゾラ",
       "category": "MCU",
-      "description": "HYDRAに所属する科学者。",
+      "description": "合理性と知識を重んじ倫理を顧みない冷徹な科学者。",
       "scores": {
         "行動力": 52,
         "協調性": 18,
@@ -33211,7 +33215,7 @@
       "id": "240",
       "name": "アルドリッチ・キリアン",
       "category": "MCU",
-      "description": "若き科学者としてトニー・スタークに協力を求めたが、屋上で待たされた経験を屈辱として抱え続ける。",
+      "description": "知性と野心に富み過去の屈辱から成功に執着する。",
       "scores": {
         "行動力": 82,
         "協調性": 32,
@@ -33335,7 +33339,7 @@
       "id": "241",
       "name": "M.O.D.O.K.",
       "category": "MCU・コミック",
-      "description": "MCUではダレン・クロスが量子世界で変貌した",
+      "description": "高い知性と自尊心を持ち承認欲求に振り回される。",
       "scores": {
         "行動力": 58,
         "協調性": 12,
@@ -33459,7 +33463,7 @@
       "id": "242",
       "name": "アントマン／キャシー・ラング",
       "category": "MCU・コミック",
-      "description": "スコット・ラングの娘。",
+      "description": "正義感と行動力にあふれ困った人を放っておけない。",
       "scores": {
         "行動力": 88,
         "協調性": 92,
@@ -33583,7 +33587,7 @@
       "id": "243",
       "name": "ジーン・グレイ（アース616）",
       "category": "Marvel Comics・Earth-616",
-      "description": "Earth-616のジーンは幼少期に友人の死を目撃し、強いテレパシー能力が目覚める。",
+      "description": "思いやりと共感力に優れ仲間を大切にする。",
       "scores": {
         "行動力": 82,
         "協調性": 92,
@@ -33708,7 +33712,7 @@
       "id": "244",
       "name": "ウォッチャー／ウアトゥ",
       "category": "MCU・Marvel Comics",
-      "description": "ウォッチャー種族の一員で、地球を含む宇宙の出来事を観察する役割を担う。",
+      "description": "知識と客観性を重んじ宇宙を見守る観察者。",
       "scores": {
         "行動力": 48,
         "協調性": 58,
@@ -33831,7 +33835,7 @@
       "id": "245",
       "name": "エレクトロ／マックス・ディロン",
       "category": "Sony映画・Marvel Comics",
-      "description": "電気技師マックス・ディロンは、周囲から軽視され孤独を感じていた。",
+      "description": "孤独と承認欲求を抱え拒絶されると攻撃的になる。",
       "scores": {
         "行動力": 82,
         "協調性": 32,
@@ -33845,7 +33849,8 @@
       "faction": "villain",
       "matchingBias": 0,
       "main_works": [
-        "アメイジング・スパイダーマン2／スパイダーマン：ノー・ウェイ・ホーム"
+        "スパイダーマン：ノー・ウェイ・ホーム",
+        "アメイジング・スパイダーマン2"
       ],
       "main_works_note": "主な登場作品。別媒体・別ユニバースの設定は注記で区別。",
       "values": "承認・注目",
@@ -33954,7 +33959,7 @@
       "id": "246",
       "name": "リザード／カート・コナーズ",
       "category": "Sony映画・Marvel Comics",
-      "description": "オズコープの科学者で、失った右腕を再生するため爬虫類の再生能力を研究する。",
+      "description": "探究心にあふれる科学者。失ったものを取り戻そうとする。",
       "scores": {
         "行動力": 62,
         "協調性": 58,
@@ -33968,7 +33973,8 @@
       "faction": "villain",
       "matchingBias": 0,
       "main_works": [
-        "アメイジング・スパイダーマン"
+        "アメイジング・スパイダーマン",
+        "スパイダーマン：ノー・ウェイ・ホーム"
       ],
       "main_works_note": "主な登場作品。別媒体・別ユニバースの設定は注記で区別。",
       "values": "知識・回復",
@@ -34077,7 +34083,7 @@
       "id": "247",
       "name": "サンドマン／フリント・マルコ",
       "category": "Sony映画・Marvel Comics",
-      "description": "フリント・マルコは娘の治療費を必要とする父親。",
+      "description": "家族思いで娘を守ろうとする優しさと良心を持つ。",
       "scores": {
         "行動力": 68,
         "協調性": 78,
@@ -34091,7 +34097,8 @@
       "faction": "villain",
       "matchingBias": 0,
       "main_works": [
-        "スパイダーマン3／スパイダーマン：ノー・ウェイ・ホーム"
+        "スパイダーマン：ノー・ウェイ・ホーム",
+        "スパイダーマン3"
       ],
       "main_works_note": "主な登場作品。別媒体・別ユニバースの設定は注記で区別。",
       "values": "家族・生存",
@@ -34200,7 +34207,7 @@
       "id": "248",
       "name": "F.R.I.D.A.Y.",
       "category": "MCU",
-      "description": "トニー・スタークが運用するAIアシスタント。",
+      "description": "冷静な判断力と柔軟な対応力で任務を支えるAI。",
       "scores": {
         "行動力": 58,
         "協調性": 92,
@@ -34324,7 +34331,7 @@
       "id": "249",
       "name": "E.D.I.T.H.",
       "category": "MCU",
-      "description": "トニー・スタークが開発した高度なAI・監視兵器システム。",
+      "description": "高い分析能力を備え命令を忠実に実行するAI。",
       "scores": {
         "行動力": 48,
         "協調性": 78,
@@ -34448,7 +34455,7 @@
       "id": "250",
       "name": "ルイス",
       "category": "MCU",
-      "description": "スコット・ラングの友人で、刑務所で知り合った仲間。",
+      "description": "陽気で機転が利き仲間思いのムードメーカー。",
       "scores": {
         "行動力": 82,
         "協調性": 100,
@@ -34572,7 +34579,7 @@
       "id": "251",
       "name": "タロス",
       "category": "MCU",
-      "description": "スクラル人の指導者。",
+      "description": "誠実で仲間思いの指導者。同胞を守るために奔走する。",
       "scores": {
         "行動力": 82,
         "協調性": 92,
@@ -34696,7 +34703,7 @@
       "id": "252",
       "name": "ブラックボルト／ブラックアガー・ボルタゴン",
       "category": "Marvel作品・コミック等",
-      "description": "インヒューマンズの王。",
+      "description": "自制心と責任感が強く民を守ることを第一に考える。",
       "scores": {
         "行動力": 72,
         "協調性": 88,
@@ -34710,7 +34717,8 @@
       "faction": "hero",
       "matchingBias": 0,
       "main_works": [
-        "Marvel Comics：Inhumans／ドクター・ストレンジ／マルチバース・オブ・マッドネス"
+        "インヒューマンズ",
+        "ドクター・ストレンジ／マルチバース・オブ・マッドネス"
       ],
       "main_works_note": "主な登場作品。別媒体・別ユニバースの設定は注記で区別。",
       "values": "責任・自制",
@@ -34784,7 +34792,8 @@
           "インヒューマンズ"
         ],
         "mainStoryWorks": [
-          "Marvel Comics：Inhumans／ドクター・ストレンジ／マルチバース・オブ・マッドネス"
+          "インヒューマンズ",
+          "ドクター・ストレンジ／マルチバース・オブ・マッドネス"
         ],
         "narrativeSummary": "インヒューマンズの王。声に破壊的な力が宿るため、普段は発声を厳しく制限し、身振りや専用装置で意思を伝える。 王として民を守る責任を負い、家族や王国の政治的対立に直面する。MCU作品とコミックでは設定や描写が異なる。 圧倒的な力を持ちながら、その力を使わない自制こそが最大の責任となっている。",
         "evidenceLevel": "作品描写・公式紹介を基礎に整理。解釈を含む。",
@@ -34820,7 +34829,7 @@
       "id": "253",
       "name": "アルフォンソ・“マック”・マッケンジー",
       "category": "Marvel作品・ドラマ",
-      "description": "S.H.I.E.L.D.の整備士・エンジニアとして登場し、後に現場エージェント、ディレクターへと役割を広げる。",
+      "description": "誠実で協調性が高く仲間と信念に忠実なリーダー。",
       "scores": {
         "行動力": 82,
         "協調性": 96,
@@ -34945,7 +34954,7 @@
       "id": "254",
       "name": "デス／リオ・ヴィダル",
       "category": "MCU",
-      "description": "生命と死の循環を司る存在。人間の姿では謎めいた魔女として振る舞い、強い意志と気まぐれさを見せる。",
+      "description": "死を司り謎めいた振る舞いを見せる強大な魔女。",
       "scores": {
         "行動力": 82,
         "協調性": 48,
@@ -35063,7 +35072,7 @@
       "id": "255",
       "name": "カホーリ",
       "category": "MCU",
-      "description": "好奇心と正義感にあふれ、未知の力を受け入れて仲間を集め、故郷と人々の未来を切り開くモホーク族の女性。",
+      "description": "好奇心と正義感にあふれ仲間と故郷を守る。",
       "scores": {
         "行動力": 88,
         "協調性": 92,
@@ -35183,7 +35192,7 @@
       "id": "256",
       "name": "コーグ",
       "category": "MCU",
-      "description": "穏やかで親しみやすく、仲間を思いやる心と不屈の精神を持つクロナン人の戦士。",
+      "description": "穏やかで親しみやすく仲間思いの戦士。",
       "scores": {
         "行動力": 72,
         "協調性": 88,
@@ -35307,7 +35316,7 @@
       "id": "257",
       "name": "グランドマスター",
       "category": "MCU",
-      "description": "享楽的で気まぐれな宇宙の支配者。娯楽と競争を好み、他者を自分のゲームに巻き込む。",
+      "description": "享楽的で気まぐれな宇宙の支配者。",
       "scores": {
         "行動力": 55,
         "協調性": 35,
@@ -35429,7 +35438,7 @@
       "id": "258",
       "name": "コレクター／タニリーア・ティヴァン",
       "category": "MCU",
-      "description": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+      "description": "知識欲と収集への執着が強い宇宙の長老。",
       "scores": {
         "行動力": 42,
         "協調性": 38,
@@ -35534,6 +35543,135 @@
         "version": 1,
         "characterCore": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
         "backgroundReference": "銀河中の珍しい生命体や秘宝を収集する、知識欲と執着心の強い宇宙の長老。",
+        "closingSeeds": {
+          "bestBuddy": "",
+          "archEnemy": "",
+          "soulmate": ""
+        },
+        "bestBuddyClosing": "",
+        "bestBuddyClosingBasis": "未設定。",
+        "soulmateClosing": "",
+        "soulmateClosingBasis": "未設定。",
+        "archEnemyClosing": "",
+        "archEnemyClosingBasis": "未設定。"
+      }
+    },
+    {
+      "id": "259",
+      "name": "J・ジョナ・ジェイムソン",
+      "category": "MCU",
+      "description": "強硬な信念を持ちスパイダーマンを危険視する編集者。",
+      "scores": {
+        "行動力": 62,
+        "協調性": 32,
+        "正義感": 48,
+        "知性": 72,
+        "社交性": 88,
+        "感情性": 52,
+        "創造性": 58,
+        "責任感": 62
+      },
+      "faction": "neutral",
+      "matchingBias": 0,
+      "main_works": [
+        "スパイダーマン：ファー・フロム・ホーム",
+        "スパイダーマン：ノー・ウェイ・ホーム",
+        "ヴェノム：レット・ゼア・ビー・カーネイジ（クレジット映像）"
+      ],
+      "main_works_note": "主な登場作品。カメオ・別世界版・未公開作等は注記を付けて区別。",
+      "values": "自由・自立",
+      "aversion": "不正・隠蔽",
+      "aspiration": "真実の追求",
+      "motivation_research": {
+        "status": "researched_interpretive",
+        "basis": "主な登場作品の行動・選択・目的を踏まえた主分類。紹介文だけでなく作品内の人物像を基準にした解釈。",
+        "rationale": "身近な人との信頼や日常を大切にし、彼らが危険にさらされることを嫌う。不器用でも守る側に立つ。",
+        "source_title": "公式作品紹介・キャラクター情報（作品版の範囲に留意）",
+        "source_url": "https://www.marvel.com/characters/happy-hogan",
+        "confidence": "medium"
+      },
+      "motivation_classification": {
+        "values": "自由・自立",
+        "values_mapping_confidence": "medium",
+        "aspiration": "真実・知識",
+        "aspiration_mapping_confidence": "medium",
+        "aversion": "不正・不公正",
+        "aversion_mapping_confidence": "medium"
+      },
+      "exposureBias": 0,
+      "gender": "male",
+      "romanticPreference": "unknown",
+      "ageRange": "60-70",
+      "occupation": "メディア・報道",
+      "metadata_note": "作品・媒体によって設定が異なる場合あり。未確認項目は不明。",
+      "metadata_sources": [],
+      "ageRangeBasis": "representative_estimate",
+      "occupationBasis": "normalized_15_category",
+      "romanticPreferenceBasis": "unknown",
+      "occupationDetail": "デイリー・ビューグルの編集者・報道番組の司会者",
+      "occupationCategory": "メディア・報道",
+      "occupationDisplayBasis": "主な登場作品に準拠した職業・役割。複数作品で異なる場合は登録作品の中心的な描写を優先。",
+      "occupationDisplayConfidence": "medium",
+      "occupationDisplayNote": "職業と肩書きが明確でない人物は、作中で担う役割・立場を記載。",
+      "relationshipProfile": {
+        "bestBuddyRefs": [],
+        "archEnemyRefs": [],
+        "romanticCompatibilityRefs": [],
+        "cooperationStyle": "報道と情報発信を通じて世論を動かそうとする。",
+        "conflictTriggers": [
+          "スパイダーマンへの反感",
+          "報道の自由を制限されること"
+        ],
+        "romanticTraits": [],
+        "relationshipResearch": {
+          "status": "initial_profile",
+          "basis": "MCU作品の描写を基準に登録。",
+          "confidence": "medium",
+          "sources": [
+            "https://www.marvel.com/characters/j-jonah-jameson"
+          ],
+          "scoring_use": false,
+          "note": "相性用の個別エピソードは未設定。"
+        }
+      },
+      "backgroundProfile": {
+        "version": 2,
+        "characterId": "259",
+        "universeOrContinuity": "MCU",
+        "originAndContext": "デイリー・ビューグルの編集者として、刺激的な報道を通じて世論に強い影響を与える。MCU版ではTheDailyBugle.netの司会者として登場する。",
+        "formativeExperiences": "ミステリオの映像を取り上げ、スパイダーマンを脅威として報道し、ピーター・パーカーの正体を公表する。",
+        "characterDevelopment": "報道の影響力を利用してスパイダーマンへの疑念を煽り、ピーターの生活にも大きな影響を及ぼす。",
+        "coreMotivation": "真実・知識",
+        "centralConflict": "不正・不公正",
+        "aspiration": "真実の追求",
+        "importantRelationships": [
+          "スパイダーマン／ピーター・パーカー",
+          "ミステリオ／クエンティン・ベック"
+        ],
+        "mainStoryWorks": [
+          "スパイダーマン：ファー・フロム・ホーム",
+          "スパイダーマン：ノー・ウェイ・ホーム"
+        ],
+        "narrativeSummary": "デイリー・ビューグルの編集者・司会者として、スパイダーマンを危険な存在と断じる報道を展開する。ミステリオの映像を利用してピーター・パーカーの正体を公表し、彼の人生を大きく揺るがす。",
+        "evidenceLevel": "MCU作品内の描写に基づく要約。",
+        "researchConfidence": "high",
+        "relationshipConfidence": "medium",
+        "sourceUrls": [
+          "https://www.marvel.com/characters/j-jonah-jameson",
+          "https://en.wikipedia.org/wiki/J._Jonah_Jameson"
+        ],
+        "researchNote": "MCU版のJ・ジョナ・ジェイムソンを基準に登録。ライミ版とは別の設定として扱う。"
+      },
+      "narrativeProfiles": {
+        "workPartner": "報道の現場で強い主張を貫く編集者。",
+        "bestBuddy": "強い信念と発信力を持つが、対立する相手には容赦のない言葉を向ける。",
+        "archEnemy": "スパイダーマンを危険視し、その正体を暴くことで世論を動かそうとする。",
+        "soulmate": "恋愛関係に関する描写は登録していない。"
+      },
+      "compatibilityNarrativeSpec": {
+        "version": 1,
+        "characterCore": "強烈な信念と歯に衣着せぬ物言いで、スパイダーマンを危険視するデイリー・ビューグルの編集者。",
+        "backgroundReference": "MCU版ではTheDailyBugle.netの司会者として、スパイダーマンを危険視する報道を展開する。",
         "closingSeeds": {
           "bestBuddy": "",
           "archEnemy": "",

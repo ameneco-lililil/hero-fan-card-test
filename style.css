@@ -5365,3 +5365,52 @@ body::before {
     padding: 14px !important;
   }
 }
+
+
+/* MOBILE FINAL FIX v109: align the black separator exactly to the yellow
+   polygon edge (left edge at 145px, right edge at 38% of the 145px band). */
+@media (max-width: 850px) {
+  #personality-test.personality-test::before {
+    height: 145px !important;
+    clip-path: polygon(0 0, 100% 0, 100% 38%, 0 100%) !important;
+  }
+  #personality-test.personality-test::after {
+    top: 145px !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 3px !important;
+    transform: rotate(-13.5deg) !important;
+    transform-origin: left top !important;
+  }
+  #personality-test .personality-title-image {
+    width: min(100%, 350px) !important;
+    max-width: 350px !important;
+    margin-top: 40px !important;
+  }
+}
+
+/* Question choices: never retain a hover-like appearance after a tap.
+   Hover styling is reserved for devices that genuinely support hover. */
+#personality-question-screen .personality-option:focus,
+#personality-question-screen .personality-option:focus-visible {
+  color: inherit !important;
+  background: #ffffff !important;
+  border-color: #d5dce5 !important;
+  box-shadow: 0 4px 0 #cbd3dc !important;
+  outline: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #personality-question-screen .personality-option:hover {
+    color: #ffffff !important;
+    background: #3d6798 !important;
+    border-color: #3d6798 !important;
+    box-shadow: 0 4px 0 #355f91 !important;
+  }
+}
+#personality-question-screen .personality-option:active {
+  color: #ffffff !important;
+  background: #3d6798 !important;
+  border-color: #3d6798 !important;
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #355f91 !important;
+}
