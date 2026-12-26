@@ -810,10 +810,47 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         const userMotivation = result.userMotivation || {};
         const charMotivation = character.motivation_classification || {};
-        const labels = {values:"大切にする価値観",aspiration:"目指すこと",aversion:"避けたいこと"};
-        const shared = Object.keys(labels).filter(key => userMotivation[key] && charMotivation[key] && userMotivation[key] === charMotivation[key]);
-        if (shared.length) paragraphs.push(`あなたと${name}は、${shared.slice(0,2).map(key => labels[key]).join("や")}に共通する感覚を持っています。大切にしたいものが重なるため、相手の選択や気持ちを理解しやすい関係です。`);
-        else paragraphs.push(`あなたと${name}は、相手の考え方や大切にしているものを知ることで、少しずつ理解を深めていける組み合わせです。`);
+        const valueDescriptions = {
+          values: {
+            "愛する人・家族":"家族や大切な人との絆を守ること",
+            "仲間・共同体":"仲間と支え合い、居場所や共同体を築くこと",
+            "自由・自立":"誰かに支配されず、自分の意思で選ぶこと",
+            "正義・信念":"正しいと信じることを貫き、公正さを守ること",
+            "知識・真実":"知識や真実を追求し、新しい可能性を切り開くこと",
+            "力・影響力":"大きな力や影響力を手にし、世界を動かすこと"
+          },
+          aversion: {
+            "喪失・危害":"大切な人を失うことや、無関係な人が傷つくこと",
+            "束縛・支配":"自由を奪われ、他者に支配されること",
+            "裏切り・不信":"信頼を裏切られ、仲間や大切な人に見捨てられること",
+            "不正・不公正":"差別や搾取、不正がまかり通ること",
+            "無力・敗北":"何もできず、守りたいものを守れないこと",
+            "混乱・無秩序":"制御不能な混乱や、無責任な行動が広がること"
+          },
+          aspiration: {
+            "大切な人を守る":"大切な人や弱い立場の人を守り抜くこと",
+            "自由・自分の道":"束縛から解放され、自分らしい人生を選ぶこと",
+            "正義・平和":"不正を正し、誰もが安心できる世界を実現すること",
+            "知識・真実":"真実を明らかにし、知識や技術で未来を切り開くこと",
+            "力・変革":"力や影響力を得て、社会や世界を大きく変えること",
+            "居場所・承認":"理解され、認められ、自分の居場所を得ること"
+          }
+        };
+        const different = ["values", "aspiration", "aversion"].filter(key => {
+          const userValue = String(userMotivation[key] || "").trim();
+          const charValue = String(charMotivation[key] || "").trim();
+          return userValue && charValue && userValue !== charValue;
+        }).slice(0, 2);
+        if (different.length) {
+          const parts = different.map(key => {
+            const userValue = String(userMotivation[key]).trim();
+            const charValue = String(charMotivation[key]).trim();
+            return `あなたが「${valueDescriptions[key][userValue] || userValue}」を大切にする一方、${name}は「${valueDescriptions[key][charValue] || charValue}」を重視します`;
+          });
+          paragraphs.push(`あなたと${name}では、${parts.join("。また、")}。そのため、同じ状況でも異なる判断を選びやすい関係です。`);
+        } else {
+          paragraphs.push(`あなたと${name}では、大切にする価値観や目指すものに違いが見られます。何を優先するかによって、同じ状況でも異なる判断を選びやすい関係です。`);
+        }
       }
 
       // Paragraph 3: use the character-specific BEST BUDDY closing stored in character data.
@@ -825,7 +862,9 @@ document.addEventListener("DOMContentLoaded", function () {
         ? clean(spec.bestBuddyClosing) || "互いの違いを認めながら、いざというときには自然に力を貸し合える相棒になれそうです。"
         : type === "soulmate"
           ? clean(spec.soulmateClosing) || "互いの気持ちや価値観を尊重しながら、少しずつ安心と信頼を育てていけるパートナーになれそうです。"
-          : closings[type] || "互いを尊重しながら、少しずつ信頼を深めていける関係になりそうです。";
+          : type === "enemy"
+            ? clean(spec.archEnemyClosing) || closings.enemy
+            : "互いを尊重しながら、少しずつ信頼を深めていける関係になりそうです。";
       paragraphs.push(closing);
       return paragraphs;
     }
