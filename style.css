@@ -5414,3 +5414,82 @@ body::before {
   transform: translateY(3px) !important;
   box-shadow: 0 1px 0 #355f91 !important;
 }
+
+
+/* iOS Safari touch fix v110:
+   Safari can keep :hover latched on the last tapped element. The earlier
+   desktop hover selector was still active on touch devices, so blur() alone
+   could not clear the blue appearance. Explicitly neutralize :hover on
+   coarse/no-hover devices; :active remains blue only while the finger is down. */
+@media (hover: none), (pointer: coarse) {
+  #personality-question-screen .personality-option:hover,
+  #personality-question-screen .personality-option:focus,
+  #personality-question-screen .personality-option:focus-visible {
+    color: #355f91 !important;
+    background: #ffffff !important;
+    border-color: #355f91 !important;
+    box-shadow: 0 4px 0 #355f91 !important;
+    outline: none !important;
+    transform: none !important;
+  }
+
+  #personality-question-screen .personality-option:active {
+    color: #ffffff !important;
+    background: #3d6798 !important;
+    border-color: #3d6798 !important;
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #355f91 !important;
+  }
+}
+
+
+/* MOBILE DIAGONAL EDGE ALIGNMENT v111
+   Draw the black separator in the exact same coordinate box as the yellow
+   clipped polygon. No rotated, fixed-length line: SVG scales to the viewport,
+   so both endpoints stay attached to the boundary on every phone width. */
+@media screen and (max-width: 850px) {
+  #personality-test.personality-test::before {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 165px !important;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 100%) !important;
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 45%, 0 100%) !important;
+  }
+
+  #personality-test.personality-test::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 1 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 165px !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 165' preserveAspectRatio='none'%3E%3Cpath d='M0 165 L1000 74.25' fill='none' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: left top !important;
+    background-size: 100% 100% !important;
+    transform: none !important;
+    pointer-events: none !important;
+  }
+}
+
+
+/* Mobile layout spacing adjustment */
+@media screen and (max-width: 850px) {
+  #personality-test.personality-test {
+    padding-top: 200px !important;
+  }
+}
+
+
+/* Soulmate shared-value tags use the same standard tag palette as the other
+   compatibility sections instead of the separate pink accent. */
+#personality-result-screen .compatibility-soulmate .personality-compatibility-elements-tag {
+  border-color: #d6e0eb !important;
+  background: #eef3f8 !important;
+  color: #34445a !important;
+}

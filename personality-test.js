@@ -69,9 +69,9 @@ document.addEventListener("DOMContentLoaded", function () {
   
       if (
         questionsData.questions.length !== 15 ||
-        charactersData.characters.length !== 250
+        charactersData.characters.length !== 256
       ) {
-        throw new Error("診断データの内容を確認してください（15問・250キャラクター）。");
+        throw new Error("診断データの内容を確認してください（15問・256キャラクター）。");
       }
     }
   
@@ -747,31 +747,36 @@ document.addEventListener("DOMContentLoaded", function () {
       };
       const paragraphs = [];
 
-      // WORK PARTNER: keep the existing occupation/role matching explanation intact.
+      // WORK PARTNER: three paragraphs — character introduction, occupational connection, character-specific closing.
       if (type === "work") {
-        const userJob = preferences.userOccupation && preferences.userOccupation !== "unknown" ? preferences.userOccupation : "";
+        const userJob = preferences.userOccupation && preferences.userOccupation !== "unknown"
+          ? preferences.userOccupation : "";
         const charJob = character.occupationDetail && character.occupationDetail !== "不明"
-          ? character.occupationDetail : (character.occupationCategory || character.occupation || "");
+          ? clean(character.occupationDetail)
+          : (character.occupationCategory || character.occupation || "物語の中で担ってきた役割");
         const workStyles = {
-          "学生":"学びや経験を重ね、自分にできることを広げていく姿勢",
-          "会社員":"自分の役割を果たし、周囲と連携して物事を進める力",
-          "経営者・管理職":"全体を見渡し、方針を決めて人や組織を導く力",
-          "公務員":"公平さを意識し、人々の暮らしや社会を支える姿勢",
-          "医療・福祉":"相手の状況をくみ取り、必要な支援につなげる力",
-          "教育・研究":"問いを掘り下げ、知識を深めて人や社会に還元する姿勢",
-          "IT・エンジニア":"仕組みを理解し、課題を分析して解決する力",
-          "クリエイティブ・芸術":"発想や表現を具体的な形にして価値を生み出す力",
-          "営業・販売":"相手のニーズを捉え、価値を伝えて信頼を築く力",
-          "接客・サービス":"相手の立場を考え、その場に合った対応を選ぶ力",
-          "製造・建設":"技術を活かし、確かな成果を形にする力",
-          "運輸・物流":"段取りと判断力で、人や物の流れを支える力",
-          "軍事・警察":"規律と判断力を持ち、人々や仲間を守る姿勢",
-          "自営業・専門職":"専門性と自分の判断を活かして課題に向き合う力"
+          "学生":"学びや経験を重ね自分にできることを広げる",
+          "会社員":"自分の役割を果たし周囲と連携して物事を進める",
+          "経営者・管理職":"全体を見渡し方針を決めて人や組織を導く",
+          "公務員":"公平さを意識し人々の暮らしや社会を支える",
+          "医療・福祉":"相手の状況をくみ取り必要な支援につなげる",
+          "教育・研究":"問いを掘り下げ知識を深めて人や社会に還元する",
+          "IT・エンジニア":"仕組みを理解し課題を分析して解決する",
+          "クリエイティブ・芸術":"発想や表現を具体的な形にして価値を生み出す",
+          "営業・販売":"相手のニーズを捉え価値を伝えて信頼を築く",
+          "接客・サービス":"相手の立場を考えその場に合った対応を選ぶ",
+          "製造・建設":"技術を活かし確かな成果を形にする",
+          "運輸・物流":"段取りと判断力で人や物の流れを支える",
+          "軍事・警察":"規律と判断力を持ち人々や仲間を守る",
+          "自営業・専門職":"専門性と自分の判断を活かして課題に向き合う"
         };
-        const style = workStyles[userJob] || "自分の経験や得意分野を活かして課題に向き合う力";
-        const role = charJob ? `${name}が担ってきた${charJob}という役割` : `${name}が物語の中で担ってきた役割`;
-        paragraphs.push(`あなたが${userJob ? `「${userJob}」として` : ""}${style}は、${role}と活かし方の面で接点があります。同じ仕事をしているという意味ではなく、異なる経験や専門性を持ち寄り、足りない部分を補い合える組み合わせです。`);
-        paragraphs.push(`${name}の経験から刺激を受けながら、あなたの視点も活かせる仕事仲間になりそうです。`);
+        const userStyle = workStyles[userJob] || "自分の経験や得意分野を活かして課題に向き合う";
+        paragraphs.push(description
+          ? `${name}は、${description.replace(/[。.!！?？]+$/g, "")}人物です。`
+          : `${name}は、独自の信念や行動原理を持つ人物です。`);
+        paragraphs.push(`あなたが${userJob ? `「${userJob}」` : "自分の仕事"}として${userStyle}ことは、${name}が担ってきた「${charJob}」という役割や立場、活かし方の面で接点があります。`);
+        const workClosing = clean(spec.workPartnerClosing || character.workPartnerClosing);
+        paragraphs.push(workClosing || `${name}が経験から培ってきた視点や専門性を参考にしながら、互いの得意分野を活かして取り組める仕事仲間になりそうです。`);
         return paragraphs;
       }
 
