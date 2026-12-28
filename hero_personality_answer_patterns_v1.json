@@ -1,0 +1,7181 @@
+{
+  "version": "1.0",
+  "questionBank": "hero_personality_questions_v7_20q.json",
+  "characterCount": 256,
+  "method": {
+    "Q1-Q18": "各キャラクターの既存8性格軸・価値観7軸プロフィールから、選択肢に対応する軸スコアの平均が最も高い回答を設定。衝動性は行動力40%・感情性35%・手段の許容度25%から暫定算出。",
+    "Q19": "既存の陣営連続スコアを6段階に分け、HERO・DARK HERO・VILLAIN各2択の回答パターンを設定。",
+    "Q20": "既存の特性8軸スコア上位2項目を第1・第2希望として設定。",
+    "tie": "選択肢スコアが同点の場合はキャラクターIDと質問IDによる固定ルールで回答を設定。診断時の同点キャラクター選出はランダム。"
+  },
+  "patterns": [
+    {
+      "characterId": "001",
+      "answers": [
+        4,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "002",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        7
+      ]
+    },
+    {
+      "characterId": "003",
+      "answers": [
+        3,
+        1,
+        0,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        4
+      ]
+    },
+    {
+      "characterId": "004",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "005",
+      "answers": [
+        0,
+        1,
+        2,
+        0,
+        5,
+        1,
+        3,
+        3,
+        2,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "006",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        0,
+        6
+      ]
+    },
+    {
+      "characterId": "007",
+      "answers": [
+        2,
+        1,
+        2,
+        3,
+        4,
+        2,
+        2,
+        1,
+        2,
+        5,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "008",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "009",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        3,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "010",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "011",
+      "answers": [
+        1,
+        1,
+        2,
+        0,
+        4,
+        2,
+        3,
+        1,
+        2,
+        5,
+        2,
+        3,
+        5,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "012",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "013",
+      "answers": [
+        3,
+        1,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "014",
+      "answers": [
+        2,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        5,
+        0,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        1
+      ]
+    },
+    {
+      "characterId": "015",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        5,
+        0,
+        4,
+        3,
+        3,
+        4,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        4
+      ]
+    },
+    {
+      "characterId": "016",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        4,
+        0,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "017",
+      "answers": [
+        4,
+        3,
+        3,
+        0,
+        5,
+        3,
+        2,
+        3,
+        4,
+        5,
+        4,
+        0,
+        5,
+        4,
+        3,
+        4,
+        2,
+        3
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "018",
+      "answers": [
+        4,
+        3,
+        3,
+        1,
+        5,
+        3,
+        2,
+        3,
+        4,
+        4,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        6
+      ]
+    },
+    {
+      "characterId": "019",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        4,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "020",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "021",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "022",
+      "answers": [
+        2,
+        5,
+        5,
+        1,
+        1,
+        3,
+        1,
+        5,
+        4,
+        3,
+        0,
+        0,
+        0,
+        5,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "023",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "024",
+      "answers": [
+        4,
+        5,
+        3,
+        1,
+        2,
+        3,
+        2,
+        4,
+        4,
+        3,
+        0,
+        0,
+        2,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        1,
+        5
+      ]
+    },
+    {
+      "characterId": "025",
+      "answers": [
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        1,
+        5,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "026",
+      "answers": [
+        4,
+        4,
+        3,
+        1,
+        0,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        2
+      ]
+    },
+    {
+      "characterId": "027",
+      "answers": [
+        2,
+        5,
+        3,
+        5,
+        1,
+        3,
+        1,
+        5,
+        4,
+        1,
+        0,
+        1,
+        0,
+        4,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "028",
+      "answers": [
+        4,
+        5,
+        3,
+        5,
+        1,
+        3,
+        1,
+        5,
+        4,
+        1,
+        0,
+        0,
+        0,
+        4,
+        5,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        1,
+        3
+      ]
+    },
+    {
+      "characterId": "029",
+      "answers": [
+        2,
+        5,
+        5,
+        5,
+        1,
+        4,
+        1,
+        5,
+        4,
+        1,
+        4,
+        0,
+        0,
+        5,
+        0,
+        5,
+        5,
+        4
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "030",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "031",
+      "answers": [
+        4,
+        5,
+        3,
+        1,
+        1,
+        3,
+        2,
+        5,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "032",
+      "answers": [
+        4,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "033",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "034",
+      "answers": [
+        1,
+        4,
+        2,
+        0,
+        4,
+        4,
+        5,
+        1,
+        2,
+        4,
+        2,
+        4,
+        5,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "035",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "036",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        4,
+        4,
+        0,
+        3,
+        0,
+        3,
+        4,
+        5,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "037",
+      "answers": [
+        4,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        3,
+        4,
+        0,
+        4,
+        0,
+        5,
+        3,
+        4,
+        4,
+        1,
+        3
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "038",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        5,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "039",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "040",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        0,
+        4,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "041",
+      "answers": [
+        4,
+        4,
+        3,
+        1,
+        0,
+        3,
+        2,
+        2,
+        4,
+        3,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "042",
+      "answers": [
+        2,
+        3,
+        3,
+        1,
+        5,
+        3,
+        3,
+        3,
+        4,
+        4,
+        0,
+        4,
+        3,
+        4,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "043",
+      "answers": [
+        4,
+        4,
+        4,
+        0,
+        5,
+        3,
+        5,
+        3,
+        4,
+        4,
+        0,
+        4,
+        1,
+        3,
+        4,
+        5,
+        2,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "044",
+      "answers": [
+        2,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        1,
+        5,
+        3,
+        1,
+        3,
+        2,
+        5,
+        0,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        1
+      ]
+    },
+    {
+      "characterId": "045",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "046",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "047",
+      "answers": [
+        3,
+        3,
+        0,
+        0,
+        5,
+        0,
+        4,
+        3,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "048",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "049",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        1,
+        4,
+        2,
+        3,
+        4,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "050",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "051",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        3,
+        3,
+        0,
+        1,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "052",
+      "answers": [
+        3,
+        4,
+        4,
+        0,
+        5,
+        4,
+        3,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "053",
+      "answers": [
+        2,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        0,
+        5,
+        3,
+        2,
+        3,
+        0,
+        3,
+        2,
+        2,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        5,
+        3
+      ]
+    },
+    {
+      "characterId": "054",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        7
+      ]
+    },
+    {
+      "characterId": "055",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "056",
+      "answers": [
+        1,
+        3,
+        1,
+        2,
+        5,
+        1,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "057",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        5,
+        4,
+        4,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        0,
+        0
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "058",
+      "answers": [
+        1,
+        1,
+        4,
+        0,
+        5,
+        4,
+        3,
+        3,
+        2,
+        4,
+        2,
+        4,
+        5,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        7,
+        4
+      ]
+    },
+    {
+      "characterId": "059",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "060",
+      "answers": [
+        4,
+        2,
+        3,
+        1,
+        5,
+        3,
+        2,
+        2,
+        4,
+        4,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        1,
+        5
+      ]
+    },
+    {
+      "characterId": "061",
+      "answers": [
+        3,
+        0,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "062",
+      "answers": [
+        0,
+        4,
+        1,
+        0,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        0,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "063",
+      "answers": [
+        3,
+        3,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        1,
+        4,
+        1,
+        4,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "064",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        2,
+        3,
+        5,
+        3,
+        1,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "065",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        4,
+        3,
+        3,
+        4,
+        1,
+        4,
+        5,
+        0,
+        4,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "066",
+      "answers": [
+        1,
+        1,
+        2,
+        0,
+        5,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        4,
+        5,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "067",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        3,
+        4,
+        1,
+        4,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "068",
+      "answers": [
+        2,
+        4,
+        4,
+        0,
+        5,
+        4,
+        3,
+        3,
+        0,
+        4,
+        1,
+        4,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "069",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        5,
+        1,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "070",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "071",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "072",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "073",
+      "answers": [
+        4,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "074",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "075",
+      "answers": [
+        3,
+        3,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "076",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        3
+      ]
+    },
+    {
+      "characterId": "077",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "078",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        2,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "079",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        6
+      ]
+    },
+    {
+      "characterId": "080",
+      "answers": [
+        2,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "081",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        2,
+        5
+      ]
+    },
+    {
+      "characterId": "082",
+      "answers": [
+        0,
+        4,
+        2,
+        0,
+        3,
+        4,
+        4,
+        0,
+        3,
+        5,
+        3,
+        4,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "083",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "084",
+      "answers": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "085",
+      "answers": [
+        2,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        3,
+        0,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "086",
+      "answers": [
+        3,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "087",
+      "answers": [
+        4,
+        3,
+        3,
+        1,
+        4,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "088",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        7
+      ]
+    },
+    {
+      "characterId": "089",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "090",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "091",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "092",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        4,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        5,
+        0,
+        4,
+        0,
+        0,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "093",
+      "answers": [
+        2,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        2,
+        0,
+        0,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "094",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        3,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "095",
+      "answers": [
+        4,
+        3,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "096",
+      "answers": [
+        0,
+        4,
+        2,
+        0,
+        5,
+        4,
+        3,
+        3,
+        2,
+        4,
+        2,
+        4,
+        5,
+        0,
+        3,
+        3,
+        0,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "097",
+      "answers": [
+        2,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "098",
+      "answers": [
+        5,
+        5,
+        5,
+        1,
+        2,
+        5,
+        2,
+        2,
+        5,
+        2,
+        5,
+        0,
+        5,
+        5,
+        1,
+        4,
+        4,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "099",
+      "answers": [
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        1,
+        4,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "100",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        2,
+        4,
+        2,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "101",
+      "answers": [
+        2,
+        4,
+        3,
+        0,
+        0,
+        4,
+        2,
+        2,
+        4,
+        0,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "102",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        1,
+        3,
+        1,
+        5,
+        4,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        6
+      ]
+    },
+    {
+      "characterId": "103",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        1,
+        3,
+        1,
+        5,
+        4,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "104",
+      "answers": [
+        0,
+        5,
+        3,
+        5,
+        1,
+        4,
+        1,
+        5,
+        4,
+        1,
+        4,
+        0,
+        5,
+        0,
+        0,
+        5,
+        5,
+        4
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "105",
+      "answers": [
+        5,
+        5,
+        5,
+        1,
+        1,
+        5,
+        0,
+        5,
+        5,
+        3,
+        5,
+        0,
+        0,
+        5,
+        0,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "106",
+      "answers": [
+        4,
+        5,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "107",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "108",
+      "answers": [
+        5,
+        4,
+        5,
+        5,
+        2,
+        4,
+        0,
+        4,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        4,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "109",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        0,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "110",
+      "answers": [
+        2,
+        5,
+        5,
+        3,
+        1,
+        3,
+        1,
+        5,
+        4,
+        2,
+        5,
+        1,
+        3,
+        5,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "111",
+      "answers": [
+        2,
+        5,
+        3,
+        3,
+        1,
+        3,
+        1,
+        5,
+        1,
+        1,
+        0,
+        1,
+        3,
+        4,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        5
+      ]
+    },
+    {
+      "characterId": "112",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "113",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        5
+      ]
+    },
+    {
+      "characterId": "114",
+      "answers": [
+        3,
+        3,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        0,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "115",
+      "answers": [
+        3,
+        5,
+        4,
+        4,
+        5,
+        0,
+        1,
+        3,
+        0,
+        4,
+        1,
+        4,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "116",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        5,
+        2,
+        3,
+        4,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "117",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "118",
+      "answers": [
+        0,
+        4,
+        2,
+        0,
+        4,
+        4,
+        3,
+        2,
+        2,
+        5,
+        2,
+        4,
+        5,
+        1,
+        3,
+        3,
+        0,
+        3
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "119",
+      "answers": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "120",
+      "answers": [
+        0,
+        4,
+        2,
+        0,
+        4,
+        4,
+        5,
+        2,
+        2,
+        5,
+        4,
+        0,
+        5,
+        0,
+        2,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "121",
+      "answers": [
+        4,
+        1,
+        2,
+        3,
+        4,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        1,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "122",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "123",
+      "answers": [
+        0,
+        4,
+        3,
+        3,
+        4,
+        4,
+        2,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        0,
+        5,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "124",
+      "answers": [
+        0,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "125",
+      "answers": [
+        3,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "126",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        5,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "127",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        3,
+        0,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        5,
+        2,
+        4
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "128",
+      "answers": [
+        5,
+        4,
+        5,
+        5,
+        0,
+        5,
+        0,
+        4,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "129",
+      "answers": [
+        2,
+        5,
+        5,
+        3,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "130",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        1,
+        3,
+        1,
+        5,
+        4,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "131",
+      "answers": [
+        0,
+        4,
+        5,
+        0,
+        0,
+        4,
+        5,
+        4,
+        5,
+        1,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "132",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        1,
+        4,
+        0,
+        5,
+        0,
+        5,
+        4,
+        0,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        3,
+        7
+      ]
+    },
+    {
+      "characterId": "133",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        0,
+        5,
+        4,
+        0,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "134",
+      "answers": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "135",
+      "answers": [
+        5,
+        5,
+        5,
+        3,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        0,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "136",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        1,
+        3,
+        2,
+        5,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "137",
+      "answers": [
+        5,
+        5,
+        5,
+        1,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        0,
+        2,
+        5,
+        1,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "138",
+      "answers": [
+        2,
+        4,
+        3,
+        0,
+        0,
+        4,
+        5,
+        2,
+        5,
+        0,
+        4,
+        0,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "139",
+      "answers": [
+        5,
+        4,
+        5,
+        5,
+        1,
+        5,
+        0,
+        4,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        4,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "140",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        2,
+        0,
+        0,
+        4,
+        4,
+        5,
+        0,
+        4,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "141",
+      "answers": [
+        3,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        3,
+        4,
+        5,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "142",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        4,
+        0,
+        3,
+        4,
+        5,
+        4,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        3
+      ]
+    },
+    {
+      "characterId": "143",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        0,
+        6
+      ]
+    },
+    {
+      "characterId": "144",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        4,
+        0,
+        0,
+        4,
+        4,
+        5,
+        0,
+        0,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "145",
+      "answers": [
+        3,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        3,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        6
+      ]
+    },
+    {
+      "characterId": "146",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        5,
+        3,
+        2,
+        3,
+        4,
+        4,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        2
+      ]
+    },
+    {
+      "characterId": "147",
+      "answers": [
+        2,
+        5,
+        5,
+        1,
+        2,
+        5,
+        0,
+        5,
+        5,
+        2,
+        5,
+        0,
+        3,
+        5,
+        1,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "148",
+      "answers": [
+        0,
+        4,
+        5,
+        0,
+        0,
+        4,
+        5,
+        4,
+        5,
+        1,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "149",
+      "answers": [
+        4,
+        4,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "150",
+      "answers": [
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        1,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "151",
+      "answers": [
+        4,
+        5,
+        3,
+        1,
+        1,
+        3,
+        1,
+        4,
+        4,
+        1,
+        4,
+        0,
+        0,
+        4,
+        0,
+        4,
+        5,
+        3
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        3
+      ]
+    },
+    {
+      "characterId": "152",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "153",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        0,
+        5,
+        3,
+        2,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "154",
+      "answers": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        5,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "155",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        1,
+        0,
+        1,
+        3,
+        0,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        0,
+        5
+      ]
+    },
+    {
+      "characterId": "156",
+      "answers": [
+        4,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        0,
+        4,
+        5,
+        4,
+        0,
+        5,
+        2,
+        5,
+        4,
+        2,
+        3
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "157",
+      "answers": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        4,
+        1,
+        2,
+        5,
+        2,
+        3,
+        5,
+        1,
+        2,
+        3,
+        1,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "158",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "159",
+      "answers": [
+        2,
+        4,
+        3,
+        0,
+        0,
+        4,
+        2,
+        2,
+        4,
+        5,
+        4,
+        0,
+        5,
+        0,
+        5,
+        4,
+        0,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "162",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        6
+      ]
+    },
+    {
+      "characterId": "163",
+      "answers": [
+        3,
+        4,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "164",
+      "answers": [
+        4,
+        4,
+        3,
+        1,
+        2,
+        3,
+        2,
+        4,
+        4,
+        3,
+        0,
+        0,
+        2,
+        4,
+        5,
+        1,
+        4,
+        3
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        6,
+        1
+      ]
+    },
+    {
+      "characterId": "165",
+      "answers": [
+        2,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        2,
+        4,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "166",
+      "answers": [
+        5,
+        4,
+        5,
+        5,
+        1,
+        5,
+        0,
+        4,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "168",
+      "answers": [
+        3,
+        1,
+        0,
+        4,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "169",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "170",
+      "answers": [
+        0,
+        4,
+        2,
+        2,
+        4,
+        4,
+        5,
+        1,
+        2,
+        0,
+        2,
+        3,
+        5,
+        0,
+        2,
+        3,
+        0,
+        4
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "171",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        3,
+        0,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "172",
+      "answers": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        7
+      ]
+    },
+    {
+      "characterId": "173",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        7
+      ]
+    },
+    {
+      "characterId": "174",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "175",
+      "answers": [
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "176",
+      "answers": [
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        2,
+        5,
+        0,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        1
+      ]
+    },
+    {
+      "characterId": "177",
+      "answers": [
+        1,
+        1,
+        3,
+        2,
+        4,
+        3,
+        2,
+        1,
+        2,
+        4,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "178",
+      "answers": [
+        5,
+        5,
+        5,
+        3,
+        1,
+        5,
+        0,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        1,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        7,
+        1
+      ]
+    },
+    {
+      "characterId": "179",
+      "answers": [
+        3,
+        1,
+        4,
+        0,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        1,
+        4,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "180",
+      "answers": [
+        4,
+        3,
+        3,
+        2,
+        4,
+        3,
+        2,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "181",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "182",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "183",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "184",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "185",
+      "answers": [
+        3,
+        1,
+        0,
+        2,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "186",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        5,
+        3,
+        2,
+        3,
+        4,
+        4,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "187",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "188",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "189",
+      "answers": [
+        2,
+        4,
+        5,
+        5,
+        1,
+        4,
+        1,
+        2,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        4,
+        5
+      ]
+    },
+    {
+      "characterId": "190",
+      "answers": [
+        4,
+        1,
+        3,
+        3,
+        4,
+        3,
+        2,
+        2,
+        4,
+        5,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        1,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "191",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "192",
+      "answers": [
+        3,
+        1,
+        1,
+        4,
+        3,
+        1,
+        3,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "193",
+      "answers": [
+        3,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "194",
+      "answers": [
+        0,
+        0,
+        3,
+        5,
+        1,
+        4,
+        1,
+        4,
+        3,
+        1,
+        1,
+        1,
+        5,
+        0,
+        0,
+        5,
+        0,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        7,
+        3
+      ]
+    },
+    {
+      "characterId": "195",
+      "answers": [
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        0,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "196",
+      "answers": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        4,
+        0,
+        1,
+        5,
+        3,
+        1,
+        3,
+        2,
+        2,
+        0,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "197",
+      "answers": [
+        2,
+        5,
+        5,
+        5,
+        1,
+        4,
+        1,
+        5,
+        3,
+        1,
+        4,
+        1,
+        5,
+        0,
+        0,
+        4,
+        5,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        7,
+        4
+      ]
+    },
+    {
+      "characterId": "198",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "199",
+      "answers": [
+        0,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        4,
+        3,
+        1,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "200",
+      "answers": [
+        3,
+        2,
+        1,
+        4,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        6
+      ]
+    },
+    {
+      "characterId": "201",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        4,
+        4,
+        2,
+        3,
+        5,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "202",
+      "answers": [
+        0,
+        1,
+        1,
+        0,
+        5,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        0,
+        0,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "203",
+      "answers": [
+        4,
+        3,
+        3,
+        1,
+        5,
+        3,
+        2,
+        3,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        6,
+        2
+      ]
+    },
+    {
+      "characterId": "204",
+      "answers": [
+        4,
+        3,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "205",
+      "answers": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "206",
+      "answers": [
+        0,
+        4,
+        1,
+        0,
+        5,
+        1,
+        3,
+        3,
+        2,
+        4,
+        4,
+        4,
+        5,
+        0,
+        3,
+        4,
+        0,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "207",
+      "answers": [
+        2,
+        5,
+        4,
+        1,
+        5,
+        3,
+        1,
+        3,
+        4,
+        4,
+        0,
+        4,
+        3,
+        3,
+        0,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "208",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        3
+      ]
+    },
+    {
+      "characterId": "209",
+      "answers": [
+        2,
+        5,
+        4,
+        5,
+        1,
+        4,
+        1,
+        5,
+        4,
+        1,
+        5,
+        4,
+        0,
+        3,
+        0,
+        5,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "210",
+      "answers": [
+        0,
+        4,
+        5,
+        5,
+        0,
+        4,
+        0,
+        4,
+        5,
+        1,
+        4,
+        0,
+        5,
+        0,
+        0,
+        5,
+        5,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "211",
+      "answers": [
+        5,
+        4,
+        3,
+        3,
+        2,
+        5,
+        0,
+        2,
+        5,
+        2,
+        0,
+        5,
+        2,
+        4,
+        5,
+        4,
+        4,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "212",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        4,
+        0,
+        1,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "213",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        4,
+        4,
+        2,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "214",
+      "answers": [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        4,
+        0,
+        2,
+        5,
+        2,
+        2,
+        4,
+        1,
+        3,
+        0,
+        1,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        7
+      ]
+    },
+    {
+      "characterId": "215",
+      "answers": [
+        4,
+        4,
+        3,
+        1,
+        0,
+        3,
+        2,
+        2,
+        4,
+        3,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "216",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        0,
+        4,
+        2,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        0,
+        5,
+        4,
+        0,
+        3
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "217",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        4,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "218",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        4,
+        3,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "219",
+      "answers": [
+        0,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "220",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        0,
+        4,
+        2,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        4,
+        3
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        5
+      ]
+    },
+    {
+      "characterId": "221",
+      "answers": [
+        0,
+        4,
+        1,
+        0,
+        5,
+        4,
+        3,
+        3,
+        0,
+        4,
+        1,
+        4,
+        5,
+        0,
+        3,
+        2,
+        0,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "222",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "223",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        4,
+        3,
+        4,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "224",
+      "answers": [
+        2,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        1,
+        5,
+        3,
+        1,
+        3,
+        4,
+        3,
+        2,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "225",
+      "answers": [
+        4,
+        3,
+        3,
+        1,
+        4,
+        3,
+        2,
+        2,
+        4,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        1,
+        3
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        5,
+        4
+      ]
+    },
+    {
+      "characterId": "226",
+      "answers": [
+        4,
+        4,
+        3,
+        3,
+        2,
+        4,
+        2,
+        2,
+        4,
+        1,
+        4,
+        0,
+        5,
+        4,
+        5,
+        4,
+        4,
+        3
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "227",
+      "answers": [
+        0,
+        4,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        4,
+        3
+      ]
+    },
+    {
+      "characterId": "228",
+      "answers": [
+        3,
+        2,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "229",
+      "answers": [
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        0,
+        5,
+        5,
+        1,
+        5,
+        5,
+        0,
+        5,
+        0,
+        4,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "230",
+      "answers": [
+        0,
+        0,
+        5,
+        1,
+        1,
+        5,
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        0,
+        0,
+        4,
+        5,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        3
+      ]
+    },
+    {
+      "characterId": "231",
+      "answers": [
+        5,
+        5,
+        5,
+        5,
+        1,
+        5,
+        0,
+        4,
+        5,
+        3,
+        5,
+        5,
+        0,
+        5,
+        0,
+        4,
+        4,
+        5
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "232",
+      "answers": [
+        2,
+        5,
+        5,
+        3,
+        1,
+        3,
+        1,
+        5,
+        3,
+        2,
+        5,
+        1,
+        3,
+        5,
+        0,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        2,
+        5
+      ]
+    },
+    {
+      "characterId": "233",
+      "answers": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        5,
+        3,
+        3,
+        0,
+        1,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        4,
+        6
+      ]
+    },
+    {
+      "characterId": "234",
+      "answers": [
+        0,
+        5,
+        4,
+        5,
+        1,
+        4,
+        1,
+        5,
+        3,
+        1,
+        4,
+        4,
+        5,
+        0,
+        4,
+        5,
+        5,
+        4
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "235",
+      "answers": [
+        5,
+        5,
+        5,
+        3,
+        1,
+        5,
+        1,
+        5,
+        3,
+        1,
+        5,
+        1,
+        0,
+        5,
+        0,
+        5,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "236",
+      "answers": [
+        2,
+        2,
+        4,
+        4,
+        5,
+        5,
+        5,
+        3,
+        3,
+        4,
+        1,
+        1,
+        3,
+        0,
+        4,
+        5,
+        3,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        5,
+        1
+      ]
+    },
+    {
+      "characterId": "237",
+      "answers": [
+        2,
+        4,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        1,
+        0
+      ]
+    },
+    {
+      "characterId": "238",
+      "answers": [
+        0,
+        0,
+        5,
+        5,
+        1,
+        5,
+        1,
+        5,
+        3,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        4,
+        5,
+        5
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "239",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        0,
+        1
+      ]
+    },
+    {
+      "characterId": "240",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        4,
+        1
+      ],
+      "factionAnswer": 5,
+      "abilityPreferences": [
+        5,
+        0
+      ]
+    },
+    {
+      "characterId": "241",
+      "answers": [
+        2,
+        5,
+        3,
+        1,
+        2,
+        3,
+        2,
+        5,
+        4,
+        2,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        5,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        0,
+        6
+      ]
+    },
+    {
+      "characterId": "242",
+      "answers": [
+        3,
+        3,
+        1,
+        4,
+        3,
+        1,
+        4,
+        3,
+        3,
+        5,
+        1,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "243",
+      "answers": [
+        2,
+        2,
+        0,
+        4,
+        5,
+        0,
+        4,
+        3,
+        3,
+        4,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        5
+      ]
+    },
+    {
+      "characterId": "244",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        6
+      ]
+    },
+    {
+      "characterId": "245",
+      "answers": [
+        5,
+        4,
+        4,
+        0,
+        5,
+        4,
+        5,
+        3,
+        5,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        4,
+        4
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        6,
+        4
+      ]
+    },
+    {
+      "characterId": "246",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        3,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        0,
+        3
+      ]
+    },
+    {
+      "characterId": "247",
+      "answers": [
+        3,
+        4,
+        4,
+        4,
+        5,
+        0,
+        3,
+        3,
+        3,
+        4,
+        1,
+        4,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "248",
+      "answers": [
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        2,
+        0,
+        3,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        5
+      ]
+    },
+    {
+      "characterId": "249",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        1,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 1,
+      "abilityPreferences": [
+        1,
+        5
+      ]
+    },
+    {
+      "characterId": "250",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    },
+    {
+      "characterId": "251",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        5,
+        0,
+        4,
+        0,
+        3,
+        4,
+        1,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        7,
+        6
+      ]
+    },
+    {
+      "characterId": "252",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        6
+      ]
+    },
+    {
+      "characterId": "253",
+      "answers": [
+        3,
+        2,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        1,
+        7
+      ]
+    },
+    {
+      "characterId": "254",
+      "answers": [
+        2,
+        2,
+        3,
+        1,
+        5,
+        3,
+        2,
+        2,
+        4,
+        4,
+        0,
+        0,
+        3,
+        4,
+        5,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        2,
+        6
+      ]
+    },
+    {
+      "characterId": "255",
+      "answers": [
+        3,
+        3,
+        0,
+        4,
+        3,
+        0,
+        4,
+        0,
+        3,
+        5,
+        3,
+        2,
+        4,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        6,
+        3
+      ]
+    },
+    {
+      "characterId": "256",
+      "answers": [
+        1,
+        1,
+        1,
+        2,
+        5,
+        1,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "factionAnswer": 0,
+      "abilityPreferences": [
+        3,
+        4
+      ]
+    },
+    {
+      "characterId": "257",
+      "answers": [
+        5,
+        5,
+        5,
+        3,
+        1,
+        5,
+        1,
+        5,
+        5,
+        2,
+        5,
+        5,
+        0,
+        5,
+        1,
+        1,
+        5,
+        5
+      ],
+      "factionAnswer": 4,
+      "abilityPreferences": [
+        7,
+        5
+      ]
+    },
+    {
+      "characterId": "258",
+      "answers": [
+        2,
+        5,
+        5,
+        1,
+        2,
+        5,
+        2,
+        5,
+        5,
+        2,
+        5,
+        5,
+        3,
+        5,
+        1,
+        1,
+        4,
+        5
+      ],
+      "factionAnswer": 2,
+      "abilityPreferences": [
+        5,
+        0
+      ]
+    },
+    {
+      "characterId": "259",
+      "answers": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        5,
+        0,
+        2,
+        5,
+        2,
+        5,
+        1,
+        3,
+        5,
+        0,
+        1,
+        3,
+        1
+      ],
+      "factionAnswer": 3,
+      "abilityPreferences": [
+        5,
+        7
+      ]
+    }
+  ]
+}

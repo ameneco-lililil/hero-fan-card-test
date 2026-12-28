@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const startButton = document.getElementById("personality-start-button");
     const backButton = document.getElementById("personality-back-button");
     const retryButton = document.getElementById("personality-retry-button");
+    const modeSelect = null;
   
     const questionNumber = document.getElementById("personality-question-number");
     const progressPercent = document.getElementById("personality-progress-percent");
@@ -30,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const userOccupationSelect = document.getElementById("personality-user-occupation");
   
     let questionsData = null;
+    let activeQuestionsData = null;
     let charactersData = null;
     let currentQuestionIndex = 0;
     let answers = {};
@@ -68,10 +70,10 @@ document.addEventListener("DOMContentLoaded", function () {
       charactersData = data.characters;
   
       if (
-        questionsData.questions.length !== 15 ||
-        charactersData.characters.length !== 256
+        !questionsData || questionsData.questions.length !== 20 ||
+        !charactersData || charactersData.characters.length !== 256
       ) {
-        throw new Error("診断データの内容を確認してください（15問・256キャラクター）。");
+        throw new Error("診断データの内容を確認してください（質問20問・256キャラクター）。");
       }
     }
   
@@ -86,6 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
         currentQuestionIndex = 0;
         answers = {};
+        activeQuestionsData = window.HeroPersonalityDiagnosis.selectQuestions(questionsData);
   
         showScreen("question");
         renderQuestion();
@@ -102,54 +105,125 @@ document.addEventListener("DOMContentLoaded", function () {
   
     // 質問を表示
     function renderQuestion() {
-      const questions = questionsData.questions;
+      const questions = activeQuestionsData.questions;
       const question = questions[currentQuestionIndex];
-  
+
       const currentNumber = currentQuestionIndex + 1;
-      const percentage = Math.round(
-        (currentNumber / questions.length) * 100
-      );
-  
+      const percentage = Math.round((currentNumber / questions.length) * 100);
+
       questionNumber.textContent =
-        "QUESTION " +
-        String(currentNumber).padStart(2, "0") +
-        " / " +
-        questions.length;
-  
+        "QUESTION " + String(currentNumber).padStart(2, "0") + " / " + questions.length;
       progressPercent.textContent = percentage + "%";
       progressBar.style.width = percentage + "%";
-  
       questionTitle.textContent = question.prompt;
-  
       optionsContainer.replaceChildren();
-  
       backButton.disabled = currentQuestionIndex === 0;
-  
+
+      const navigationHint = document.getElementById("personality-navigation-hint");
+
+      // Q20: choose two different abilities and rank them.
+      if (question.type === "ability") {
+        if (navigationHint) navigationHint.textContent = "第1希望・第2希望を選択してください";
+        const intro = document.createElement("p");
+        intro.className = "personality-ability-instruction";
+        intro.textContent = "8つの特性から異なるものを2つ選び、希望する順番を指定してください。";
+        optionsContainer.appendChild(intro);
+
+        const previous = Array.isArray(answers[question.id]) ? answers[question.id] : [];
+        const selects = [];
+
+        for (let rank = 0; rank < (question.rankCount || 2); rank++) {
+          const field = document.createElement("label");
+          field.className = "personality-ability-rank-field";
+
+          const caption = document.createElement("span");
+          caption.className = "personality-ability-rank-label";
+          caption.textContent = "第" + (rank + 1) + "希望";
+
+          const select = document.createElement("select");
+          select.className = "personality-ability-rank-select";
+          select.setAttribute("aria-label", "第" + (rank + 1) + "希望");
+
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "能力・専門性を選択";
+          select.appendChild(placeholder);
+
+          question.options.forEach(function (option, index) {
+            const item = document.createElement("option");
+            item.value = String(index);
+            item.textContent = option.label;
+            select.appendChild(item);
+          });
+
+          if (Number.isInteger(previous[rank])) select.value = String(previous[rank]);
+          field.append(caption, select);
+          optionsContainer.appendChild(field);
+          selects.push(select);
+        }
+
+        const validationMessage = document.createElement("p");
+        validationMessage.className = "personality-ability-validation";
+        validationMessage.textContent = "同じ特性は重複して選べません。";
+        optionsContainer.appendChild(validationMessage);
+
+        const submit = document.createElement("button");
+        submit.type = "button";
+        submit.className = "personality-option personality-ability-submit";
+        submit.textContent = "この順位で回答する";
+        submit.disabled = true;
+        optionsContainer.appendChild(submit);
+
+        function updateAbilityForm() {
+          const values = selects.map(select => select.value);
+          const chosen = values.filter(value => value !== "");
+          const unique = new Set(chosen).size === chosen.length;
+          const complete = values.length === 2 && values.every(value => value !== "") && unique;
+
+          selects.forEach((select, selectIndex) => {
+            const others = new Set(values.filter((value, index) => index !== selectIndex && value !== ""));
+            Array.from(select.options).forEach(option => {
+              if (option.value !== "") option.disabled = others.has(option.value);
+            });
+          });
+
+          submit.disabled = !complete;
+          validationMessage.textContent = complete
+            ? "順位を確認して回答してください。"
+            : "第1希望・第2希望を選択してください。同じ特性は重複できません。";
+        }
+
+        selects.forEach(select => select.addEventListener("change", updateAbilityForm));
+        submit.addEventListener("click", function () {
+          const values = selects.map(select => select.value);
+          if (values.some(value => value === "") || new Set(values).size !== 2) return;
+          submit.blur();
+          selectAnswer(values.map(Number));
+        });
+        updateAbilityForm();
+        return;
+      }
+
+      if (navigationHint) navigationHint.textContent = "選択肢を選ぶと次の質問に進みます";
       question.options.forEach(function (option, index) {
         const button = document.createElement("button");
-  
         button.type = "button";
         button.className = "personality-option";
-        button.textContent =
-          String.fromCharCode(65 + index) + ". " + option.label;
-  
+        button.textContent = String.fromCharCode(65 + index) + ". " + option.label;
         button.addEventListener("click", function () {
-          // Prevent mobile browsers from keeping the tapped option in a focused state.
           button.blur();
           selectAnswer(index);
         });
-  
         optionsContainer.appendChild(button);
       });
     }
-  
     // 回答選択
     function selectAnswer(optionIndex) {
-      const question = questionsData.questions[currentQuestionIndex];
+      const question = activeQuestionsData.questions[currentQuestionIndex];
   
       answers[question.id] = optionIndex;
   
-      if (currentQuestionIndex < questionsData.questions.length - 1) {
+      if (currentQuestionIndex < activeQuestionsData.questions.length - 1) {
         currentQuestionIndex++;
         renderQuestion();
       } else {
@@ -175,7 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const result =
           window.HeroPersonalityDiagnosis.getDiagnosisResult(
             answers,
-            questionsData,
+            activeQuestionsData,
             charactersData,
             3
           );
@@ -199,9 +273,13 @@ document.addEventListener("DOMContentLoaded", function () {
         "正義感": "正義感",
         "知性": "知性",
         "社交性": "社交性",
-        "感情性": "感情表現",
+        "感情性": "感情性",
         "創造性": "創造性",
-        "責任感": "責任感"
+        "責任感": "責任感",
+        "野心": "野心",
+        "支配欲": "支配欲",
+        "利己性": "利己性",
+        "衝動性": "衝動性"
       };
 
       result.topMatches.forEach(function (character, index) {
@@ -229,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         card.append(rank, name, category, description);
 
-        // 1位のみ、ユーザーとの共通点を追加表示する。
+        // 1位のみ、性格12軸のうち共通度が高い特徴を表示する。
         if (index === 0) {
           const featureSection = document.createElement("section");
           featureSection.className = "personality-common-section";
@@ -241,8 +319,18 @@ document.addEventListener("DOMContentLoaded", function () {
           const featureTags = document.createElement("div");
           featureTags.className = "personality-common-tags";
 
-          const profile = result.userProfile || {};
-          const characterScores = character.scores || {};
+          const profile = result.extendedProfile || result.userProfile || {};
+          const characterScores = {
+            ...(character.scores || {}),
+            "野心": Number(character.value_axes && character.value_axes["野心"]) || 50,
+            "支配欲": Number(character.value_axes && character.value_axes["支配欲"]) || 50,
+            "利己性": Number(character.value_axes && character.value_axes["自己利益優先度"]) || 50,
+            "衝動性": Math.round(
+              (Number(character.scores && character.scores["行動力"] || 50) * 0.4) +
+              (Number(character.scores && character.scores["感情性"] || 50) * 0.35) +
+              (Number(character.value_axes && character.value_axes["手段の許容度"] || 50) * 0.25)
+            )
+          };
           const closestAxes = Object.keys(axisTagLabels)
             .map(axis => ({
               axis,
@@ -259,37 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
           });
 
           featureSection.append(featureHeading, featureTags);
-
-          const valueSection = document.createElement("section");
-          valueSection.className = "personality-common-section";
-
-          const valueHeading = document.createElement("h4");
-          valueHeading.className = "personality-common-heading";
-          valueHeading.textContent = "共通する価値観";
-
-          const valueTags = document.createElement("div");
-          valueTags.className = "personality-common-tags";
-
-          const userMotivation = result.motivation || {};
-          const characterMotivation = character.motivation_classification || {};
-          ["values", "aversion", "aspiration"].forEach(field => {
-            if (userMotivation[field] && characterMotivation[field] === userMotivation[field]) {
-              const tag = document.createElement("span");
-              tag.className = "personality-common-tag personality-common-tag-value";
-              tag.textContent = userMotivation[field];
-              valueTags.appendChild(tag);
-            }
-          });
-
-          if (valueTags.children.length === 0) {
-            const empty = document.createElement("span");
-            empty.className = "personality-common-empty";
-            empty.textContent = "今回の回答と完全に一致する価値観項目はありません";
-            valueTags.appendChild(empty);
-          }
-
-          valueSection.append(valueHeading, valueTags);
-          card.append(featureSection, valueSection);
+          card.append(featureSection);
         }
 
         resultList.appendChild(card);
@@ -299,7 +357,9 @@ document.addEventListener("DOMContentLoaded", function () {
       renderHeroType(result.heroType);
       renderRadarChart(result.heroProfile);
       renderAlignmentChart(result.alignment);
-      renderAxisChart(result.userProfile);
+      renderAxisChart(result.extendedProfile || result.userProfile);
+      const legacyValueSection = document.querySelector(".personality-value-details-section");
+      if (legacyValueSection) { legacyValueSection.hidden = true; legacyValueSection.style.display = "none"; }
       renderAssembleTeam(result);
       renderCompatibilityResults(result.userProfile, charactersData.characters, {
         userGender: userGenderSelect ? userGenderSelect.value : "unspecified",
@@ -1078,25 +1138,45 @@ document.addEventListener("DOMContentLoaded", function () {
         : [];
       const axisPercentiles = axisValues.map(item => {
         const related = personalityQuestions.filter(q => q.axes.includes(item.axis));
-        let distribution = [0];
+        // 全選択肢の組み合わせを配列で展開すると、16問×5択でも
+        // 5^16件（約1,526億件）となり、ブラウザで Invalid array length が発生する。
+        // 合計点ごとの組み合わせ数だけをMapで保持する動的計画法に変更する。
+        // 得点の分布そのものは維持しつつ、状態数を小さく抑える。
+        let distributionCounts = new Map([[0, 1]]);
         related.forEach(question => {
-          const optionScores = (question.options || []).map(option => Number(option.scores && option.scores[item.axis]));
-          const next = [];
-          distribution.forEach(total => optionScores.forEach(score => {
-            if (Number.isFinite(score)) next.push(total + score);
-          }));
-          distribution = next;
+          const optionScores = (question.options || [])
+            .map(option => Number(option.scores && option.scores[item.axis]))
+            .filter(Number.isFinite);
+
+          if (!optionScores.length) return;
+
+          const nextCounts = new Map();
+          distributionCounts.forEach((count, total) => {
+            optionScores.forEach(score => {
+              const nextTotal = total + score;
+              nextCounts.set(nextTotal, (nextCounts.get(nextTotal) || 0) + count);
+            });
+          });
+          distributionCounts = nextCounts;
         });
-        if (!related.length || !distribution.length) {
+
+        if (!related.length || !distributionCounts.size) {
           return {...item, percentile:50};
         }
-        distribution = distribution.map(total => total / related.length).sort((a,b)=>a-b);
-        let lower = 0, upper = 0;
-        distribution.forEach(value => {
-          if (value < item.value) lower++;
-          else if (value === item.value) upper++;
+
+        let lower = 0;
+        let equal = 0;
+        let totalCombinations = 0;
+        distributionCounts.forEach((count, total) => {
+          const average = total / related.length;
+          totalCombinations += count;
+          if (average < item.value) lower += count;
+          else if (average === item.value) equal += count;
         });
-        const percentile = 100 * (lower + upper / 2) / distribution.length;
+
+        const percentile = totalCombinations
+          ? 100 * (lower + equal / 2) / totalCombinations
+          : 50;
         return {...item, percentile};
       });
 
@@ -1416,10 +1496,82 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   
+    // 新規7軸：価値観・行動原理の詳細を表示
+    function renderValueAxisChart(profile) {
+      const container = document.getElementById("personality-value-axis-chart");
+      if (!container) return;
+      container.replaceChildren();
+
+      const axes = window.HeroPersonalityDiagnosis.valueAxes || [
+        "野心", "支配欲", "自己利益優先度", "秩序志向", "手段の許容度", "他者への共感", "理想追求"
+      ];
+      const descriptions = {
+        "野心": "能力・地位・影響力を高め、大きな目標や成果を実現しようとする欲求。",
+        "支配欲": "他者や組織、環境の主導権を握り、自分の意志で動かそうとする欲求。",
+        "自己利益優先度": "自分と他者の利益が衝突したとき、自分の利益をどの程度優先するか。",
+        "秩序志向": "既存のルールや制度を維持するか、変革して新しい秩序を作るかという傾向。",
+        "手段の許容度": "目的を達成するために、倫理的な妥協や強硬な手段をどこまで許容するか。",
+        "他者への共感": "他者の感情や苦痛、異なる立場を理解し、配慮しようとする傾向。",
+        "理想追求": "現実的な制約があっても、自分が信じる理想や未来像を実現しようとする傾向。"
+      };
+      const bandFor = value => value <= 20 ? "非常に低い" : value <= 40 ? "低い" : value <= 60 ? "中程度" : value <= 80 ? "高い" : "非常に高い";
+
+      axes.forEach(function (axis) {
+        const raw = profile && Number(profile[axis]);
+        const value = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : 0;
+        const row = document.createElement("article");
+        row.className = "personality-value-axis-row";
+        row.dataset.axis = axis;
+
+        const heading = document.createElement("div");
+        heading.className = "personality-value-axis-heading";
+        const label = document.createElement("h4");
+        label.className = "personality-value-axis-name";
+        label.textContent = axis;
+        const scoreGroup = document.createElement("div");
+        scoreGroup.className = "personality-value-axis-score-group";
+        const score = document.createElement("strong");
+        score.className = "personality-value-axis-value";
+        score.textContent = String(value);
+        const band = document.createElement("span");
+        band.className = "personality-value-axis-band";
+        band.textContent = bandFor(value);
+        scoreGroup.append(score, band);
+        heading.append(label, scoreGroup);
+
+        const track = document.createElement("div");
+        track.className = "personality-value-axis-track";
+        track.setAttribute("role", "meter");
+        track.setAttribute("aria-label", axis + "：" + value + "点／100点");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(value));
+        const bar = document.createElement("div");
+        bar.className = "personality-value-axis-bar";
+        bar.style.width = value + "%";
+        track.appendChild(bar);
+
+        const description = document.createElement("p");
+        description.className = "personality-value-axis-description";
+        description.textContent = descriptions[axis] || "あなたの価値観・行動原理の傾向を表す指標です。";
+
+        if (axis === "秩序志向") {
+          const direction = document.createElement("p");
+          direction.className = "personality-value-axis-direction";
+          direction.textContent = "0：変革・既存秩序の見直し　／　50：状況に応じて使い分ける　／　100：既存秩序の維持";
+          row.append(heading, track, description, direction);
+        } else {
+          row.append(heading, track, description);
+        }
+        container.appendChild(row);
+      });
+    }
+
     // もう一度診断
     retryButton.addEventListener("click", function () {
       currentQuestionIndex = 0;
       answers = {};
+      activeQuestionsData = null;
   
       clearError();
       showScreen("start");

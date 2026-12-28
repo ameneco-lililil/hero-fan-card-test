@@ -526,8 +526,8 @@
     </h2>
     <p class="personality-eyebrow">マーベル性格診断</p>
     <p class="personality-lead">
-      15の質問に答えて、<br>
-      200人以上のマーベルキャラクターから<br>
+      20問の質問に答えて、<br>
+      256人のマーベルキャラクターから<br>
       あなたの性格に最も近いキャラクターを見つけよう！
     </p>
     <p class="personality-note">
@@ -600,7 +600,7 @@
     class="personality-panel" hidden>
 
     <div class="personality-progress-info">
-      <span id="personality-question-number">QUESTION 01 / 20</span>
+      <span id="personality-question-number">QUESTION 01 / 15</span>
       <span id="personality-progress-percent">5%</span>
     </div>
 
@@ -695,7 +695,25 @@
       </section>
     </div>
 
-
+    <!-- 新規7軸：価値観・行動原理の詳細 -->
+    <section class="personality-value-details-section personality-result-full personality-result-card-frame" aria-live="polite">
+      <h3 class="personality-axis-heading">
+        VALUE &amp; MOTIVATION PROFILE
+        <span class="heading-ruby">あなたの価値観・行動原理の詳細データ</span>
+      </h3>
+      <div class="personality-value-details-intro">
+        <p>性格の傾向とは別に、あなたが何を目指し、どのような判断基準を大切にするかを表しています。</p>
+        <p>数値の高低は善悪や優劣を示すものではありません。</p>
+      </div>
+      <div id="personality-value-axis-chart" class="personality-value-axis-chart"></div>
+      <p class="personality-value-scale-note">
+        <span>0〜20：非常に低い</span>
+        <span>21〜40：低い</span>
+        <span>41〜60：中程度</span>
+        <span>61〜80：高い</span>
+        <span>81〜100：非常に高い</span>
+      </p>
+    </section>
 
     <section id="personality-assemble-team" class="personality-assemble-team personality-result-full" aria-live="polite">
       <div class="personality-assemble-heading">

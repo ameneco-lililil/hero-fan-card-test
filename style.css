@@ -5493,3 +5493,216 @@ body::before {
   background: #eef3f8 !important;
   color: #34445a !important;
 }
+
+/* STEP 5: diagnostic mode selector */
+#personality-start .personality-mode-select {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 20px;
+  text-align: left;
+}
+#personality-start .personality-mode-select label {
+  color: inherit;
+  font-weight: 700;
+}
+#personality-start .personality-mode-select select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 8px;
+  background: rgba(12,18,30,.92);
+  color: inherit;
+  font: inherit;
+}
+#personality-start .personality-mode-description {
+  margin: 0;
+  font-size: .82rem;
+  opacity: .78;
+  line-height: 1.6;
+}
+
+/* STEP 6: VALUE & MOTIVATION PROFILE — neutral, independent 7-axis panel */
+#personality-result-screen .personality-value-details-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 24px;
+  padding: 0 0 22px;
+  overflow: hidden;
+  color: #333333;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-right-width: 3px;
+  border-bottom-width: 5.5px;
+  border-radius: 12px;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .10);
+}
+#personality-result-screen .personality-value-details-section > .personality-axis-heading {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 18px;
+  padding: 22px 18px 18px;
+  border: 0;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  text-align: center;
+}
+#personality-result-screen .personality-value-details-intro {
+  width: calc(100% - 48px);
+  margin: 0 auto 18px;
+  color: #58616b;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+#personality-result-screen .personality-value-details-intro p { margin: 3px 0; }
+#personality-result-screen .personality-value-axis-chart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+#personality-result-screen .personality-value-axis-row {
+  min-width: 0;
+  padding: 15px 16px 14px;
+  border: 1px solid #d5dce2;
+  border-radius: 10px;
+  background: #f7f9fa;
+}
+#personality-result-screen .personality-value-axis-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+#personality-result-screen .personality-value-axis-name {
+  margin: 0;
+  color: #263746;
+  font-size: 15px;
+  font-weight: 800;
+}
+#personality-result-screen .personality-value-axis-score-group {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-shrink: 0;
+}
+#personality-result-screen .personality-value-axis-value {
+  color: #345d68;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+#personality-result-screen .personality-value-axis-band {
+  color: #586b73;
+  font-size: 11px;
+  font-weight: 700;
+}
+#personality-result-screen .personality-value-axis-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dce3e7;
+}
+#personality-result-screen .personality-value-axis-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: #668b91;
+  transition: width .35s ease;
+}
+#personality-result-screen .personality-value-axis-description {
+  margin: 10px 0 0;
+  color: #59636c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#personality-result-screen .personality-value-axis-direction {
+  margin: 7px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid #dce3e7;
+  color: #526a72;
+  font-size: 11px;
+  line-height: 1.65;
+}
+#personality-result-screen .personality-value-scale-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  width: calc(100% - 48px);
+  margin: 18px auto 0;
+  color: #69747d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  #personality-result-screen .personality-value-axis-chart {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 28px);
+    gap: 9px;
+  }
+  #personality-result-screen .personality-value-details-intro,
+  #personality-result-screen .personality-value-scale-note {
+    width: calc(100% - 28px);
+  }
+  #personality-result-screen .personality-value-axis-row { padding: 13px 13px 12px; }
+  #personality-result-screen .personality-value-axis-name { font-size: 14px; }
+}
+
+
+/* STEP 8: Q40 ability preference ranking */
+#personality-options .personality-ability-instruction {
+  margin: 0 0 6px;
+  color: #c8d1df;
+  font-size: 14px;
+  line-height: 1.7;
+}
+#personality-options .personality-ability-rank-field {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid #414b60;
+  border-radius: 9px;
+  background: #202736;
+}
+#personality-options .personality-ability-rank-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+#personality-options .personality-ability-rank-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #59647a;
+  border-radius: 7px;
+  background: #111a29;
+  color: #ffffff;
+  font: inherit;
+}
+#personality-options .personality-ability-rank-select:focus {
+  outline: 2px solid #d34a57;
+  outline-offset: 2px;
+}
+#personality-options .personality-ability-validation {
+  margin: 0;
+  color: #b8c2d2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#personality-options .personality-ability-submit {
+  margin-top: 8px;
+  text-align: center;
+}
+#personality-options .personality-ability-submit:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
