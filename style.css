@@ -1148,7 +1148,7 @@ h1 {
 
 
 /* =========================
-   5 AXIS RADAR CHART
+   12 AXIS PERSONALITY RADAR CHART
 ========================= */
 
 .personality-radar-chart {
@@ -5705,4 +5705,369 @@ body::before {
 #personality-options .personality-ability-submit:disabled {
   opacity: .45;
   cursor: not-allowed;
+}
+
+/* =====================================================
+   PERSONALITY ANALYSIS — editorial layout refinement
+   Scoped to the report content only.
+===================================================== */
+#personality-result-screen .personality-report-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  text-align: left !important;
+}
+#personality-result-screen .personality-report-kicker,
+#personality-result-screen .personality-report-character-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0 16px;
+  padding: 0 0 10px;
+  color: #f0d58b;
+  border-bottom: 1px solid rgba(213, 177, 96, .48);
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: .025em;
+}
+#personality-result-screen .personality-report-kicker {
+  font-size: clamp(16px, 2vw, 20px);
+  color: #ffe5a1;
+}
+#personality-result-screen .personality-report-paragraph {
+  margin: 0 0 13px !important;
+  color: #e5e9f0 !important;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: .015em;
+}
+#personality-result-screen .personality-report-intro {
+  margin-bottom: 7px !important;
+  color: #ffffff !important;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+#personality-result-screen .personality-report-tag-lead {
+  margin-bottom: 10px !important;
+  color: #cbd2df !important;
+}
+#personality-result-screen .personality-report-axis-tags {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+#personality-result-screen .personality-report-axis-tag {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid rgba(210, 174, 94, .34);
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(209, 171, 88, .13), rgba(255,255,255,.035));
+}
+#personality-result-screen .personality-report-axis-tag-name {
+  flex: 0 0 auto;
+  color: #f1d28a;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#personality-result-screen .personality-report-axis-tag-description {
+  color: #d8deea;
+  font-size: 11px;
+  line-height: 1.65;
+}
+#personality-result-screen .personality-report-strength {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 2px 0 12px !important;
+  padding: 9px 13px;
+  border-left: 4px solid #e2b93f;
+  border-radius: 3px 6px 6px 3px;
+  background: linear-gradient(90deg, #fff0a8 0%, #ffe58a 100%);
+  color: #292316 !important;
+  font-weight: 800;
+  line-height: 1.8;
+  box-shadow: 0 2px 10px rgba(0,0,0,.13);
+}
+#personality-result-screen .personality-report-achievement {
+  margin-bottom: 24px !important;
+}
+#personality-result-screen .personality-report-character-heading {
+  margin-top: 7px;
+  margin-bottom: 13px;
+  padding: 0 0 10px;
+  color: #f1d28a;
+}
+#personality-result-screen .personality-report-character-story {
+  margin-bottom: 23px !important;
+  padding: 0 0 4px;
+}
+#personality-result-screen .personality-report-closing {
+  margin: 0 0 27px !important;
+  padding: 16px 17px;
+  border: 1px solid rgba(210, 174, 94, .32);
+  border-radius: 8px;
+  background: rgba(255,255,255,.045);
+  color: #f1e8d2 !important;
+}
+#personality-result-screen .personality-first-appearance {
+  width: 100%;
+  margin: 4px 0 2px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(210, 174, 94, .35);
+}
+#personality-result-screen .personality-first-appearance-heading {
+  margin-top: 0;
+  font-size: 15px;
+}
+#personality-result-screen .personality-first-appearance-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 14px;
+  border: 1px solid rgba(210, 174, 94, .34);
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+}
+#personality-result-screen .personality-first-appearance-poster {
+  display: block;
+  flex: 0 0 104px;
+  width: 104px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  background: #111722;
+  box-shadow: 0 4px 14px rgba(0,0,0,.32);
+}
+#personality-result-screen .personality-first-appearance-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#personality-result-screen .personality-first-appearance-title {
+  margin: 1px 0 9px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+#personality-result-screen .personality-first-appearance-synopsis {
+  margin: 0 0 12px;
+  color: #dce2ec;
+  font-size: 12px;
+  line-height: 1.85;
+}
+#personality-result-screen .personality-first-appearance-meta {
+  margin: 0;
+  color: #9ca8ba;
+  font-size: 10px;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  #personality-result-screen .personality-report-axis-tags {
+    grid-template-columns: 1fr;
+  }
+  #personality-result-screen .personality-first-appearance-card {
+    gap: 12px;
+    padding: 11px;
+  }
+  #personality-result-screen .personality-first-appearance-poster {
+    flex-basis: 86px;
+    width: 86px;
+  }
+  #personality-result-screen .personality-first-appearance-title {
+    font-size: 13px;
+  }
+  #personality-result-screen .personality-first-appearance-synopsis {
+    font-size: 11px;
+  }
+}
+
+
+/* =====================================================
+   PERSONALITY ANALYSIS — 2026-12-31 visual revision
+   Scoped to the report content only.
+===================================================== */
+#personality-result-screen .personality-report-content,
+#personality-result-screen .personality-report-content p,
+#personality-result-screen .personality-report-content h4,
+#personality-result-screen .personality-report-content h5,
+#personality-result-screen .personality-report-content span {
+  color: #333333 !important;
+}
+#personality-result-screen .personality-report-kicker {
+  color: #333333 !important;
+  font-weight: 900 !important;
+  padding: 10px 14px 11px !important;
+  border-left: 5px solid #c62828 !important;
+  border-bottom: 1px solid #e4d5b2 !important;
+  background: linear-gradient(90deg, #fff4c9 0%, #fffaf0 100%) !important;
+  border-radius: 4px !important;
+}
+#personality-result-screen .personality-report-character-heading {
+  color: #333333 !important;
+  font-weight: 900 !important;
+  border-bottom: 2px solid #d9c99f !important;
+}
+#personality-result-screen .personality-report-paragraph,
+#personality-result-screen .personality-report-intro,
+#personality-result-screen .personality-report-tag-lead,
+#personality-result-screen .personality-report-achievement,
+#personality-result-screen .personality-report-character-story,
+#personality-result-screen .personality-report-closing {
+  color: #333333 !important;
+}
+#personality-result-screen .personality-report-axis-tag {
+  border: 1px solid var(--axis-border, #d7d7d7) !important;
+  background: var(--axis-bg, #f5f5f5) !important;
+  border-radius: 7px !important;
+}
+#personality-result-screen .personality-report-axis-tag-name {
+  color: var(--axis-text, #333333) !important;
+  font-weight: 900 !important;
+}
+#personality-result-screen .personality-report-axis-tag-description {
+  color: #333333 !important;
+}
+#personality-result-screen .personality-report-axis-行動力 { --axis-bg:#fff0e6; --axis-border:#edb18c; --axis-text:#a84b18; }
+#personality-result-screen .personality-report-axis-協調性 { --axis-bg:#eaf5ed; --axis-border:#a7cfb0; --axis-text:#34734a; }
+#personality-result-screen .personality-report-axis-正義感 { --axis-bg:#eaf1ff; --axis-border:#a9bee9; --axis-text:#315b9a; }
+#personality-result-screen .personality-report-axis-知性 { --axis-bg:#eeeaff; --axis-border:#bdb0e8; --axis-text:#634a9b; }
+#personality-result-screen .personality-report-axis-社交性 { --axis-bg:#fff0f4; --axis-border:#e8b2c2; --axis-text:#a34365; }
+#personality-result-screen .personality-report-axis-感情性 { --axis-bg:#fff5e4; --axis-border:#e8cb91; --axis-text:#91651c; }
+#personality-result-screen .personality-report-axis-創造性 { --axis-bg:#e8f6f7; --axis-border:#9fcfd2; --axis-text:#26727a; }
+#personality-result-screen .personality-report-axis-責任感 { --axis-bg:#edf1f3; --axis-border:#b8c5cc; --axis-text:#4a626e; }
+#personality-result-screen .personality-report-axis-野心 { --axis-bg:#fcebea; --axis-border:#e5aaa5; --axis-text:#a33d36; }
+#personality-result-screen .personality-report-axis-支配欲 { --axis-bg:#f0eafa; --axis-border:#c4b0df; --axis-text:#70499a; }
+#personality-result-screen .personality-report-axis-利己性 { --axis-bg:#f5f0e8; --axis-border:#d3c0a4; --axis-text:#795d37; }
+#personality-result-screen .personality-report-axis-衝動性 { --axis-bg:#fff0e9; --axis-border:#eab39a; --axis-text:#a34d2d; }
+#personality-result-screen .personality-report-strength {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 13px 18px !important;
+  margin: 4px 0 17px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(105deg, #fff2bd 0%, #ffe0b8 100%) !important;
+  color: #e45c61 !important;
+  font-size: clamp(15px, 1.8vw, 19px) !important;
+  font-weight: 900 !important;
+  line-height: 1.8 !important;
+  box-shadow: none !important;
+}
+#personality-result-screen .personality-report-strength {
+  -webkit-text-fill-color: #e45c61 !important;
+}
+#personality-result-screen .personality-report-closing {
+  padding: 0 !important;
+  margin: 0 0 27px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #333333 !important;
+}
+#personality-result-screen .personality-first-appearance-card {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 30px !important;
+  padding: 26px !important;
+  border: 1px solid #e2ddcf !important;
+  border-radius: 15px !important;
+  background: #f1f1f1 !important;
+}
+#personality-result-screen .personality-first-appearance-poster {
+  flex: 0 0 220px !important;
+  width: 220px !important;
+  max-width: 220px !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+  border-radius: 9px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.16) !important;
+}
+#personality-result-screen .personality-first-appearance-info { padding-top: 2px !important; }
+#personality-result-screen .personality-first-appearance-title {
+  color: #777777 !important;
+  font-size: clamp(18px, 2vw, 24px) !important;
+  font-weight: 800 !important;
+  margin: 0 0 13px !important;
+}
+#personality-result-screen .personality-first-appearance-synopsis {
+  color: #555555 !important;
+  font-size: 15px !important;
+  line-height: 1.95 !important;
+  margin-bottom: 20px !important;
+}
+#personality-result-screen .personality-first-appearance-meta {
+  color: #9a9a9a !important;
+  font-size: 12px !important;
+}
+@media (max-width: 700px) {
+  #personality-result-screen .personality-first-appearance-card { gap: 14px !important; padding: 13px !important; }
+  #personality-result-screen .personality-first-appearance-poster { flex-basis: 105px !important; width: 105px !important; max-width: 105px !important; }
+  #personality-result-screen .personality-first-appearance-synopsis { font-size: 12px !important; line-height: 1.75 !important; }
+  #personality-result-screen .personality-first-appearance-title { font-size: 15px !important; }
+}
+
+/* HERO FAN CARD — requested result-screen refinements */
+#personality-result-screen .personality-first-appearance-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+#personality-result-screen .personality-first-appearance-heading {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 0 11px !important;
+  border-bottom: 1px solid #d4d0c6 !important;
+  color: #555 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+#personality-result-screen .personality-first-appearance-media {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+}
+#personality-result-screen .personality-report-strength {
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  padding: 10px 14px !important;
+}
+#personality-result-screen .personality-report-kicker {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px !important;
+  padding: 13px 19px 14px 22px !important;
+  border: 2px solid #252525 !important;
+  border-left: 8px solid #c62828 !important;
+  border-bottom: 5px solid #252525 !important;
+  border-radius: 2px !important;
+  background-color: #ffd84d !important;
+  background-image: radial-gradient(rgba(198,40,40,.16) 1px, transparent 1.5px), linear-gradient(105deg, #ffe56b, #ffcb3e) !important;
+  background-size: 7px 7px, auto !important;
+  color: #202020 !important;
+  font-family: Impact, "Arial Black", "Noto Sans JP", sans-serif !important;
+  font-size: clamp(17px, 2vw, 22px) !important;
+  font-weight: 1000 !important;
+  letter-spacing: .025em !important;
+  line-height: 1.45 !important;
+  text-shadow: 1px 1px 0 rgba(255,255,255,.75), 2px 2px 0 rgba(0,0,0,.12) !important;
+  box-shadow: 4px 5px 0 #252525 !important;
+  transform: skew(-1deg);
+}
+@media (max-width: 700px) {
+  #personality-result-screen .personality-first-appearance-media { gap: 14px; }
+  #personality-result-screen .personality-report-kicker { padding: 11px 13px 12px !important; }
 }

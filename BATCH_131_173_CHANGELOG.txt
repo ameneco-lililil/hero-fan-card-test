@@ -1,0 +1,5 @@
+HERO FAN CARD v145 — 40 character analysis additions
+対象：既存キャラクターデータ配列の次の40件（配列位置131〜170）。キャラクターIDは131〜159、162〜166、168〜173。
+追加項目：personalityAnalysis（displayName / personDisplayName / shortIntro / achievement / narrative）、firstAppearance（title / year / category / director / synopsis）。
+診断ロジック、質問データ、回答パターン、相性診断、UIコードは変更していません。
+段落③はv142で修正した共通ロジックを維持し、ユーザーとTOP1キャラクターの12軸比較で最も差が小さい軸を使用します。

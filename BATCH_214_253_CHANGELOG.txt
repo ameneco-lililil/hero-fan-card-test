@@ -1,0 +1,5 @@
+BATCH 214-253
+対象: キャラクターID 214〜253（40名）
+personalityAnalysis: displayName / personDisplayName / shortIntro / achievement / narrative を追加。
+映像作品での初登場情報が明確なキャラクターには firstAppearance を追加。映像作品のないキャラクターは空欄のまま。
+診断ロジック・質問・回答パターン・相性診断は変更なし。

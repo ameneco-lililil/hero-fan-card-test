@@ -1,0 +1,17 @@
+HERO FAN CARD v143 — 更新内容
+
+今回の追加対象：キャラクターID 051〜090（40キャラクター）
+
+各キャラクターに追加した項目：
+- personalityAnalysis.displayName
+- personalityAnalysis.personDisplayName
+- personalityAnalysis.shortIntro
+- personalityAnalysis.achievement
+- personalityAnalysis.narrative
+- firstAppearance（映像作品内の初登場作品情報。該当するキャラクターのみ）
+
+実装方針：
+- v142の段落③共通ロジックを維持。ユーザーとTOP1キャラクターの12軸を比較し、差が最も小さい軸を段落②・③で共通使用。
+- 診断ロジック、質問、回答パターン、相性診断、UI構造は変更していません。
+- Jeff the Land Shark、Squirrel Girlは対象時点で該当する映像作品の初登場情報を設定せず、作品カードを表示しない構成です。
+- ポスター画像URLは未設定。firstAppearanceの文字情報のみ登録しています。

@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       renderPersonalizedReport(result);
       renderHeroType(result.heroType);
-      renderRadarChart(result.heroProfile);
+      renderRadarChart(result.extendedProfile || result.userProfile);
       renderAlignmentChart(result.alignment);
       renderAxisChart(result.extendedProfile || result.userProfile);
       const legacyValueSection = document.querySelector(".personality-value-details-section");
@@ -1009,99 +1009,179 @@ document.addEventListener("DOMContentLoaded", function () {
       return paragraphs;
     }
 
+    const PERSONALITY_AXES_12 = ["行動力", "協調性", "正義感", "知性", "社交性", "感情性", "創造性", "責任感", "野心", "支配欲", "利己性", "衝動性"];
+
+    function getCharacter12AxisScores(character) {
+      const scores = character && character.scores || {};
+      const values = character && character.value_axes || {};
+      return {
+        ...scores,
+        "野心": Number(values["野心"]) || 50,
+        "支配欲": Number(values["支配欲"]) || 50,
+        "利己性": Number(values["自己利益優先度"]) || 50,
+        "衝動性": Math.round(
+          (Number(scores["行動力"]) || 50) * 0.4 +
+          (Number(scores["感情性"]) || 50) * 0.35 +
+          (Number(values["手段の許容度"]) || 50) * 0.25
+        )
+      };
+    }
+
     function renderPersonalizedReport(result) {
       const container = document.getElementById("personality-report-content");
-      if (!container || !result || !result.userProfile || !result.topMatches.length) return;
+      if (!container || !result || !result.topMatches || !result.topMatches.length) return;
 
-      const profile = result.userProfile;
       const character = result.topMatches[0];
-      const fullName = character.name || "このキャラクター";
-      const name = fullName.split("／")[0];
-      const traits = {
-        "行動力": ["行動を起こす速さ", "勢いが先に立ち、準備や周囲の歩調を見落とすこと"],
-        "協調性": ["周囲と歩調を合わせる感覚", "相手を優先しすぎて、自分の希望を後回しにすること"],
-        "正義感": ["自分なりの正しさを大切にする気持ち", "正しさにこだわるあまり、別の立場や事情を受け入れにくくなること"],
-        "知性": ["情報を読み解き、先を見通して判断する力", "考えを巡らせすぎて、動き出すタイミングを逃すこと"],
-        "社交性": ["人との関わりを広げる力", "人との関わりに気を配りすぎて、一人で落ち着く時間が足りなくなること"],
-        "感情性": ["感情の動きや人の気持ちを受け取る感度", "感情が大きく揺れたとき、冷静さを保つのが難しくなること"],
-        "創造性": ["既存の方法にとらわれない発想力", "独自の方法を優先して、周囲との認識にずれが生まれること"],
-        "責任感": ["自分の役割や選択に向き合い結果を引き受ける姿勢", "何でも自分で背負い込み、助けを求めるのが遅くなること"]
+      const fullName = String(character.name || "このキャラクター");
+      const custom = character.personalityAnalysis || {};
+      const name = String(custom.displayName || fullName.split("／")[0]);
+      const personDisplayName = String(custom.personDisplayName || fullName.split("／").pop() || name);
+      const profile = result.extendedProfile || result.userProfile || {};
+      const characterScores = getCharacter12AxisScores(character);
+      const axisNames = PERSONALITY_AXES_12;
+      const axisDescriptions = {
+        "行動力": "考えたことを実際の行動に移す力",
+        "協調性": "周囲と歩調を合わせ、協力関係を築く力",
+        "正義感": "自分が正しいと信じることを大切にする姿勢",
+        "知性": "情報を整理し、筋道を立てて判断する力",
+        "社交性": "人との接点を広げ、関係を築く力",
+        "感情性": "自分や他者の感情を敏感に受け取る感受性",
+        "創造性": "既存の枠にとらわれず、新しい発想を生み出す力",
+        "責任感": "自分の役割や選択に最後まで向き合う姿勢",
+        "野心": "高い目標を掲げ、現状を超えようとする意欲",
+        "支配欲": "状況の主導権を握り、自分の意思で動かそうとする傾向",
+        "利己性": "自分の利益や必要性を優先して判断する傾向",
+        "衝動性": "直感や感情をもとに素早く動く傾向"
       };
-      const axisNames = Object.keys(traits);
-      const userScores = axisNames.map(axis => ({ axis, value: Number(profile[axis]) || 0 }));
-      const charScores = character.scores || {};
-      const strongest = [...userScores].sort((a,b) => b.value-a.value).slice(0,2);
-      const weakest = [...userScores].sort((a,b) => a.value-b.value).slice(0,2);
-      const closest = axisNames.map(axis => ({
+
+      // TOP1カードの「あなたと共通する特徴」と同じ12軸比較。差が小さい順に最大4軸。
+      const commonAxes = axisNames.map(axis => ({
         axis,
-        gap: Math.abs((Number(profile[axis]) || 0) - (Number(charScores[axis]) || 0))
-      })).sort((a,b) => a.gap-b.gap).slice(0,2).map(item => item.axis);
-      const characterStrong = axisNames
-        .map(axis => ({axis, value:Number(charScores[axis]) || 0}))
-        .sort((a,b) => b.value-a.value).slice(0,2).map(item => item.axis);
-      const characterLow = axisNames
-        .map(axis => ({axis, value:Number(charScores[axis]) || 0}))
-        .sort((a,b) => a.value-b.value).slice(0,2).map(item => item.axis);
-      const axisMeaning = axis => traits[axis][0];
-      const overlapText = closest.map(axis => `${axis}（${axisMeaning(axis)}）`).join("と");
-      const userStrengthText = strongest.map(item => `${item.axis}（${axisMeaning(item.axis)}）`).join("と");
-      const characterStrengthText = characterStrong.map(axis => axisMeaning(axis)).join("と");
-      const characterDescription = String(character.description || "独自の価値観と行動傾向を持つキャラクターです。").replace(/[。．]+$/, "");
-      const weakText = weakest.map(item => `${item.axis}では、${traits[item.axis][1]}`).join("こと。また、");
+        gap: Math.abs((Number(profile[axis]) || 0) - (Number(characterScores[axis]) || 0))
+      })).sort((a, b) => a.gap - b.gap).slice(0, 4).map(item => item.axis);
 
-      // キャラクター本人の思想・目的に結びつけた締めくくり。
-      // 登録説明文から読み取れる人物像を優先し、陣営だけで定型文を決めない。
-      const closingById = {
-        "027": `その知性や行動力を、自分の信じる理想を押し通すために使うのか、それとも誰かの可能性を広げるために使うのか。${name}の姿は、力や才能を何のために使うのかを考えさせます。あなたなら、どんな選択をするでしょうか。`,
-        "137": `相手の心理を読み取る力や発想力を、誰かを理解するために使うのか、自分の思いどおりに操るために使うのか。カサンドラ・ノヴァの姿は、他者を理解することと尊重することの違いを突きつけます。あなたなら、その力を何のために使うでしょうか。`,
-        "001": `生み出した技術や知性は、名声を得るためにも、誰かを守るためにも使えます。トニー・スタークの歩みは、自分の才能にどんな責任を持つのかを問いかけます。あなたなら、その力を何のために使うでしょうか。`,
-        "002": `信念を貫くことと、異なる考えを持つ相手と向き合うこと。その両方をどう両立させるのか、スティーブ・ロジャースの姿が問いかけます。あなたなら、何を譲らず、誰と共に進むでしょうか。`,
-        "026": `誰かに認められたいという思いと、自分自身の道を選ぶ意志。ロキの歩みは、その二つにどう折り合いをつけるのかを考えさせます。あなたなら、自分の価値を何によって証明するでしょうか。`,
-        "029": `圧倒的な力を手にしたとき、それを自分の正当性を示すために使うのか、誰かと共に未来を築くために使うのか。ヘラの姿は、力と支配の境界を考えさせます。あなたなら、どんな道を選ぶでしょうか。`,
-        "030": `知識や魔術を自分の欲求のために使うのか、それとも誰かとのつながりのために使うのか。アガサの歩みは、自由であることと他者を信頼することの関係を考えさせます。あなたなら、何を選ぶでしょうか。`,
-        "024": `人の目を引く演出や巧みな話術は、真実を伝えるためにも、真実を覆い隠すためにも使えます。ミステリオの姿は、他者からの評価と自分自身の価値を考えさせます。あなたなら、何を本当の評価だと考えるでしょうか。`,
-        "023": `優れた知識や技術への誇りは、大きな成果を生む一方で、執着によって判断を曇らせることもあります。ドクター・オクトパスの姿は、目的とそのために払う代償を問いかけます。あなたなら、どこで立ち止まるでしょうか。`,
-        "028": `論理だけで世界を正そうとしたとき、そこに生きる人々の意思を見落としてしまうことがあります。ウルトロンの姿は、正しさを誰が決めるのかを問いかけます。あなたなら、どんな声に耳を傾けるでしょうか。`,
-        "039": `理想を掲げるだけでなく、異なる立場の相手と共存する道を探すこと。プロフェッサーXの姿は、信念を対話へとつなげる難しさと大切さを示しています。あなたなら、どんな未来を誰と築くでしょうか。`,
-        "036": `誰かを守るために距離を置くのか、それでも仲間と共に歩むのか。ローガンの歩みは、不器用な優しさと誰かを守る覚悟を考えさせます。あなたなら、誰のために一歩を踏み出すでしょうか。`,
-        "037": `冗談や破天荒な振る舞いの奥にある、大切な人を守りたいという思い。デッドプールの姿は、自分らしさを失わずに誰かとつながる方法を考えさせます。あなたなら、その個性を誰のために使うでしょうか。`,
-        "027": `その知性や行動力を、自分の目的を押し通すために使うのか、それとも誰かの可能性を広げるために使うのか。サノスの姿は、力や才能を何のために使うのかを考えさせます。あなたなら、どんな選択をするでしょうか。`
+      // ユーザーとTOP1キャラクターの12軸を比較し、
+      // 両者の数値差が最も小さい「共通性の高い軸」を段落③にも使用する。
+      // 段落②の比較結果と同じ基準にすることで、キャラクター側の実際のスコアと
+      // 無関係な軸を「共通する強み」として紹介してしまうことを防ぐ。
+      const sharedStrongestAxis = commonAxes[0] || "行動力";
+      const sharedAxisDescription = axisDescriptions[sharedStrongestAxis];
+
+      const shortIntro = custom.shortIntro || String(character.description || "独自の価値観と行動傾向を持つ").replace(/[。．]+$/, "");
+      const achievement = custom.achievement || "自分の能力と経験を生かして数々の困難に向き合い、自らの選択に責任を持って行動してきました。";
+      const narrative = custom.narrative || String(character.description || `${personDisplayName}は、独自の価値観と行動傾向を持つ人物です。`);
+
+      const alignment = String(result.alignment && result.alignment.alignment || result.alignment || result.faction || "HERO").toUpperCase();
+      const closingByAlignment = {
+        "HERO": `自分の力を何のために使うのか。そして、誰と一緒に歩むのか。${name}と重なるあなたの姿には、大切な人や信じるものを守るために、自分の力を役立てようとする可能性が表れています。`,
+        "DARK HERO": `自分の力を何のために使うのか。そして、誰と一緒に歩むのか。${name}と重なるあなたの姿には、自分なりの正義を貫く意志と、そのためにどこまでの手段を選ぶのかという問いが表れています。`,
+        "VILLAIN": `自分の力を何のために使うのか。そして、誰と一緒に歩むのか。${name}と重なるあなたの姿には、自らの目的を実現しようとする強い意志が表れています。その力を何に向け、どこまでを許容するのかが、あなたの選択を形づくるでしょう。`
       };
-      let closing = closingById[String(character.characterId || character.id || "")];
-      if (!closing) {
-        const desc = characterDescription;
-        if (/支配|野心|独善|自己利益|承認欲求|執着/.test(desc)) {
-          closing = `自分の信念や目的を強く持つことは、大きな推進力になります。一方で、それを優先するあまり、周囲の意思を置き去りにしていないかも問われます。${name}の姿を通して、あなたなら自分の望みと他者の意思をどう両立させるでしょうか。`;
-        } else if (/仲間|家族|守る|責任|共感/.test(desc)) {
-          closing = `自分の力を何のために使うのか。そして、誰と一緒に歩むのか。${name}の姿は、大切な人や仲間とのつながりが選択をどう変えるのかを考えさせます。あなたなら、誰のためにその力を使うでしょうか。`;
-        } else if (/知性|研究|分析|計画|戦略/.test(desc)) {
-          closing = `知識や計画は、可能性を切り開く力にも、考えに固執する原因にもなります。${name}の姿は、考え抜いた先で何を選び、どう行動するのかを問いかけます。あなたなら、その力をどんな未来につなげるでしょうか。`;
-        } else {
-          closing = `${name}の人物像は、自分の個性や能力をどのように生かすのかを考えさせます。あなたなら、その力を何のために使い、どんな道を選ぶでしょうか。`;
-        }
-      }
-
-      const paragraphs = [
-        `もしあなたがマーベルの世界にいたら……\nあなたも${name}のように、${characterDescription}。あなたの診断結果では、特に${overlapText}の面に共通点が見られます。`,
-        `あなたの強みは、${userStrengthText}にあります。${name}が持つ${characterStrengthText}とも重なる部分があり、状況を見極めたり、自分なりの方法で局面を動かしたりする場面で、その個性が表れそうです。`,
-        closing
-      ];
 
       container.replaceChildren();
-      paragraphs.forEach((text, index) => {
-        const p = document.createElement("p");
-        p.className = "personality-report-paragraph";
 
-        // 冒頭の定型文の後で必ず改行する
-        if (index === 0 && text.startsWith("もしあなたがマーベルの世界にいたら……\n")) {
-          p.appendChild(document.createTextNode("もしあなたがマーベルの世界にいたら……"));
-          p.appendChild(document.createElement("br"));
-          p.appendChild(document.createTextNode(text.slice("もしあなたがマーベルの世界にいたら……\n".length)));
-        } else {
-          p.textContent = text;
-        }
-        container.appendChild(p);
+      // ① 導入見出し
+      const introHeading = document.createElement("h4");
+      introHeading.className = "personality-report-kicker";
+      introHeading.textContent = "▶︎ もしあなたがマーベルの世界にいたら……";
+      container.appendChild(introHeading);
+
+      // ② キャラクター紹介と共通性格タグ
+      const introParagraph = document.createElement("p");
+      introParagraph.className = "personality-report-paragraph personality-report-intro";
+      introParagraph.textContent = `あなたも${name}のように、${shortIntro}人物かもしれません。`;
+      container.appendChild(introParagraph);
+
+      const tagLead = document.createElement("p");
+      tagLead.className = "personality-report-paragraph personality-report-tag-lead";
+      tagLead.textContent = "あなたの診断結果では、特に下記の面に共通点が見られます。";
+      container.appendChild(tagLead);
+
+      const tagList = document.createElement("ul");
+      tagList.className = "personality-report-axis-tags";
+      commonAxes.forEach(axis => {
+        const item = document.createElement("li");
+        item.className = `personality-report-axis-tag personality-report-axis-${axis}`;
+        const label = document.createElement("span");
+        label.className = "personality-report-axis-tag-name";
+        label.textContent = `【${axis}】`;
+        const description = document.createElement("span");
+        description.className = "personality-report-axis-tag-description";
+        description.textContent = axisDescriptions[axis];
+        item.append(label, description);
+        tagList.appendChild(item);
       });
+      container.appendChild(tagList);
+
+      // ③ 強みのハイライトとキャラクター固有の実績
+      const strength = document.createElement("p");
+      strength.className = "personality-report-paragraph personality-report-strength";
+      strength.textContent = `あなたの強みは、特に${sharedStrongestAxis}、つまり${sharedAxisDescription}にあります。`;
+      container.appendChild(strength);
+
+      const shared = document.createElement("p");
+      shared.className = "personality-report-paragraph personality-report-achievement";
+      shared.textContent = `${name}が持つ${sharedStrongestAxis}（${sharedAxisDescription}）と重なる部分があります。${name}は、${achievement}`;
+      container.appendChild(shared);
+
+      // ④ キャラクター固有の人物紹介
+      const characterHeading = document.createElement("h4");
+      characterHeading.className = "personality-report-character-heading";
+      characterHeading.textContent = `▶︎ ${personDisplayName}という人物`;
+      container.appendChild(characterHeading);
+
+      const characterParagraph = document.createElement("p");
+      characterParagraph.className = "personality-report-paragraph personality-report-character-story";
+      characterParagraph.textContent = narrative;
+      container.appendChild(characterParagraph);
+
+      // ⑤ 陣営判定に応じた締めくくり
+      const closing = document.createElement("p");
+      closing.className = "personality-report-paragraph personality-report-closing";
+      closing.textContent = closingByAlignment[alignment] || closingByAlignment.HERO;
+      container.appendChild(closing);
+
+      // TOP1キャラクターのMCU初登場作品。データが登録されているキャラクターのみ表示。
+      const first = character.firstAppearance || custom.firstAppearance;
+      if (first && first.title) {
+        const workSection = document.createElement("section");
+        workSection.className = "personality-first-appearance";
+        const workHeading = document.createElement("h4");
+        workHeading.className = "personality-report-character-heading personality-first-appearance-heading";
+        workHeading.textContent = `▶︎ ${fullName}の${first.sectionLabel || "初登場作品"}`;
+
+        const workCard = document.createElement("div");
+        workCard.className = "personality-first-appearance-card";
+        workCard.appendChild(workHeading);
+        const workMedia = document.createElement("div");
+        workMedia.className = "personality-first-appearance-media";
+        if (first.poster) {
+          const poster = document.createElement("img");
+          poster.className = "personality-first-appearance-poster";
+          poster.src = first.poster;
+          poster.alt = `${first.title}のポスター`;
+          poster.loading = "lazy";
+          poster.referrerPolicy = "no-referrer";
+          poster.onerror = () => { poster.style.display = "none"; };
+          workMedia.appendChild(poster);
+        }
+        const workInfo = document.createElement("div");
+        workInfo.className = "personality-first-appearance-info";
+        const workTitle = document.createElement("h5");
+        workTitle.className = "personality-first-appearance-title";
+        workTitle.textContent = first.title;
+        const synopsis = document.createElement("p");
+        synopsis.className = "personality-first-appearance-synopsis";
+        synopsis.textContent = first.synopsis || "";
+        const meta = document.createElement("p");
+        meta.className = "personality-first-appearance-meta";
+        meta.textContent = [first.year, first.category, first.director ? `監督：${first.director}` : ""].filter(Boolean).join("　／　");
+        workInfo.append(workTitle, synopsis, meta);
+        workMedia.appendChild(workInfo);
+        workCard.appendChild(workMedia);
+        workSection.appendChild(workCard);
+        container.appendChild(workSection);
+      }
     }
 
     // 不足特性ごとに専門メンバーを選ぶ補完型チーム
@@ -1114,8 +1194,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const topIds = new Set(result.topMatches.map(c => String(c.id || c.characterId || "")));
       const allCharacters = charactersData && Array.isArray(charactersData.characters)
         ? charactersData.characters : [];
-      const axes = ["行動力", "協調性", "正義感", "知性", "社交性", "感情性", "創造性", "責任感"];
-      const profile = result.userProfile || {};
+      const axes = PERSONALITY_AXES_12;
+      const profile = result.extendedProfile || result.userProfile || {};
       const axisMeta = {
         "行動力": {name:"INITIATOR", jp:"行動・突破", intro:"迷いを振り切って一歩を踏み出し、停滞した状況を動かす実行力をもたらします。", detail:"決断したらすぐに動き、危険な局面でも前進する力"},
         "協調性": {name:"CONNECTOR", jp:"連携・調和", intro:"異なる考えを持つ仲間をつなぎ、チームとして力を発揮するための調整力をもたらします。", detail:"仲間の立場を理解し、協力関係を築く力"},
@@ -1124,7 +1204,11 @@ document.addEventListener("DOMContentLoaded", function () {
         "社交性": {name:"COMMUNICATOR", jp:"対話・交流", intro:"人との接点を広げ、交渉や発信を通じてチームの可能性を広げます。", detail:"初対面の相手とも関係を築き、周囲を巻き込む力"},
         "感情性": {name:"EMPATH", jp:"共感・感受", intro:"人の痛みや感情の機微をくみ取り、合理性だけでは見落とす大切な視点をもたらします。", detail:"他者の気持ちを感じ取り、感情を行動の原動力に変える力"},
         "創造性": {name:"INNOVATOR", jp:"創造・発想", intro:"既存の常識に縛られない発想で、新しい選択肢や予想外の解決策を生み出します。", detail:"独創的なアイデアで、前例のない方法を生み出す力"},
-        "責任感": {name:"GUARDIAN", jp:"責任・守護", intro:"任された役割を最後まで背負い、大切な仲間や目的を守り抜く安定感をもたらします。", detail:"困難から逃げず、最後まで役割と仲間を守り抜く力"}
+        "責任感": {name:"GUARDIAN", jp:"責任・守護", intro:"任された役割を最後まで背負い、大切な仲間や目的を守り抜く安定感をもたらします。", detail:"困難から逃げず、最後まで役割と仲間を守り抜く力"},
+        "野心": {name:"AMBITION DRIVER", jp:"野心・向上", intro:"高い目標を掲げ、現状に満足せずチームを次の段階へ押し上げます。", detail:"大きな目標を描き、成長や成果へ向けて挑戦を続ける力"},
+        "支配欲": {name:"COMMANDER", jp:"主導・統制", intro:"状況を把握して主導権を取り、混乱した局面に方向性を与えます。", detail:"判断の主導権を握り、方針を定めて物事を動かす力"},
+        "利己性": {name:"SELF-PRESERVER", jp:"自己判断・自衛", intro:"自分の立場や利益を冷静に見極め、無理のない選択でチームを支えます。", detail:"自分の必要性やリスクを把握し、現実的な判断を下す力"},
+        "衝動性": {name:"INSTINCTIVE", jp:"直感・即応", intro:"迷いすぎず直感的に反応し、予測外の局面でも素早く動きます。", detail:"瞬間的な判断と行動で、変化に即応する力"}
       };
 
       const axisValues = axes.map(axis => ({axis, value:Number(profile[axis]) || 0}));
@@ -1226,12 +1310,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const scoredCandidates = allCharacters
           .filter(character => {
             const id = String(character.id || character.characterId || "");
-            return id && !used.has(id) && character.scores
-              && Number.isFinite(Number(character.scores[gap.axis]));
+            const characterScores = getCharacter12AxisScores(character);
+            return id && !used.has(id) && Number.isFinite(Number(characterScores[gap.axis]));
           })
           .map(character => ({
             character,
-            score: Number(character.scores[gap.axis])
+            score: Number(getCharacter12AxisScores(character)[gap.axis])
           }))
           .sort((a, b) => b.score - a.score);
 
@@ -1301,22 +1385,22 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
   
-    // 5つの指標をレーダーチャートで表示
+    // 診断で測定した12の性格軸をそのままレーダーチャートで表示
     function renderRadarChart(profile) {
       if (!radarChart || !profile) return;
   
       radarChart.replaceChildren();
   
       const namespace = "http://www.w3.org/2000/svg";
-      const labels = ["突破力", "知略", "共感力", "カリスマ性", "信念"];
+      const labels = PERSONALITY_AXES_12;
   
       const values = labels.map(label =>
         Math.max(0, Math.min(100, Number(profile[label]) || 0))
       );
   
-      const centerX = 160;
-      const centerY = 125;
-      const radius = 82;
+      const centerX = 230;
+      const centerY = 190;
+      const radius = 125;
   
       const angleFor = index =>
         (-Math.PI / 2) + (Math.PI * 2 * index / labels.length);
@@ -1332,9 +1416,9 @@ document.addEventListener("DOMContentLoaded", function () {
       };
   
       const svg = document.createElementNS(namespace, "svg");
-      svg.setAttribute("viewBox", "0 0 320 270");
+      svg.setAttribute("viewBox", "0 0 460 390");
       svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "5つのヒーロー指標のレーダーチャート");
+      svg.setAttribute("aria-label", "12の性格軸のレーダーチャート");
   
       // レーダーの目盛り
       [20, 40, 60, 80, 100].forEach(level => {
@@ -1402,7 +1486,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
       // 各軸のラベル
       labels.forEach((label, index) => {
-        const point = pointFor(index, 119);
+        const point = pointFor(index, 116);
   
         const text = document.createElementNS(namespace, "text");
         text.setAttribute("x", point[0]);
@@ -1410,7 +1494,7 @@ document.addEventListener("DOMContentLoaded", function () {
         text.setAttribute("text-anchor", "middle");
         text.setAttribute("dominant-baseline", "middle");
         text.setAttribute("class", "personality-radar-label");
-        text.setAttribute("font-size", "11");
+        text.setAttribute("font-size", "10");
         text.setAttribute("fill", "currentColor");
         text.textContent = label;
   

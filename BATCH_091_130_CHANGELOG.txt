@@ -1,0 +1,13 @@
+HERO FAN CARD v144 — BATCH 091–130
+
+追加対象：ID 091〜130（40キャラクター）
+
+各キャラクターに以下を追加：
+- personalityAnalysis.displayName / personDisplayName
+- personalityAnalysis.shortIntro
+- personalityAnalysis.achievement
+- personalityAnalysis.narrative
+- firstAppearance.title / year / category / director / synopsis
+
+段落③の共通生成ロジック、診断スコア、質問、回答パターン、相性診断の処理は変更していません。
+初登場作品は映画・ドラマでの映像作品上の初登場を基準に記載。コミック初登場とは異なります。

@@ -1,0 +1,21 @@
+HERO FAN CARD v141 — 更新内容
+
+今回の追加対象：キャラクターID 011〜050（40キャラクター）
+
+各キャラクターに追加した項目：
+- personalityAnalysis.displayName
+- personalityAnalysis.personDisplayName
+- personalityAnalysis.shortIntro
+- personalityAnalysis.achievement
+- personalityAnalysis.narrative
+- firstAppearance.title / year / category / director / poster / synopsis / sourceUrl
+
+調査・記述方針：
+- 既存の人物別 backgroundProfile、性格スコア、価値観・能力データを維持して活用。
+- 人物紹介と実績文は既存データを基に個別に再構成。
+- 初登場作品は映画・ドラマ等の映像作品内での登場を基準に整理。
+- クレジット後の登場や別世界の連続性、シリーズ間の設定差はcategoryまたはresearchNoteに明記。
+- あらすじは作品公式情報等を参照し、サイト掲載用に独自の文章で要約。
+- ID 037はウェイド・ウィルソンの最初の映画登場作『ウルヴァリン：X-MEN ZERO』（2009年）を採用。後年の『デッドプール』シリーズとは別設定であることを注記。
+
+既存の診断ロジック、質問、回答パターン、相性診断、UIスクリプトは今回変更していません。

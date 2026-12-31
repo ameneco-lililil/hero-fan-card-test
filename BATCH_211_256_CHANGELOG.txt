@@ -1,0 +1,3 @@
+HERO FAN CARD v147
+ID 254〜259の6キャラクターにpersonalityAnalysisおよびfirstAppearanceを追加。
+既存の診断ロジック、質問、回答パターン、相性診断、UIは変更していません。
