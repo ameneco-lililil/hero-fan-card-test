@@ -1,0 +1,2 @@
+v159: Abomination (ID 210) impulsivity score raised to 80.
+Answer patterns, questions, faction/ability data, and diagnostic logic were not changed.

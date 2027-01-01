@@ -1,0 +1,2 @@
+v158: Flash Thompson (ID 170) self-interest score raised to 80.
+Answer patterns, questions, faction/ability data, and diagnostic logic were not changed.

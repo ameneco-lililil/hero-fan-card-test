@@ -1,0 +1,15 @@
+HERO FAN CARD v152 change log
+
+1. All 256 character records now contain explicit numeric scores for all 12 personality axes.
+   - Existing 8 axes retained.
+   - Ambition, dominance, and self-interest are migrated into scores from the directly corresponding existing character values.
+   - Impulsivity is estimated from the existing action and emotionality scores (55% / 45%).
+   - Legacy value axes such as means tolerance, empathy, order orientation, and ideal pursuit are not used for the new personality-axis scores or report tags.
+2. YOUR PERSONALITY ANALYSIS paragraph 2 now displays only the intersection of:
+   - the user's four highest-scoring personality axes; and
+   - the TOP1 character's four highest-scoring personality axes.
+   No low-score similarity-by-small-gap fallback is used. If fewer than four axes overlap, only the actual overlaps are displayed.
+3. Paragraph 3 uses the first actually shared axis when one exists.
+4. Character ranking / answer-pattern matching engine, questions, faction scoring, ability scoring, compatibility logic, and UI layout were not intentionally changed.
+
+Validation: JSON parse, 256 character count, 12 numeric personality scores per character, JS syntax check, and ZIP integrity.

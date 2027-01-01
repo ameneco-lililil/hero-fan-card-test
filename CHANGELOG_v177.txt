@@ -1,0 +1,7 @@
+HERO FAN CARD v177 — FIX axisNames SCOPE ERROR
+
+v176の結果画面遷移エラーを修正。
+「似ているキャラクター No.1」の共通特徴タグ処理は renderResults() 内にあり、renderPersonalizedReport() 内で宣言された axisNames を参照できなかった。
+カード側では同じ12軸の順序を持つローカルの axisTagLabels から axisNamesForCard を取得するよう変更。
+これにより ReferenceError: axisNames is not defined を解消し、段落②と同じ上位4軸の共通判定を維持。
+診断スコア、質問、回答パターン、診断ロジックは変更なし。

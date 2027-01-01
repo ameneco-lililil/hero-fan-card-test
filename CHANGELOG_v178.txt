@@ -1,0 +1,7 @@
+HERO FAN CARD v178 — REPORT COPY AND RESULT SECTION ORDER
+
+1. コーグ（ID256）の協調性文章を、ユーザー指定の「ソーを側で支えます」に変更。
+2. YOUR PERSONALITY ANALYSIS 段落③の各TOP1・TOP2性格軸文章の末尾に、対応する性格軸名を含む説明文を追加。
+3. 結果画面の順序を「似ているキャラTOP3 → YOUR PERSONALITY ANALYSIS → YOUR CHARACTER COMPATIBILITY → YOUR ASSEMBLE TEAM」に変更。
+4. VALUE & MOTIVATION PROFILE セクションをHTMLから削除。
+5. その他のセクション・診断ロジック・スコア・質問・回答パターンは変更なし。

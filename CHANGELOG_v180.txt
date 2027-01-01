@@ -1,0 +1,4 @@
+v180
+- 結果画面の指定4セクションの順序を修正。
+- 似ているキャラTOP3 → YOUR PERSONALITY ANALYSIS → YOUR CHARACTER COMPATIBILITY → YOUR ASSEMBLE TEAM。
+- その他のセクション、診断ロジック、説明文章は変更なし。

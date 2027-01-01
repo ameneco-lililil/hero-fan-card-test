@@ -1,0 +1,3 @@
+v156: Star-Lord (ID 058) top-three personality axes adjusted.
+行動力=75, 協調性=70, 社交性=65
+Answer patterns, questions, faction/ability data, and diagnostic logic were not changed.

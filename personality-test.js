@@ -331,18 +331,26 @@ document.addEventListener("DOMContentLoaded", function () {
               (Number(character.value_axes && character.value_axes["手段の許容度"] || 50) * 0.25)
             )
           };
-          const closestAxes = Object.keys(axisTagLabels)
-            .map(axis => ({
-              axis,
-              gap: Math.abs((Number(profile[axis]) || 0) - (Number(characterScores[axis]) || 0))
-            }))
-            .sort((a, b) => a.gap - b.gap)
+          // 段落②と同じ判定：ユーザー・TOP1キャラクターそれぞれの12軸上位4項目の共通部分のみ表示。
+          // 単純なスコア差の小ささで選ばず、段落②と同じ軸・順序・件数に統一する。
+          const axisNamesForCard = Object.keys(axisTagLabels);
+          const topUserAxesForCard = axisNamesForCard
+            .map((axis, order) => ({ axis, score: Number(profile[axis]) || 0, order }))
+            .sort((a, b) => b.score - a.score || a.order - b.order)
             .slice(0, 4);
+          const topCharacterAxesForCard = axisNamesForCard
+            .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
+            .sort((a, b) => b.score - a.score || a.order - b.order)
+            .slice(0, 4);
+          const topCharacterAxisSetForCard = new Set(topCharacterAxesForCard.map(item => item.axis));
+          const commonAxesForCard = topUserAxesForCard
+            .filter(item => topCharacterAxisSetForCard.has(item.axis))
+            .map(item => item.axis);
 
-          closestAxes.forEach(item => {
+          commonAxesForCard.forEach(axis => {
             const tag = document.createElement("span");
             tag.className = "personality-common-tag personality-common-tag-feature";
-            tag.textContent = axisTagLabels[item.axis];
+            tag.textContent = axisTagLabels[axis];
             featureTags.appendChild(tag);
           });
 
@@ -367,6 +375,19 @@ document.addEventListener("DOMContentLoaded", function () {
         userAge: userAgeSelect ? userAgeSelect.value : "unknown",
         userOccupation: userOccupationSelect ? userOccupationSelect.value : "unknown"
       }, result.topMatches[0], result);
+
+      // 結果画面の全セクションを、PC・スマホ共通の指定順にDOM上でも並べる。
+      const resultGrid = document.querySelector("#personality-result-screen .personality-result-grid");
+      const matchesSection = resultGrid?.querySelector(".personality-result-matches");
+      const reportSection = document.querySelector("#personality-result-screen .personality-report");
+      const compatibilitySection = document.querySelector("#personality-result-screen .personality-compatibility-section");
+      const assembleSection = document.getElementById("personality-assemble-team");
+      const typeBalanceRow = document.querySelector("#personality-result-screen .personality-type-balance-row");
+      const radarSection = document.querySelector("#personality-result-screen .personality-radar-section");
+      const detailsSection = document.querySelector("#personality-result-screen .personality-details-section");
+      if (resultGrid && matchesSection && reportSection && compatibilitySection && assembleSection && typeBalanceRow && radarSection && detailsSection) {
+        [matchesSection, reportSection, compatibilitySection, assembleSection, typeBalanceRow, radarSection, detailsSection].forEach(section => resultGrid.appendChild(section));
+      }
     }
 
     // Character metadata lives in the character JSON (not in a separate hard-coded ID list).
@@ -1027,6 +1048,13 @@ document.addEventListener("DOMContentLoaded", function () {
       };
     }
 
+    // YOUR PERSONALITY ANALYSIS専用。明示的に整備した12軸スコアを使用する。
+    // 既存の相性診断等で使われる旧ヘルパーには手を加えない。
+    function getReportCharacter12AxisScores(character) {
+      const scores = character && character.scores || {};
+      return Object.fromEntries(PERSONALITY_AXES_12.map(axis => [axis, Number(scores[axis]) || 50]));
+    }
+
     function renderPersonalizedReport(result) {
       const container = document.getElementById("personality-report-content");
       if (!container || !result || !result.topMatches || !result.topMatches.length) return;
@@ -1037,7 +1065,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const name = String(custom.displayName || fullName.split("／")[0]);
       const personDisplayName = String(custom.personDisplayName || fullName.split("／").pop() || name);
       const profile = result.extendedProfile || result.userProfile || {};
-      const characterScores = getCharacter12AxisScores(character);
+      const characterScores = getReportCharacter12AxisScores(character);
       const axisNames = PERSONALITY_AXES_12;
       const axisDescriptions = {
         "行動力": "考えたことを実際の行動に移す力",
@@ -1055,16 +1083,23 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       // TOP1カードの「あなたと共通する特徴」と同じ12軸比較。差が小さい順に最大4軸。
-      const commonAxes = axisNames.map(axis => ({
-        axis,
-        gap: Math.abs((Number(profile[axis]) || 0) - (Number(characterScores[axis]) || 0))
-      })).sort((a, b) => a.gap - b.gap).slice(0, 4).map(item => item.axis);
+      // 段落②は、ユーザーとTOP1キャラクターそれぞれの12軸上位4項目の
+      // 共通部分だけを表示する。数値差が小さいだけの低スコア軸は採用しない。
+      const topUserAxes = axisNames
+        .map((axis, order) => ({ axis, score: Number(profile[axis]) || 0, order }))
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .slice(0, 4);
+      const topCharacterAxes = axisNames
+        .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .slice(0, 4);
+      const characterTopAxisSet = new Set(topCharacterAxes.map(item => item.axis));
+      const commonAxes = topUserAxes
+        .filter(item => characterTopAxisSet.has(item.axis))
+        .map(item => item.axis);
 
-      // ユーザーとTOP1キャラクターの12軸を比較し、
-      // 両者の数値差が最も小さい「共通性の高い軸」を段落③にも使用する。
-      // 段落②の比較結果と同じ基準にすることで、キャラクター側の実際のスコアと
-      // 無関係な軸を「共通する強み」として紹介してしまうことを防ぐ。
-      const sharedStrongestAxis = commonAxes[0] || "行動力";
+      // 段落③も段落②で実際に共通した軸だけを参照する。
+      const sharedStrongestAxis = commonAxes[0] || topUserAxes[0]?.axis || "行動力";
       const sharedAxisDescription = axisDescriptions[sharedStrongestAxis];
 
       const shortIntro = custom.shortIntro || String(character.description || "独自の価値観と行動傾向を持つ").replace(/[。．]+$/, "");
@@ -1113,15 +1148,42 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       container.appendChild(tagList);
 
-      // ③ 強みのハイライトとキャラクター固有の実績
-      const strength = document.createElement("p");
-      strength.className = "personality-report-paragraph personality-report-strength";
-      strength.textContent = `あなたの強みは、特に${sharedStrongestAxis}、つまり${sharedAxisDescription}にあります。`;
-      container.appendChild(strength);
+      // ③ TOP1キャラクターの上位2性格軸を、固定テンプレートに沿って文章化
+      const axisNarratives = Array.isArray(custom.topAxisNarratives) ? custom.topAxisNarratives : [];
+      const topCharacterAxesForReport = axisNames
+        .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .slice(0, 2);
+      const topAxisNames = topCharacterAxesForReport.map(item => item.axis);
+      const topAxisTexts = topCharacterAxesForReport.map(item => {
+        const entry = axisNarratives.find(n => n && n.axis === item.axis && typeof n.text === "string" && n.text.trim());
+        return entry ? entry.text.trim() : `${axisDescriptions[item.axis]}を生かして行動する傾向があります。`;
+      });
 
       const shared = document.createElement("p");
       shared.className = "personality-report-paragraph personality-report-achievement";
-      shared.textContent = `${name}が持つ${sharedStrongestAxis}（${sharedAxisDescription}）と重なる部分があります。${name}は、${achievement}`;
+      const leadText = document.createElement("span");
+      leadText.textContent = `${name}が持つ`;
+      const axisText = document.createElement("strong");
+      axisText.textContent = topAxisNames.join("、");
+      const middleText = document.createElement("span");
+      middleText.textContent = "と重なる部分があります。";
+      shared.append(leadText, axisText, middleText);
+
+      topAxisTexts.forEach((text, index) => {
+        if (index > 0) {
+          const transition = document.createElement("span");
+          transition.textContent = "また、";
+          shared.appendChild(transition);
+        }
+        const narrativeText = document.createElement("span");
+        const axisName = topAxisNames[index];
+        narrativeText.textContent = `${text.replace(/[。.!！?？\s]+$/u, "")}。このような一面には、${axisName}が表れています。`;
+        shared.appendChild(narrativeText);
+        if (index < topAxisTexts.length - 1) {
+          shared.appendChild(document.createTextNode(" "));
+        }
+      });
       container.appendChild(shared);
 
       // ④ キャラクター固有の人物紹介

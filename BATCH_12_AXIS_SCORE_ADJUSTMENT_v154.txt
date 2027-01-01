@@ -1,0 +1,4 @@
+v154 score adjustment
+
+Only character 12-axis scores changed for IDs 015 and 027. All answer patterns and question data remain unchanged.
+Thanos answer pattern Q17 remains A (answers[16] = 0).

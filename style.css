@@ -3970,6 +3970,7 @@ body::before {
   grid-template-areas:
     "matches matches"
     "report report"
+    "compatibility compatibility"
     "team team"
     "type alignment"
     "radar details" !important;
@@ -3988,6 +3989,12 @@ body::before {
 
 #personality-result-screen .personality-report {
   grid-area: report !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#personality-result-screen .personality-compatibility-section {
+  grid-area: compatibility !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -4046,6 +4053,7 @@ body::before {
     grid-template-areas:
       "matches"
       "report"
+      "compatibility"
       "team"
       "type"
       "alignment"
