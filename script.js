@@ -735,6 +735,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   refreshPreviews();
+
+  // Hide the floating card preview while the personality diagnosis section is visible.
+  // This only toggles the dock's presentation; the form, answers and preview source remain untouched.
+  const previewDock = document.getElementById("mobile-preview-dock");
+  const personalitySection = document.getElementById("personality-test");
+  if (previewDock && personalitySection && "IntersectionObserver" in window) {
+    const sectionVisibilityObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        previewDock.classList.toggle("is-hidden", entry.isIntersecting);
+      });
+    }, {
+      root: null,
+      threshold: 0
+    });
+    sectionVisibilityObserver.observe(personalitySection);
+  }
+
   const observer = new MutationObserver(refreshPreviews);
   observer.observe(sourceCard, {
     subtree: true,

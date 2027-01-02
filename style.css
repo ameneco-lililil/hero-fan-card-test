@@ -6192,3 +6192,342 @@ body::before {
   text-align: center !important;
   line-height: 0 !important;
 }
+
+
+/* =====================================================
+   HERO FAN CARD — Q20 ability ranking visual alignment
+   Match Q1–Q19 option buttons and the supplied reference.
+===================================================== */
+#personality-question-screen #personality-options .personality-ability-instruction {
+  margin: 0 0 12px !important;
+  color: #5b6f89 !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-rank-field {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 0 14px !important;
+  padding: 18px 20px !important;
+  border: 1px solid #355f91 !important;
+  border-radius: 13px !important;
+  background: #ffffff !important;
+  color: #355f91 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-rank-label {
+  display: block !important;
+  margin: 0 !important;
+  color: #355f91 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-rank-select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  margin: 0 !important;
+  padding: 15px 24px !important;
+  border: 1px solid #355f91 !important;
+  border-radius: 999px !important;
+  background-color: #ffffff !important;
+  color: #355f91 !important;
+  box-shadow: 0 5px 0 #355f91 !important;
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  color-scheme: light !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-rank-select:focus,
+#personality-question-screen #personality-options .personality-ability-rank-select:focus-visible {
+  border-color: #355f91 !important;
+  outline: 2px solid rgba(53, 95, 145, .2) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 5px 0 #355f91 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-validation {
+  margin: 4px 0 0 !important;
+  color: #8b95a5 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-submit {
+  margin-top: 8px !important;
+}
+
+@media (max-width: 600px) {
+  #personality-result-screen {
+    padding: 28px 2px !important;
+  }
+
+  #personality-question-screen #personality-options .personality-ability-rank-field {
+    padding: 16px 18px !important;
+  }
+
+  #personality-question-screen #personality-options .personality-ability-rank-select {
+    min-height: 68px !important;
+    padding: 14px 22px !important;
+    font-size: 17px !important;
+  }
+}
+
+
+/* Hide the mobile card preview dock while the personality test is in view.
+   The dock is only visually hidden; no form fields or entered values are modified. */
+@media (max-width: 850px) {
+  .mobile-preview-dock.is-hidden {
+    display: none !important;
+  }
+}
+
+
+/* Q20 ability picker: two-level typography (title + ruby-like explanation). */
+#personality-question-screen #personality-options .personality-ability-rank-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker {
+  position: relative !important;
+  width: 100% !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  padding: 13px 24px !important;
+  border: 1px solid #355f91 !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #355f91 !important;
+  box-shadow: 0 5px 0 #355f91 !important;
+  font: inherit !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-trigger-text {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-placeholder,
+#personality-question-screen #personality-options .personality-ability-picker-selected-title {
+  display: block !important;
+  color: #355f91 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-selected-description {
+  display: block !important;
+  color: #8494a8 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-chevron {
+  flex: 0 0 auto !important;
+  color: #355f91 !important;
+  font-size: 23px !important;
+  line-height: 1 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-menu {
+  position: absolute !important;
+  z-index: 50 !important;
+  top: calc(100% + 10px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(52vh, 390px) !important;
+  overflow-y: auto !important;
+  padding: 7px !important;
+  border: 1px solid #355f91 !important;
+  border-radius: 15px !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(30, 57, 88, .18) !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-menu[hidden] {
+  display: none !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  width: 100% !important;
+  padding: 11px 13px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e7edf3 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: #355f91 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option:last-child {
+  border-bottom: 0 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option-title {
+  color: #355f91 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option-description {
+  color: #8494a8 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option.is-selected {
+  background: #edf3f9 !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option:disabled,
+#personality-question-screen #personality-options .personality-ability-picker-option.is-unavailable {
+  opacity: .38 !important;
+  cursor: not-allowed !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-option:focus-visible,
+#personality-question-screen #personality-options .personality-ability-picker-trigger:focus-visible {
+  outline: 2px solid rgba(53, 95, 145, .35) !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 600px) {
+  #personality-question-screen #personality-options .personality-ability-picker-trigger {
+    min-height: 68px !important;
+    padding: 12px 20px !important;
+  }
+  #personality-question-screen #personality-options .personality-ability-picker-selected-description {
+    font-size: 10px !important;
+  }
+}
+
+
+/* =====================================================
+   MOBILE RESULT WIDTH + FIRST APPEARANCE STACKING — v190
+===================================================== */
+@media (max-width: 600px) {
+  /* Apply the tighter horizontal padding only while the result screen is visible. */
+  #personality-test:has(#personality-result-screen:not([hidden])) #personality-result-screen {
+    padding: 28px 2px !important;
+  }
+
+  /* Stack the first-appearance poster and its work details on mobile. */
+  #personality-result-screen .personality-first-appearance-media {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  #personality-result-screen .personality-first-appearance-poster {
+    flex: 0 0 auto !important;
+    width: 110px !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  #personality-result-screen .personality-first-appearance-info {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+
+/* =====================================================
+   BUTTON SHADOW / RED GRADIENT CLEANUP — v191
+   Keep Q20 dropdown styling neutral like the supplied reference.
+===================================================== */
+
+/* Remove raised red shadows from standard, action and crop buttons. */
+button,
+.action-buttons button,
+.crop-buttons button {
+  box-shadow: none !important;
+}
+
+/* Remove the red gradient from crop buttons. */
+.crop-buttons button {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Prevent global hover/active button rules from reintroducing red shadows. */
+button:hover,
+.action-buttons button:hover,
+.crop-buttons button:hover,
+button:active,
+.action-buttons button:active,
+.crop-buttons button:active {
+  box-shadow: none !important;
+}
+
+/* Q20 dropdown options: no red shadow or gradient in any interaction state. */
+#personality-question-screen #personality-options .personality-ability-picker-option,
+#personality-question-screen #personality-options .personality-ability-picker-option:hover,
+#personality-question-screen #personality-options .personality-ability-picker-option:focus,
+#personality-question-screen #personality-options .personality-ability-picker-option:active {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+#personality-question-screen #personality-options .personality-ability-picker-menu {
+  box-shadow: 0 8px 20px rgba(30, 57, 88, .12) !important;
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+
+/* Mobile first-appearance poster size — v192 */
+@media (max-width: 600px) {
+  #personality-result-screen .personality-first-appearance-poster {
+    width: 250px !important;
+    margin: 10px auto !important;
+  }
+}

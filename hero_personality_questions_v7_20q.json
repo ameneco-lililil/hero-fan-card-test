@@ -2489,42 +2489,50 @@
         {
           "label": "科学・研究",
           "abilityAxis": "科学・研究",
-          "sourceOption": "項目1"
+          "sourceOption": "項目1",
+          "description": "科学理論・医学・宇宙・未知の現象を調べ、仕組みを解明する力"
         },
         {
           "label": "技術・工学",
           "abilityAxis": "技術・工学",
-          "sourceOption": "項目2"
+          "sourceOption": "項目2",
+          "description": "機械・AI・発明・装置などを設計し、開発・操作する力"
         },
         {
           "label": "魔術・神秘",
           "abilityAxis": "魔術・神秘",
-          "sourceOption": "項目3"
+          "sourceOption": "項目3",
+          "description": "魔法・呪術・異次元など、神秘的な力や知識を扱う力"
         },
         {
           "label": "身体能力",
           "abilityAxis": "身体能力",
-          "sourceOption": "項目4"
+          "sourceOption": "項目4",
+          "description": "身体の強さ・速さ・感覚・反射神経・耐久力を発揮する力"
         },
         {
           "label": "戦闘能力",
           "abilityAxis": "戦闘能力",
-          "sourceOption": "項目5"
+          "sourceOption": "項目5",
+          "description": "格闘・武器・射撃などを使い、実戦で敵と戦う力"
         },
         {
           "label": "戦略・戦術",
           "abilityAxis": "戦略・戦術",
-          "sourceOption": "項目6"
+          "sourceOption": "項目6",
+          "description": "状況を分析し、作戦や戦術を立てて勝利へ導く力"
         },
         {
           "label": "特殊能力",
           "abilityAxis": "特殊能力",
-          "sourceOption": "項目7"
+          "sourceOption": "項目7",
+          "description": "超能力・変身・元素操作など、生まれ持った／獲得した超常の力"
         },
         {
           "label": "指導・統率",
           "abilityAxis": "指導・統率",
-          "sourceOption": "項目8"
+          "sourceOption": "項目8",
+          "description": "仲間をまとめ、組織やチームを率いて人々を導く力"
         }
       ]
     }

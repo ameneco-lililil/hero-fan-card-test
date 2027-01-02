@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
           caption.textContent = "第" + (rank + 1) + "希望";
 
           const select = document.createElement("select");
-          select.className = "personality-ability-rank-select";
+          select.className = "personality-ability-rank-select personality-ability-rank-native";
           select.setAttribute("aria-label", "第" + (rank + 1) + "希望");
 
           const placeholder = document.createElement("option");
@@ -157,9 +157,98 @@ document.addEventListener("DOMContentLoaded", function () {
           });
 
           if (Number.isInteger(previous[rank])) select.value = String(previous[rank]);
-          field.append(caption, select);
+
+          // Custom dropdown allows a clear title + smaller explanatory text,
+          // which native <option> rendering cannot reliably style across browsers.
+          const picker = document.createElement("div");
+          picker.className = "personality-ability-picker";
+
+          const trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "personality-ability-picker-trigger";
+          trigger.setAttribute("aria-haspopup", "listbox");
+          trigger.setAttribute("aria-expanded", "false");
+
+          const triggerText = document.createElement("span");
+          triggerText.className = "personality-ability-picker-trigger-text";
+          trigger.appendChild(triggerText);
+
+          const chevron = document.createElement("span");
+          chevron.className = "personality-ability-picker-chevron";
+          chevron.setAttribute("aria-hidden", "true");
+          chevron.textContent = "⌄";
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement("div");
+          menu.className = "personality-ability-picker-menu";
+          menu.setAttribute("role", "listbox");
+          menu.hidden = true;
+
+          const optionButtons = [];
+          question.options.forEach(function (option, index) {
+            const itemButton = document.createElement("button");
+            itemButton.type = "button";
+            itemButton.className = "personality-ability-picker-option";
+            itemButton.setAttribute("role", "option");
+            itemButton.dataset.value = String(index);
+
+            const itemTitle = document.createElement("span");
+            itemTitle.className = "personality-ability-picker-option-title";
+            itemTitle.textContent = option.label;
+
+            const itemDescription = document.createElement("span");
+            itemDescription.className = "personality-ability-picker-option-description";
+            itemDescription.textContent = option.description || "";
+
+            itemButton.append(itemTitle, itemDescription);
+            itemButton.addEventListener("click", function () {
+              select.value = String(index);
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              menu.hidden = true;
+              trigger.setAttribute("aria-expanded", "false");
+              trigger.focus();
+            });
+            menu.appendChild(itemButton);
+            optionButtons.push(itemButton);
+          });
+
+          const updatePickerDisplay = function () {
+            const selectedIndex = select.value === "" ? -1 : Number(select.value);
+            triggerText.replaceChildren();
+            if (selectedIndex < 0 || !question.options[selectedIndex]) {
+              const placeholderText = document.createElement("span");
+              placeholderText.className = "personality-ability-picker-placeholder";
+              placeholderText.textContent = "能力・専門性を選択";
+              triggerText.appendChild(placeholderText);
+            } else {
+              const selectedOption = question.options[selectedIndex];
+              const title = document.createElement("span");
+              title.className = "personality-ability-picker-selected-title";
+              title.textContent = selectedOption.label;
+              const description = document.createElement("span");
+              description.className = "personality-ability-picker-selected-description";
+              description.textContent = selectedOption.description || "";
+              triggerText.append(title, description);
+            }
+            optionButtons.forEach(function (button, index) {
+              const isSelected = index === selectedIndex;
+              button.classList.toggle("is-selected", isSelected);
+              button.setAttribute("aria-selected", isSelected ? "true" : "false");
+            });
+          };
+
+          trigger.addEventListener("click", function () {
+            const willOpen = menu.hidden;
+            menu.hidden = !willOpen;
+            trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+
+          picker.append(trigger, menu);
+          field.append(caption, select, picker);
           optionsContainer.appendChild(field);
           selects.push(select);
+          updatePickerDisplay();
+          select.addEventListener("change", updatePickerDisplay);
         }
 
         const validationMessage = document.createElement("p");
@@ -185,6 +274,14 @@ document.addEventListener("DOMContentLoaded", function () {
             Array.from(select.options).forEach(option => {
               if (option.value !== "") option.disabled = others.has(option.value);
             });
+            const picker = select.parentElement.querySelector(".personality-ability-picker");
+            if (picker) {
+              picker.querySelectorAll(".personality-ability-picker-option").forEach(button => {
+                const unavailable = others.has(button.dataset.value);
+                button.disabled = unavailable;
+                button.classList.toggle("is-unavailable", unavailable);
+              });
+            }
           });
 
           submit.disabled = !complete;
@@ -319,32 +416,8 @@ document.addEventListener("DOMContentLoaded", function () {
           const featureTags = document.createElement("div");
           featureTags.className = "personality-common-tags";
 
-          const profile = result.extendedProfile || result.userProfile || {};
-          const characterScores = {
-            ...(character.scores || {}),
-            "野心": Number(character.value_axes && character.value_axes["野心"]) || 50,
-            "支配欲": Number(character.value_axes && character.value_axes["支配欲"]) || 50,
-            "利己性": Number(character.value_axes && character.value_axes["自己利益優先度"]) || 50,
-            "衝動性": Math.round(
-              (Number(character.scores && character.scores["行動力"] || 50) * 0.4) +
-              (Number(character.scores && character.scores["感情性"] || 50) * 0.35) +
-              (Number(character.value_axes && character.value_axes["手段の許容度"] || 50) * 0.25)
-            )
-          };
-          // 段落②と同じ判定：ユーザー・TOP1キャラクターそれぞれの12軸上位4項目の共通部分のみ表示。
-          // 単純なスコア差の小ささで選ばず、段落②と同じ軸・順序・件数に統一する。
-          const axisNamesForCard = Object.keys(axisTagLabels);
-          const topUserAxesForCard = axisNamesForCard
-            .map((axis, order) => ({ axis, score: Number(profile[axis]) || 0, order }))
-            .sort((a, b) => b.score - a.score || a.order - b.order)
-            .slice(0, 4);
-          const topCharacterAxesForCard = axisNamesForCard
-            .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
-            .sort((a, b) => b.score - a.score || a.order - b.order)
-            .slice(0, 4);
-          const topCharacterAxisSetForCard = new Set(topCharacterAxesForCard.map(item => item.axis));
-          const commonAxesForCard = topUserAxesForCard
-            .filter(item => topCharacterAxisSetForCard.has(item.axis))
+          // TOP1キャラクターに設定された性格軸スコアTOP3を共通表示する。
+          const commonAxesForCard = getConfiguredCharacterTopAxes(character, 3)
             .map(item => item.axis);
 
           commonAxesForCard.forEach(axis => {
@@ -1032,6 +1105,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const PERSONALITY_AXES_12 = ["行動力", "協調性", "正義感", "知性", "社交性", "感情性", "創造性", "責任感", "野心", "支配欲", "利己性", "衝動性"];
 
+    // キャラクターデータに設定された性格軸スコアを基準に、表示共通のTOP3を取得する。
+    function getConfiguredCharacterTopAxes(character, count = 3) {
+      const scores = character && character.scores ? character.scores : {};
+      return PERSONALITY_AXES_12
+        .map((axis, order) => ({ axis, score: Number(scores[axis]), order }))
+        .filter(item => Number.isFinite(item.score))
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .slice(0, count);
+    }
+
     function getCharacter12AxisScores(character) {
       const scores = character && character.scores || {};
       const values = character && character.value_axes || {};
@@ -1065,8 +1148,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const name = String(custom.displayName || fullName.split("／")[0]);
       const personDisplayName = String(custom.personDisplayName || fullName.split("／").pop() || name);
       const profile = result.extendedProfile || result.userProfile || {};
-      const characterScores = getReportCharacter12AxisScores(character);
-      const axisNames = PERSONALITY_AXES_12;
+      const characterScores = character.scores || {};
+      const topCharacterAxes = getConfiguredCharacterTopAxes(character, 3);
       const axisDescriptions = {
         "行動力": "考えたことを実際の行動に移す力",
         "協調性": "周囲と歩調を合わせ、協力関係を築く力",
@@ -1082,24 +1165,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "衝動性": "直感や感情をもとに素早く動く傾向"
       };
 
-      // TOP1カードの「あなたと共通する特徴」と同じ12軸比較。差が小さい順に最大4軸。
-      // 段落②は、ユーザーとTOP1キャラクターそれぞれの12軸上位4項目の
-      // 共通部分だけを表示する。数値差が小さいだけの低スコア軸は採用しない。
-      const topUserAxes = axisNames
-        .map((axis, order) => ({ axis, score: Number(profile[axis]) || 0, order }))
-        .sort((a, b) => b.score - a.score || a.order - b.order)
-        .slice(0, 4);
-      const topCharacterAxes = axisNames
-        .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
-        .sort((a, b) => b.score - a.score || a.order - b.order)
-        .slice(0, 4);
-      const characterTopAxisSet = new Set(topCharacterAxes.map(item => item.axis));
-      const commonAxes = topUserAxes
-        .filter(item => characterTopAxisSet.has(item.axis))
-        .map(item => item.axis);
+      // 段落②は、TOP1キャラクターに設定された性格軸スコアTOP3をそのまま表示する。
+      const commonAxes = topCharacterAxes.map(item => item.axis);
 
-      // 段落③も段落②で実際に共通した軸だけを参照する。
-      const sharedStrongestAxis = commonAxes[0] || topUserAxes[0]?.axis || "行動力";
+      const sharedStrongestAxis = commonAxes[0] || topCharacterAxes[0]?.axis || "行動力";
       const sharedAxisDescription = axisDescriptions[sharedStrongestAxis];
 
       const shortIntro = custom.shortIntro || String(character.description || "独自の価値観と行動傾向を持つ").replace(/[。．]+$/, "");
@@ -1154,10 +1223,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // ③ TOP1キャラクターの上位2性格軸を、固定テンプレートに沿って文章化
       const axisNarratives = Array.isArray(custom.topAxisNarratives) ? custom.topAxisNarratives : [];
-      const topCharacterAxesForReport = axisNames
-        .map((axis, order) => ({ axis, score: Number(characterScores[axis]) || 0, order }))
-        .sort((a, b) => b.score - a.score || a.order - b.order)
-        .slice(0, 2);
+      const topCharacterAxesForReport = topCharacterAxes.slice(0, 2);
       const topAxisNames = topCharacterAxesForReport.map(item => item.axis);
       const topAxisTexts = topCharacterAxesForReport.map(item => {
         const entry = axisNarratives.find(n => n && n.axis === item.axis && typeof n.text === "string" && n.text.trim());
@@ -1277,8 +1343,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "衝動性": {name:"INSTINCTIVE", jp:"直感・即応", intro:"迷いすぎず直感的に反応し、予測外の局面でも素早く動きます。", detail:"瞬間的な判断と行動で、変化に即応する力"}
       };
 
+      // YOUR STRENGTHSもTOP1キャラクターに設定された性格軸スコアTOP3と一致させる。
+      const strongestAxes = getConfiguredCharacterTopAxes(lead, 3)
+        .map(item => ({ axis: item.axis, value: item.score }));
       const axisValues = axes.map(axis => ({axis, value:Number(profile[axis]) || 0}));
-      const strongestAxes = [...axisValues].sort((a,b)=>b.value-a.value).slice(0,3);
 
       // 各特性の質問数・選択肢スコアの分布差を補正する。
       // その特性を測る質問の全選択肢組み合わせから理論分布を作り、
