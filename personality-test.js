@@ -1118,7 +1118,11 @@ document.addEventListener("DOMContentLoaded", function () {
       // ① 導入見出し
       const introHeading = document.createElement("h4");
       introHeading.className = "personality-report-kicker";
-      introHeading.textContent = "▶︎ もしあなたがマーベルの世界にいたら……";
+      const introHeadingImage = document.createElement("img");
+      introHeadingImage.className = "personality-result-intro-image";
+      introHeadingImage.src = "images/result02_h3.webp";
+      introHeadingImage.alt = "もしあなたがマーベルの世界にいたら";
+      introHeading.appendChild(introHeadingImage);
       container.appendChild(introHeading);
 
       // ② キャラクター紹介と共通性格タグ

@@ -6079,3 +6079,116 @@ body::before {
   #personality-result-screen .personality-first-appearance-media { gap: 14px; }
   #personality-result-screen .personality-report-kicker { padding: 11px 13px 12px !important; }
 }
+
+
+
+/* RESULT REPORT HEADING IMAGES — v183 */
+#personality-result-screen .personality-axis-heading:has(.personality-result-analysis-image) {
+  display: block !important;
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: center !important;
+  line-height: 0 !important;
+}
+#personality-result-screen .personality-result-analysis-image {
+  display: block;
+  width: 322px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+#personality-result-screen .personality-report-kicker {
+  display: block !important;
+  margin: 8px 0 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  line-height: 0 !important;
+}
+#personality-result-screen .personality-result-intro-image {
+  display: block;
+  width: 485px;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+
+/* =====================================================
+   RESULT REPORT HEADING IMAGE REFINEMENTS — v184
+   Match the supplied reference layout.
+===================================================== */
+
+/* h3: add natural vertical breathing room around result02_h2.png */
+#personality-result-screen .personality-axis-heading:has(.personality-result-analysis-image) {
+  display: block !important;
+  margin: 0 0 20px !important;
+  padding: 30px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  line-height: 0 !important;
+}
+
+/* h4: remove every decorative style from the image container */
+#personality-result-screen .personality-report-kicker:has(.personality-result-intro-image) {
+  display: block !important;
+  position: static !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  line-height: 0 !important;
+  letter-spacing: normal !important;
+  font-size: 0 !important;
+  font-weight: normal !important;
+}
+
+#personality-result-screen .personality-report-kicker:has(.personality-result-intro-image)::before,
+#personality-result-screen .personality-report-kicker:has(.personality-result-intro-image)::after {
+  content: none !important;
+  display: none !important;
+}
+
+#personality-result-screen .personality-result-intro-image {
+  display: block !important;
+  width: 485px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+
+/* =====================================================
+   RESULT REPORT H3 HEADER BACKGROUND RESTORE — v185
+   Restore the black full-width header shown in the reference.
+===================================================== */
+#personality-result-screen .personality-report > .personality-axis-heading:has(.personality-result-analysis-image) {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 20px !important;
+  padding: 30px 0 !important;
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  line-height: 0 !important;
+}
